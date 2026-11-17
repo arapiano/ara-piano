@@ -15,7 +15,6 @@ const stores = {
     ["Mapianist", "https://www.mapianist.com/profile/1058756/main", "Worldwide"],
     ["ミュージック・ベルズ", "https://music-bells.com/?mode=srh&sort=n&cid=&keyword=%BF%B7%CB%DC%CF%C2%C0%B5", "Original compositions"],
   ],
-  goods: [["SUZURI", "https://suzuri.jp/ARAPIANO", "Official goods"]],
   character: [["LINE Stickers", "https://store.line.me/stickershop/author/6345996/ja", "Ara-chan"]],
   music: [
     ["Apple Music", "https://music.apple.com/jp/artist/arachang/1171190566", "Streaming"],
@@ -36,8 +35,8 @@ const text = {
   ja: {
     language: "EN", languageHref: "/en",
     heroYoutube: "YouTube", heroStore: "Storeを見る",
-    storeIntro: "楽譜やグッズ、音楽配信など、ARA PIANOの作品をご覧いただけます。",
-    sheetMusic: "楽譜", goods: "グッズ", character: "LINEスタンプ", music: "音楽配信", bgm: "BGM・音楽素材",
+    storeIntro: "楽譜や音楽配信など、ARA PIANOの作品をご覧いただけます。",
+    sheetMusic: "楽譜", character: "LINEスタンプ", music: "音楽配信", bgm: "BGM・音楽素材",
     youtubeIntro: "ピアノアレンジ動画やレッスン動画を配信しています。",
     youtubeLink: "YouTubeチャンネルを見る",
     philosophyLead: <>音楽を、限られた人だけのものにしない。<br />学びたい人が、自分のペースで音楽を楽しめる場所をつくる。</>,
@@ -55,8 +54,8 @@ const text = {
   en: {
     language: "JP", languageHref: "/",
     heroYoutube: "YouTube", heroStore: "View Store",
-    storeIntro: "Find ARA PIANO sheet music, original goods, music, and sound resources.",
-    sheetMusic: "Sheet Music", goods: "Goods", character: "LINE Stickers", music: "Music Streaming", bgm: "BGM & Sound Resources",
+    storeIntro: "Find ARA PIANO sheet music, music, and sound resources.",
+    sheetMusic: "Sheet Music", character: "LINE Stickers", music: "Music Streaming", bgm: "BGM & Sound Resources",
     youtubeIntro: "Piano performances, song guides, and practical playing techniques for everyday music-making.",
     youtubeLink: "Visit the YouTube channel",
     philosophyLead: <>Music should not belong only to a gifted few.<br />We create a place where anyone can learn and enjoy music at their own pace.</>,
@@ -159,7 +158,6 @@ export default function BrandSite({ locale }: { locale: Locale }) {
           <div className="section-heading reveal"><p className="eyebrow">Store</p><h2>Store</h2><p>{t.storeIntro}</p></div>
           <div className="store-grid">
             <StoreGroup title={t.sheetMusic} items={stores.sheetMusic} locale={locale} />
-            <StoreGroup title={t.goods} items={stores.goods} locale={locale} />
             <StoreGroup title={t.character} items={stores.character} locale={locale} />
             <StoreGroup title={t.music} items={stores.music} locale={locale} />
             <StoreGroup title={t.bgm} items={stores.bgm} locale={locale} />
