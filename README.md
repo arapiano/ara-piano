@@ -1,7 +1,6 @@
 # ARA PIANO Redesign — Local Working Copy
 
-ARA PIANOウェブサイトの新デザインを、安全なローカル作業ブランチで保存したものです。
-公開中サイト、`main`ブランチ、本番環境には反映していません。
+ARA PIANO公式サイトと、確認済みデータのみを表示する Sheet Music Library の作業コピーです。
 
 ## 次回の作業開始場所
 
@@ -11,7 +10,7 @@ ARA PIANOウェブサイトの新デザインを、安全なローカル作業�
 /Users/kazumasaaramoto/Documents/Codex/2026-08-24/x20-less-is-more-x20-ara/outputs/ara-piano-redesign
 ```
 
-作業ブランチ：`codex/ara-piano-redesign-20260826`
+作業ブランチ：`codex/sheet-library-phase1`
 
 ## ローカルプレビュー
 
@@ -22,7 +21,9 @@ cd "/Users/kazumasaaramoto/Documents/Codex/2026-08-24/x20-less-is-more-x20-ara/o
 npm run dev -- --port 3001
 ```
 
-ブラウザで <http://localhost:3001/> を開きます。英語版は <http://localhost:3001/en> です。
+ブラウザで <http://localhost:3001/> を開きます。楽譜ライブラリは
+<http://localhost:3001/sheet-music>、英語版は
+<http://localhost:3001/en/sheet-music> です。
 
 本番ビルドに近い状態で確認する場合：
 
@@ -42,6 +43,15 @@ npm run start -- --port 3001
 
 グローバルナビゲーションは `About / Store / YouTube / Contact / EN` のみです。
 
+## 楽譜ライブラリ
+
+- 全取得データは削除せず、`src/data/song-library.json` と `data/arrangement-master.csv` に保持しています。
+- 公開画面では `publication_status=published` の確認済みアレンジだけを表示します。
+- 未公開・要確認データは `reports/unpublished-arrangements.csv` で確認できます。
+- 公開件数は `reports/publication-status.json` に日英別・サービス別で記録されます。
+- YouTube概要欄の取得キャッシュは `data/imports/youtube-descriptions.json` に保存済みです。
+- データの修正と再生成手順は `docs/sheet-music-library.md` を参照してください。
+
 ## 主なファイル
 
 - `src/app/components/BrandSite.tsx` — 日英共通のページ内容、メニュー、受賞歴、フォーム処理
@@ -52,26 +62,31 @@ npm run start -- --port 3001
 - `public/ara-chan.png` — アラちゃん画像（240×240px、透過PNG）
 - `REDESIGN_PLAN.md` — 現行サイトから新デザインへの移行メモ
 
-## 実装済み・次回の最終確認対象
+## 検証コマンド
 
-以下はコードと画像への反映まで完了しています。次回、本番反映前に実画面とリンク先を改めて確認してください。
-
-- [ ] アラちゃん画像の追加状態とデスクトップ／スマートフォンでの表示サイズ
-- [ ] YouTube動画「スパークル」への差し替えとサムネイル・リンク
-- [ ] 登録者数「17万人を超え」「170K+」の表記
-- [ ] プロフィール内「Awards & Press / 受賞歴・掲載実績」アコーディオン
-- [ ] スマートフォン表示、全外部リンク、Contactフォームの最終動作確認
+```bash
+npm run catalog:youtube:reconcile
+npm run catalog:group:validate
+npm run validate:data
+npm run lint
+npm run build -- --webpack
+```
 
 ## 本番反映前の注意事項
 
-- 2016年のThe International Indie Gathering指定URLは、現在無関係と思われる別ドメインへ転送されるため、安全な公式アーカイブURLを確認してから公開すること。
-- ContactはFormspreeの既存送信先 `https://formspree.io/f/xykqkgbq` を保持している。実際の通知を発生させる本送信テストは未実施。
-- デプロイ、公開サイト更新、`main`へのマージ、リモートへのpushは、画面確認と明示的な承認後に行うこと。
+- `.env.local` の `YOUTUBE_DATA_API_KEY` はGit管理外です。値をログ、報告書、公開環境へ含めないでください。
+- 未確認の楽譜リンクを公開へ移す前に、アレンジとの対応を手動確認してください。
+- Contactは既存のFormspree送信先とバリデーションを維持しています。
 
 ## 復元情報
 
 - 元サイト保存タグ：`backup/pre-redesign-20260826-212253`
 - 元サイト完全バックアップ：`../backups/ara-piano-20260826-212253`
 - 2026-08-27復旧スナップショット：`backup/ara-piano-recovered-20260827-054619`
+- 楽譜ライブラリ公開直前タグ：`backup/pre-sheet-library-publication-20261221-214730`
 
-日時付きの最新保存ブランチ／タグは、このREADMEを更新したコミットと同じ地点を参照します。
+公開前の状態へ戻す場合は、対象タグから新しい復元ブランチを作成してください。
+
+```bash
+git switch -c restore/pre-sheet-library-publication backup/pre-sheet-library-publication-20261221-214730
+```

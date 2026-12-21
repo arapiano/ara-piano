@@ -1,4 +1,10 @@
-# ARA PIANO Sheet Music Library — Phase 2.5
+# ARA PIANO Sheet Music Library — Publication and data operations
+
+## Publication status
+
+The complete imported catalogue remains in the repository. The public Japanese and English views render only arrangements whose `publicationStatus` is `published`. Publication currently requires either an owner-curated arrangement override or an exact product URL confirmed in an ARA PIANO YouTube description. All other arrangements remain `review` and are listed in `reports/unpublished-arrangements.csv`.
+
+Run `npm run catalog:youtube:reconcile` after an approved CSV correction. This rebuilds the grouped catalogue, the one-row-per-arrangement master, and `reports/publication-status.json`. Never change a review row to published solely because titles look similar.
 
 ## YouTube-first reconciliation
 
