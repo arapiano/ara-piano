@@ -11,9 +11,11 @@ const overrides = new Map([
 ].map((row) => [row.record_id, row.song_id]));
 const arrangementOverridePath = new URL("../data/arrangement-overrides.csv", import.meta.url);
 const youtubeArrangementOverridePath = new URL("../data/youtube-arrangement-overrides.csv", import.meta.url);
+const youtubeArrangementOverrides = new Map((fs.existsSync(youtubeArrangementOverridePath) ? parseCsv(fs.readFileSync(youtubeArrangementOverridePath, "utf8")) : []).map((row) => [row.record_id, row]));
+const curatedArrangementOverrides = new Map((fs.existsSync(arrangementOverridePath) ? parseCsv(fs.readFileSync(arrangementOverridePath, "utf8")) : []).map((row) => [row.record_id, row]));
 const arrangementOverrides = new Map([
-  ...(fs.existsSync(youtubeArrangementOverridePath) ? parseCsv(fs.readFileSync(youtubeArrangementOverridePath, "utf8")) : []),
-  ...(fs.existsSync(arrangementOverridePath) ? parseCsv(fs.readFileSync(arrangementOverridePath, "utf8")) : []),
+  ...youtubeArrangementOverrides.values(),
+  ...curatedArrangementOverrides.values(),
 ].map((row) => [row.record_id, row]));
 const metadataOverridePath = new URL("../data/song-metadata-overrides.csv", import.meta.url);
 const metadataOverrides = new Map((fs.existsSync(metadataOverridePath) ? parseCsv(fs.readFileSync(metadataOverridePath, "utf8")) : []).map((row) => [row.song_id, row]));
@@ -103,9 +105,12 @@ const songs = [...groups.entries()].map(([id, arrangements]) => {
       const override = overrideRows.find((row) => row.label_ja || row.label_en || row.youtube_url);
       const supplemental = listingSupplements.filter((row) => row.arrangement_id === arrangementId).map((row) => ({ service: row.service, url: row.url }));
       const listings = [...new Map([...records.flatMap((record) => record.purchaseLinks), ...supplemental].map((link) => [`${link.service}\t${link.url}`, { service: link.service, url: link.url }])).values()];
+      const recordIds = records.map((record) => record.id || record.slug);
+      const ownerConfirmed = recordIds.some((recordId) => curatedArrangementOverrides.has(recordId));
+      const youtubeConfirmed = recordIds.some((recordId) => youtubeArrangementOverrides.has(recordId));
       return {
         id: arrangementId,
-        sourceRecordIds: records.map((record) => record.id || record.slug),
+        sourceRecordIds: recordIds,
         legacySlug: item.slug,
         legacySlugs: records.map((record) => record.slug),
         label: { ja: override?.label_ja || "", en: override?.label_en || "" },
@@ -119,6 +124,8 @@ const songs = [...groups.entries()].map(([id, arrangements]) => {
         features: item.features,
         youtubeId: youtubeId(override?.youtube_url) || records.find((record) => record.youtubeId)?.youtubeId,
         verification: item.verification,
+        publicationStatus: ownerConfirmed || youtubeConfirmed ? "published" : "review",
+        publicationEvidence: ownerConfirmed ? "owner-confirmed" : youtubeConfirmed ? "youtube-description-exact-url" : "unverified-source-record",
         listings,
       };
     }),
@@ -138,6 +145,22 @@ const reviewRows = songs.filter((song) => song.arrangements.length > 1).map((son
 fs.writeFileSync(new URL("../reports/song-grouping-review.csv", import.meta.url), toCsv(reviewRows, ["song_id", "title", "artist", "arrangements", "legacy_slugs"]));
 const serviceCounts = {};
 for (const song of songs) for (const arrangement of song.arrangements) for (const listing of arrangement.listings) serviceCounts[listing.service] = (serviceCounts[listing.service] || 0) + 1;
-const stats = { songs: songs.length, arrangements: arrangementCount, sourceRecords: sourceRecordCount, listings: afterLinks, services: serviceCounts, groupedSongs: reviewRows.length };
+const publishedArrangements = songs.flatMap((song) => song.arrangements).filter((arrangement) => arrangement.publicationStatus === "published");
+const publishedSongs = songs.filter((song) => song.arrangements.some((arrangement) => arrangement.publicationStatus === "published"));
+const publishedListings = publishedArrangements.flatMap((arrangement) => arrangement.listings);
+const publishedServiceCounts = {};
+for (const listing of publishedListings) publishedServiceCounts[listing.service] = (publishedServiceCounts[listing.service] || 0) + 1;
+const stats = { songs: songs.length, arrangements: arrangementCount, sourceRecords: sourceRecordCount, listings: afterLinks, services: serviceCounts, groupedSongs: reviewRows.length, publishedSongs: publishedSongs.length, publishedArrangements: publishedArrangements.length, publishedListings: publishedListings.length, publishedServices: publishedServiceCounts, reviewSongs: songs.length - publishedSongs.length, reviewArrangements: arrangementCount - publishedArrangements.length };
 fs.writeFileSync(new URL("../reports/song-library-stats.json", import.meta.url), JSON.stringify(stats, null, 2) + "\n");
+const marketStats = (services) => {
+  const arrangements = songs.flatMap((song) => song.arrangements.map((arrangement) => ({ song, arrangement }))).filter(({ arrangement }) => arrangement.publicationStatus === "published" && arrangement.listings.some((listing) => services.includes(listing.service)));
+  const visibleSongs = new Set(arrangements.map(({ song }) => song.id));
+  const links = arrangements.flatMap(({ arrangement }) => arrangement.listings.filter((listing) => services.includes(listing.service)));
+  const serviceCounts = Object.fromEntries(services.map((service) => [service, links.filter((listing) => listing.service === service).length]));
+  return { songs: visibleSongs.size, arrangements: arrangements.length, youtubeLinks: arrangements.filter(({ arrangement }) => arrangement.youtubeId).length, purchaseLinks: links.length, services: serviceCounts };
+};
+const publicationStats = { overall: { songs: publishedSongs.length, arrangements: publishedArrangements.length, youtubeLinks: publishedArrangements.filter((arrangement) => arrangement.youtubeId).length, purchaseLinks: publishedListings.length, services: publishedServiceCounts }, ja: marketStats(["Piascore", "mymusic5", "kokomu", "mucome"]), en: marketStats(["mymusic5", "Mapianist"]), review: { songs: songs.length - publishedSongs.length, arrangements: arrangementCount - publishedArrangements.length } };
+fs.writeFileSync(new URL("../reports/publication-status.json", import.meta.url), JSON.stringify(publicationStats, null, 2) + "\n");
+const unpublishedRows = songs.flatMap((song) => song.arrangements.filter((arrangement) => arrangement.publicationStatus !== "published").map((arrangement) => ({ song_id: song.id, arrangement_id: arrangement.id, title: song.title.ja, artist: song.artist.ja, evidence: arrangement.publicationEvidence, services: arrangement.listings.map((listing) => listing.service).join("|"), source_record_ids: arrangement.sourceRecordIds.join("|") })));
+fs.writeFileSync(new URL("../reports/unpublished-arrangements.csv", import.meta.url), toCsv(unpublishedRows, ["song_id", "arrangement_id", "title", "artist", "evidence", "services", "source_record_ids"]));
 console.log(JSON.stringify(stats, null, 2));

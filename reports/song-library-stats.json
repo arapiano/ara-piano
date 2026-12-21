@@ -10,5 +10,17 @@
     "mymusic5": 101,
     "mucome": 174
   },
-  "groupedSongs": 9
+  "groupedSongs": 9,
+  "publishedSongs": 369,
+  "publishedArrangements": 370,
+  "publishedListings": 1045,
+  "publishedServices": {
+    "Piascore": 302,
+    "kokomu": 366,
+    "Mapianist": 103,
+    "mymusic5": 100,
+    "mucome": 174
+  },
+  "reviewSongs": 65,
+  "reviewArrangements": 73
 }

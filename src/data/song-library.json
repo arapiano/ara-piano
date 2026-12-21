@@ -64,6 +64,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "kokomu",
@@ -138,6 +140,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "kokomu",
@@ -214,6 +218,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -305,6 +311,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -391,6 +399,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -483,6 +493,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -558,6 +570,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -636,6 +650,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -712,6 +728,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -795,6 +813,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -873,6 +893,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -949,6 +971,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -1036,6 +1060,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -1116,6 +1142,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -1196,6 +1224,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -1280,6 +1310,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -1359,6 +1391,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -1439,6 +1473,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -1527,6 +1563,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -1611,6 +1649,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -1692,6 +1732,8 @@
           "status": "needs-review",
           "fields": []
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -1779,6 +1821,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -1866,6 +1910,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -1937,6 +1983,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -2017,6 +2065,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -2099,6 +2149,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "kokomu",
@@ -2169,6 +2221,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -2248,6 +2302,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -2335,6 +2391,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -2415,6 +2473,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -2497,6 +2557,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "kokomu",
@@ -2567,6 +2629,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -2647,6 +2711,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -2739,6 +2805,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -2823,6 +2891,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -2907,6 +2977,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -2991,6 +3063,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -3075,6 +3149,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -3158,6 +3234,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -3238,6 +3316,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -3318,6 +3398,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -3408,6 +3490,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -3495,6 +3579,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -3571,6 +3657,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -3655,6 +3743,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -3747,6 +3837,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -3838,6 +3930,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -3917,6 +4011,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -4008,6 +4104,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -4083,6 +4181,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -4164,6 +4264,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -4254,6 +4356,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -4328,6 +4432,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -4399,6 +4505,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -4482,6 +4590,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -4563,6 +4673,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -4647,6 +4759,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -4726,6 +4840,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -4806,6 +4922,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -4888,6 +5006,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -4966,6 +5086,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -5056,6 +5178,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -5139,6 +5263,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -5222,6 +5348,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -5306,6 +5434,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -5389,6 +5519,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -5460,6 +5592,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -5543,6 +5677,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -5626,6 +5762,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -5716,6 +5854,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -5804,6 +5944,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -5891,6 +6033,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -5971,6 +6115,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -6057,6 +6203,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -6128,6 +6276,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -6202,6 +6352,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -6280,6 +6432,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -6368,6 +6522,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -6452,6 +6608,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -6527,6 +6685,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -6601,6 +6761,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "kokomu",
@@ -6671,6 +6833,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -6747,6 +6911,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -6829,6 +6995,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -6904,6 +7072,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -6996,6 +7166,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -7075,6 +7247,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -7158,6 +7332,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -7237,6 +7413,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -7316,6 +7494,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -7395,6 +7575,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -7482,6 +7664,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -7565,6 +7749,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -7645,6 +7831,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -7735,6 +7923,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -7819,6 +8009,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -7903,6 +8095,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -7982,6 +8176,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -8060,6 +8256,8 @@
           ],
           "source": "generated-service:mymusic5 public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "mymusic5",
@@ -8138,6 +8336,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -8214,6 +8414,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -8261,6 +8463,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "kokomu",
@@ -8335,6 +8539,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -8406,6 +8612,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -8477,6 +8685,8 @@
           "status": "needs-review",
           "fields": []
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -8569,6 +8779,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -8649,6 +8861,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -8729,6 +8943,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -8809,6 +9025,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -8889,6 +9107,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -8973,6 +9193,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -9056,6 +9278,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -9131,6 +9355,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -9207,6 +9433,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -9290,6 +9518,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -9370,6 +9600,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -9450,6 +9682,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -9528,6 +9762,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -9607,6 +9843,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -9699,6 +9937,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -9787,6 +10027,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -9879,6 +10121,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -9961,6 +10205,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -10048,6 +10294,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -10131,6 +10379,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -10206,6 +10456,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -10289,6 +10541,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -10368,6 +10622,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -10442,6 +10698,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -10518,6 +10776,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -10602,6 +10862,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -10684,6 +10946,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "kokomu",
@@ -10754,6 +11018,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -10829,6 +11095,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -10907,6 +11175,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -10993,6 +11263,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -11077,6 +11349,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -11156,6 +11430,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -11230,6 +11506,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -11305,6 +11583,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -11379,6 +11659,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -11454,6 +11736,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -11540,6 +11824,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -11626,6 +11912,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Mapianist",
@@ -11713,6 +12001,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -11801,6 +12091,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -11893,6 +12185,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -11971,6 +12265,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "kokomu",
@@ -12041,6 +12337,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -12122,6 +12420,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -12210,6 +12510,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -12299,6 +12601,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -12392,6 +12696,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -12485,6 +12791,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -12572,6 +12880,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -12652,6 +12962,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -12741,6 +13053,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -12825,6 +13139,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -12905,6 +13221,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -12989,6 +13307,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -13076,6 +13396,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -13160,6 +13482,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -13244,6 +13568,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -13329,6 +13655,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -13413,6 +13741,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -13502,6 +13832,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -13590,6 +13922,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -13674,6 +14008,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -13754,6 +14090,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -13833,6 +14171,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -13913,6 +14253,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -13992,6 +14334,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -14067,6 +14411,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -14150,6 +14496,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -14225,6 +14573,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -14310,6 +14660,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -14394,6 +14746,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -14482,6 +14836,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -14566,6 +14922,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -14650,6 +15008,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -14724,6 +15084,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -14799,6 +15161,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "kokomu",
@@ -14846,6 +15210,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "kokomu",
@@ -14916,6 +15282,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -14993,6 +15361,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -15076,6 +15446,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "kokomu",
@@ -15153,6 +15525,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -15237,6 +15611,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -15321,6 +15697,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -15410,6 +15788,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -15502,6 +15882,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -15582,6 +15964,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -15662,6 +16046,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -15750,6 +16136,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -15833,6 +16221,8 @@
           "status": "needs-review",
           "fields": []
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -15921,6 +16311,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -16000,6 +16392,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -16075,6 +16469,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -16146,6 +16542,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -16230,6 +16628,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -16314,6 +16714,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -16406,6 +16808,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -16490,6 +16894,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -16573,6 +16979,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -16648,6 +17056,8 @@
           "status": "needs-review",
           "fields": []
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -16740,6 +17150,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -16824,6 +17236,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -16912,6 +17326,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -16996,6 +17412,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -17076,6 +17494,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -17160,6 +17580,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -17246,6 +17668,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "kokomu",
@@ -17316,6 +17740,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -17392,6 +17818,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -17479,6 +17907,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -17554,6 +17984,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -17634,6 +18066,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -17723,6 +18157,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -17819,6 +18255,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -17916,6 +18354,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -18013,6 +18453,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -18100,6 +18542,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -18181,6 +18625,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -18272,6 +18718,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -18351,6 +18799,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -18426,6 +18876,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -18506,6 +18958,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -18583,6 +19037,8 @@
           "status": "needs-review",
           "fields": []
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -18674,6 +19130,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -18754,6 +19212,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -18846,6 +19306,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -18926,6 +19388,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -19010,6 +19474,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -19094,6 +19560,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -19173,6 +19641,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -19255,6 +19725,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -19331,6 +19803,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -19415,6 +19889,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -19498,6 +19974,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -19581,6 +20059,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -19661,6 +20141,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -19745,6 +20227,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -19825,6 +20309,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -19909,6 +20395,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -19987,6 +20475,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -20062,6 +20552,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "kokomu",
@@ -20109,6 +20601,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "kokomu",
@@ -20179,6 +20673,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -20255,6 +20751,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -20343,6 +20841,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -20427,6 +20927,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -20520,6 +21022,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -20612,6 +21116,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -20691,6 +21197,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -20771,6 +21279,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -20859,6 +21369,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -20946,6 +21458,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -21021,6 +21535,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -21105,6 +21621,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -21185,6 +21703,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -21264,6 +21784,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -21352,6 +21874,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -21434,6 +21958,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -21509,6 +22035,8 @@
           ],
           "source": "generated-service:kokomu public listing; candidate:ara-pia-117037"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -21585,6 +22113,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -21664,6 +22194,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -21742,6 +22274,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -21813,6 +22347,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -21893,6 +22429,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -21972,6 +22510,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -22055,6 +22595,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -22135,6 +22677,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -22219,6 +22763,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -22307,6 +22853,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -22380,6 +22928,8 @@
           "status": "needs-review",
           "fields": []
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -22467,6 +23017,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -22542,6 +23094,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -22621,6 +23175,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -22704,6 +23260,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -22784,6 +23342,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -22859,6 +23419,8 @@
           "status": "needs-review",
           "fields": []
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -22947,6 +23509,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -23027,6 +23591,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -23107,6 +23673,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -23183,6 +23751,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -23230,6 +23800,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "kokomu",
@@ -23300,6 +23872,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -23376,6 +23950,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -23468,6 +24044,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -23551,6 +24129,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -23627,6 +24207,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -23706,6 +24288,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -23790,6 +24374,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -23877,6 +24463,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -23973,6 +24561,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -24066,6 +24656,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -24158,6 +24750,8 @@
           "status": "needs-review",
           "fields": []
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -24245,6 +24839,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -24334,6 +24930,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -24417,6 +25015,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -24500,6 +25100,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -24584,6 +25186,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -24664,6 +25268,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -24744,6 +25350,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -24823,6 +25431,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -24907,6 +25517,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -24986,6 +25598,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -25070,6 +25684,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -25145,6 +25761,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -25229,6 +25847,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -25309,6 +25929,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -25392,6 +26014,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -25477,6 +26101,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -25569,6 +26195,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -25649,6 +26277,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -25733,6 +26363,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -25813,6 +26445,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -25902,6 +26536,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -25993,6 +26629,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -26072,6 +26710,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -26152,6 +26792,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -26236,6 +26878,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -26320,6 +26964,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -26404,6 +27050,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -26487,6 +27135,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -26566,6 +27216,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -26645,6 +27297,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -26716,6 +27370,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -26799,6 +27455,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -26888,6 +27546,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -26969,6 +27629,8 @@
           "status": "needs-review",
           "fields": []
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -27061,6 +27723,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -27140,6 +27804,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -27229,6 +27895,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -27321,6 +27989,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -27405,6 +28075,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -27485,6 +28157,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -27532,6 +28206,8 @@
           ],
           "source": "generated-service:kokomu public listing; candidate:ara-pia-356872"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "kokomu",
@@ -27602,6 +28278,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -27683,6 +28361,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -27771,6 +28451,8 @@
           "status": "needs-review",
           "fields": []
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -27868,6 +28550,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -27959,6 +28643,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -28039,6 +28725,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -28123,6 +28811,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -28202,6 +28892,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -28278,6 +28970,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -28362,6 +29056,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -28450,6 +29146,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -28541,6 +29239,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -28625,6 +29325,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -28720,6 +29422,8 @@
           "status": "needs-review",
           "fields": []
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "owner-confirmed",
         "listings": [
           {
             "service": "Piascore",
@@ -28786,6 +29490,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "owner-confirmed",
         "listings": [
           {
             "service": "Piascore",
@@ -28883,6 +29589,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -28971,6 +29679,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -29055,6 +29765,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -29138,6 +29850,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -29212,6 +29926,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -29287,6 +30003,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -29374,6 +30092,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -29453,6 +30173,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -29533,6 +30255,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -29613,6 +30337,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -29693,6 +30419,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -29781,6 +30509,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -29864,6 +30594,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -29939,6 +30671,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -30023,6 +30757,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -30103,6 +30839,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -30187,6 +30925,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -30271,6 +31011,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -30351,6 +31093,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -30435,6 +31179,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -30514,6 +31260,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -30598,6 +31346,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -30686,6 +31436,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -30774,6 +31526,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -30856,6 +31610,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -30932,6 +31688,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -31016,6 +31774,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -31100,6 +31860,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -31174,6 +31936,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -31249,6 +32013,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "kokomu",
@@ -31296,6 +32062,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -31371,6 +32139,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -31451,6 +32221,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -31531,6 +32303,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -31611,6 +32385,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -31658,6 +32434,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "kokomu",
@@ -31728,6 +32506,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Piascore",
@@ -31804,6 +32584,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -31896,6 +32678,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -31981,6 +32765,8 @@
           "status": "needs-review",
           "fields": []
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -32069,6 +32855,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -32144,6 +32932,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -32224,6 +33014,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -32308,6 +33100,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -32388,6 +33182,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -32472,6 +33268,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -32552,6 +33350,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -32643,6 +33443,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -32719,6 +33521,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -32808,6 +33612,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -32900,6 +33706,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -32988,6 +33796,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -33081,6 +33891,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -33173,6 +33985,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -33255,6 +34069,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -33338,6 +34154,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -33413,6 +34231,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -33497,6 +34317,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -33580,6 +34402,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -33659,6 +34483,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -33739,6 +34565,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -33823,6 +34651,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -33903,6 +34733,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -33983,6 +34815,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -34062,6 +34896,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -34146,6 +34982,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -34230,6 +35068,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -34313,6 +35153,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -34387,6 +35229,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -34462,6 +35306,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -34542,6 +35388,8 @@
           ],
           "source": "generated-service:kokomu public listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "kokomu",
@@ -34631,6 +35479,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -34719,6 +35569,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -34799,6 +35651,8 @@
           ],
           "source": "Piascore public publisher listing"
         },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
         "listings": [
           {
             "service": "Piascore",
@@ -34877,6 +35731,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -34951,6 +35807,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -35025,6 +35883,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -35099,6 +35959,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -35173,6 +36035,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -35247,6 +36111,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -35321,6 +36187,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -35395,6 +36263,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -35469,6 +36339,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -35543,6 +36415,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -35617,6 +36491,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -35691,6 +36567,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -35765,6 +36643,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -35840,6 +36720,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -35887,6 +36769,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",
@@ -35961,6 +36845,8 @@
           ],
           "source": "generated-service:Mapianist public listing"
         },
+        "publicationStatus": "review",
+        "publicationEvidence": "unverified-source-record",
         "listings": [
           {
             "service": "Mapianist",

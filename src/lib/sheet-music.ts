@@ -42,6 +42,8 @@ export type SongArrangement = {
   features: LocalizedText;
   youtubeId?: string;
   verification?: SheetMusic["verification"];
+  publicationStatus: "published" | "review";
+  publicationEvidence: "owner-confirmed" | "youtube-description-exact-url" | "unverified-source-record";
   listings: Listing[];
 };
 export type Song = {
@@ -74,7 +76,7 @@ export function visibleListings(locale: Locale, arrangement: SongArrangement) {
 }
 
 export function visibleArrangements(locale: Locale, song: Song) {
-  return song.arrangements.filter((arrangement) => visibleListings(locale, arrangement).length > 0);
+  return song.arrangements.filter((arrangement) => arrangement.publicationStatus === "published" && visibleListings(locale, arrangement).length > 0);
 }
 
 export function visibleSongs(locale: Locale) {

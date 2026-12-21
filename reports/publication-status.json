@@ -1,0 +1,41 @@
+{
+  "overall": {
+    "songs": 369,
+    "arrangements": 370,
+    "youtubeLinks": 370,
+    "purchaseLinks": 1045,
+    "services": {
+      "Piascore": 302,
+      "kokomu": 366,
+      "Mapianist": 103,
+      "mymusic5": 100,
+      "mucome": 174
+    }
+  },
+  "ja": {
+    "songs": 369,
+    "arrangements": 370,
+    "youtubeLinks": 370,
+    "purchaseLinks": 942,
+    "services": {
+      "Piascore": 302,
+      "mymusic5": 100,
+      "kokomu": 366,
+      "mucome": 174
+    }
+  },
+  "en": {
+    "songs": 118,
+    "arrangements": 119,
+    "youtubeLinks": 119,
+    "purchaseLinks": 203,
+    "services": {
+      "mymusic5": 100,
+      "Mapianist": 103
+    }
+  },
+  "review": {
+    "songs": 65,
+    "arrangements": 73
+  }
+}

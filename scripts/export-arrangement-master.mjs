@@ -30,10 +30,12 @@ for (const song of songs) for (const arrangement of song.arrangements) {
     mapianist_url: urls.Mapianist,
     other_links: urls["Music Bells"],
     verification: arrangement.verification?.status || "",
+    publication_status: arrangement.publicationStatus,
+    publication_evidence: arrangement.publicationEvidence,
     source_record_ids: arrangement.sourceRecordIds.join("|"),
     legacy_slugs: arrangement.legacySlugs.join("|"),
   });
 }
-const columns = ["song_id", "arrangement_id", "title_ja", "title_en", "title_aliases", "artist_ja", "artist_en", "composer_ja", "composer_en", "difficulty", "transposition", "keys", "length", "version_ja", "version_en", "youtube_url", "piascore_url", "mymusic5_url", "kokomu_url", "mucome_url", "mapianist_url", "other_links", "verification", "source_record_ids", "legacy_slugs"];
+const columns = ["song_id", "arrangement_id", "title_ja", "title_en", "title_aliases", "artist_ja", "artist_en", "composer_ja", "composer_en", "difficulty", "transposition", "keys", "length", "version_ja", "version_en", "youtube_url", "piascore_url", "mymusic5_url", "kokomu_url", "mucome_url", "mapianist_url", "other_links", "verification", "publication_status", "publication_evidence", "source_record_ids", "legacy_slugs"];
 fs.writeFileSync(new URL("../data/arrangement-master.csv", import.meta.url), toCsv(rows, columns));
 console.log(`Exported ${rows.length} arrangements to data/arrangement-master.csv`);
