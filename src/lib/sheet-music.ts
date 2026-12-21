@@ -7,19 +7,21 @@ export type Arrangement = "solo" | "choral-accompaniment";
 export type ScoreLength = "full" | "short";
 
 export type SheetMusic = {
+  id?: string;
   slug: string;
   title: LocalizedText;
   artist: LocalizedText;
   composer?: LocalizedText;
-  difficulty: Difficulty;
-  keys: 61 | 88;
-  arrangement: Arrangement;
-  length: ScoreLength;
-  genre: string;
+  difficulty: Difficulty | null;
+  keys: 61 | 88 | null;
+  arrangement: Arrangement | null;
+  length: ScoreLength | null;
+  genre: string | null;
   occasions: string[];
   features: LocalizedText;
   youtubeId?: string;
   purchaseLinks: { service: string; url: string }[];
+  verification?: { status: "verified" | "needs-review"; fields: string[]; source?: string };
 };
 
 export const sheetMusic = rawSheetMusic as SheetMusic[];

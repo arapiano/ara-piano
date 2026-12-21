@@ -7,7 +7,16 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "validate:data": "node scripts/validate-sheet-music.mjs"
+    "validate:data": "node scripts/validate-sheet-music.mjs",
+    "catalog:export": "node scripts/export-sheet-catalog.mjs",
+    "catalog:import": "node scripts/import-sheet-catalog.mjs && node scripts/validate-sheet-music.mjs",
+    "catalog:collect:piascore": "node scripts/collect-piascore.mjs",
+    "catalog:collect:kokomu": "node scripts/collect-public-catalog.mjs kokomu",
+    "catalog:collect:mapianist": "node scripts/collect-public-catalog.mjs mapianist",
+    "catalog:collect:mymusic5": "node scripts/collect-public-catalog.mjs mymusic5",
+    "catalog:match": "node scripts/match-service-links.mjs",
+    "catalog:match:apply": "node scripts/match-service-links.mjs --apply-high-confidence",
+    "catalog:audit": "node scripts/audit-sheet-catalog.mjs"
   },
   "dependencies": {
     "next": "16.4.2",

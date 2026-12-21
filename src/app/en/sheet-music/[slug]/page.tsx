@@ -10,8 +10,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const score = getSheetMusic(slug);
   if (!score) return {};
   return {
-    title: `${score.title.en} Sheet Music | ARA PIANO`,
-    description: `${score.title.en} piano arrangement by ARA PIANO. ${score.features.en}`,
+    title: `${score.title.en || score.title.ja} Sheet Music | ARA PIANO`,
+    description: `${score.title.en || score.title.ja} piano arrangement by ARA PIANO.${score.features.en ? ` ${score.features.en}` : ""}`,
     alternates: { canonical: `/en/sheet-music/${slug}`, languages: { ja: `/sheet-music/${slug}`, en: `/en/sheet-music/${slug}` } },
   };
 }

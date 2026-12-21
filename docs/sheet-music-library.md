@@ -1,34 +1,84 @@
-# ARA PIANO Sheet Music Library — Phase 1
+# ARA PIANO Sheet Music Library — Phase 2
 
 ## Source of truth
 
-`src/data/sheet-music.json` is the single source for the Japanese and English library. The list page, filters, detail routes, metadata, and sitemap are generated from this file.
+`data/sheet-music-master.csv` is the editable master catalogue. `npm run catalog:import` converts it to `src/data/sheet-music.json`, which drives the Japanese and English list pages, filters, detail routes, metadata, and sitemap.
 
-The 12 initial records are a prototype set manually curated from ARA PIANO's public Piascore publisher page on 2026-10-24. Product titles, credited names, difficulty labels, and product URLs were checked against the visible listing. Keyboard size, arrangement category, length category, genre, occasion, and bilingual descriptions are prototype editorial classifications and must be reviewed against each score before production.
+Each row represents one arrangement. Different services for the same arrangement belong in that row's service URL columns. Different difficulty, arrangement, or length variants remain separate rows with permanent IDs.
 
-No automated scraping is used. Before any future automated import, confirm each service's current terms and API/export options. Prefer an official export, creator dashboard data, or an owner-maintained spreadsheet.
+Unknown fields stay blank. The importer converts blanks to `null`, and the interface displays them as unverified rather than inventing values.
+
+## Current catalogue snapshot
+
+- 323 products from ARA PIANO's public Piascore publisher catalogue
+- 40 high-confidence kokomu URLs attached only when the normalized title and credited artist match and there is exactly one source candidate
+- Public candidate files: kokomu 383, Mapianist 134, mymusic5 10
+- mucome and Music Bells were not automatically collected because their terms or crawl rules do not permit the required automated catalogue retrieval
+
+The candidate report is `reports/service-link-suggestions.csv`. Rows that require editorial confirmation are intentionally not applied automatically.
 
 ## Add or update a score
 
-1. Open `src/data/sheet-music.json`.
-2. Duplicate one record and give it a permanent, unique lowercase `slug`.
-3. Fill both `ja` and `en` for title, artist, and features.
-4. Add one or more direct product URLs under `purchaseLinks`.
-5. Run `npm run validate:data`.
-6. Run `npm run build` and check `/sheet-music`, `/en/sheet-music`, and the new detail routes.
+1. Open `data/sheet-music-master.csv` in Google Sheets, Numbers, or Excel.
+2. Add one row for a new arrangement, or add service URLs to an existing arrangement.
+3. Keep `id` and `slug` permanent and unique. Do not reuse an ID after publication.
+4. Leave uncertain fields blank and set `verification_status` to `needs-review`.
+5. Export UTF-8 CSV to the same path.
+6. Run `npm run catalog:import`.
+7. Run `npm run catalog:audit`, `npm run lint`, and `npm run build -- --webpack`.
+8. Check `/sheet-music`, `/en/sheet-music`, and the affected detail pages.
 
-Allowed Phase 1 values are defined in `src/lib/sheet-music.ts`. A future spreadsheet importer should emit the same JSON shape, which means the front end will not need to change as the catalogue grows.
+For service data supplied separately, use `data/imports/service-links-template.csv`. Direct product URLs are preferred over shop or search-result URLs.
 
-## Recommended production workflow
+## Controlled fields
 
-- Maintain records in a shared spreadsheet with controlled dropdown values.
-- Export/transform to `sheet-music.json` in CI.
-- Reject duplicate slugs, missing translations, and invalid URLs with `validate:data`.
-- Add a conservative scheduled link checker only after confirming the terms and acceptable request rate for each sales service.
-- Keep product descriptions and YouTube description templates as derived outputs from the same data rather than separate manual copies.
+The accepted difficulty, keyboard, arrangement, length, genre, and occasion values are defined in `src/lib/sheet-music.ts` and checked by `scripts/validate-sheet-music.mjs`.
 
-## Phase 1 boundaries
+The `verification_status`, `review_fields`, and `source` columns preserve provenance and make incomplete records auditable. A record should be marked `verified` only after its score and direct purchase links have been checked.
 
-Implemented: cross-language search, six filter groups, direct sales links, responsive list, detail template, related-score suggestions, metadata, hreflang/canonical, and sitemap generation.
+## Commands
 
-Deferred until the core catalogue is verified: rankings, seasonal editorial features, analytics events, Search Console registration, automated external link checks, and production data import.
+```text
+npm run catalog:export          # JSON -> master CSV backup/export
+npm run catalog:import          # master CSV -> JSON + validation
+npm run catalog:audit           # service counts, review list, duplicates
+npm run catalog:match           # create cross-service match suggestions
+npm run catalog:match:apply     # apply only exact high-confidence matches
+npm run validate:data
+npm run lint
+npm run build -- --webpack
+```
+
+Collectors are deliberately separate and rate-limited. Run them only after reconfirming each service's current terms and crawl rules. Prefer creator-dashboard exports or owner-maintained data over public-page collection.
+
+## Google Sheets workflow
+
+Import `data/sheet-music-master.csv` into one Google Sheet and keep the column names unchanged. The sheet is the editing interface; the repository CSV remains the versioned input to the website. Download the sheet as CSV and replace the repository file before running `catalog:import`.
+
+This avoids entering the same title and metadata once per service. Purchase URLs for Piascore, mymusic5, kokomu, Mapianist, mucome, and Music Bells live on the same row.
+
+## Validation and reporting
+
+`catalog:audit` writes:
+
+- `reports/sheet-music-needs-review.csv`
+- `reports/sheet-music-possible-duplicates.csv`
+
+The data validator rejects duplicate IDs/slugs, malformed direct URLs, unsupported controlled values, and records with no purchase URL. External HTTP link checks must use service-specific request limits and terms; they are not run automatically during builds.
+
+Purchase links emit the browser event `ara:purchase-click` with `scoreId` and `service`. It is ready to connect to the site's approved analytics provider without changing the catalogue.
+
+## Remaining inputs required for full coverage
+
+To complete all services without unsafe scraping or false matches, export or copy the creator-owned product list for:
+
+- mymusic5 (the public server-rendered profile exposes only the first page)
+- mucome
+- Music Bells
+- any kokomu or Mapianist items that do not exactly match the Piascore title and credited artist
+
+Minimum useful columns are `service`, `product_url`, `title`, and `artist`. Difficulty and arrangement make matching safer when a song has multiple versions.
+
+## Scaling notes
+
+The UI renders the first 40 matches and progressively reveals more, so hundreds of records do not create hundreds of DOM rows at once. Search remains client-side for immediate filtering. If the catalogue grows beyond a few thousand records, move the index to a generated compact search file or server-side endpoint while preserving the same CSV workflow and interface.

@@ -12,9 +12,10 @@ for (const [index, score] of scores.entries()) {
   if (score.slug && slugs.has(score.slug)) errors.push(`${where}: duplicate slug`);
   slugs.add(score.slug);
   for (const field of ["title", "artist", "features"]) {
-    if (!score[field]?.ja || !score[field]?.en) errors.push(`${where}: ${field} requires ja and en`);
+    if (!score[field]?.ja && field !== "features") errors.push(`${where}: ${field}.ja is required`);
+    if (score.verification?.status === "verified" && (!score[field]?.ja || !score[field]?.en)) errors.push(`${where}: verified ${field} requires ja and en`);
   }
-  if (![61, 88].includes(score.keys)) errors.push(`${where}: keys must be 61 or 88`);
+  if (score.keys !== null && ![61, 88].includes(score.keys)) errors.push(`${where}: keys must be 61, 88, or null`);
   if (!Array.isArray(score.purchaseLinks) || score.purchaseLinks.length === 0) errors.push(`${where}: at least one purchase link is required`);
   for (const link of score.purchaseLinks ?? []) {
     try { new URL(link.url); } catch { errors.push(`${where}: invalid URL ${link.url}`); }

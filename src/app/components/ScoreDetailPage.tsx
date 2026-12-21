@@ -24,15 +24,15 @@ export default function ScoreDetailPage({ locale, score }: { locale: Locale; sco
         <div className="score-detail-body">
           <dl className="score-specs">
             {score.composer && <div><dt>{copy.composer}</dt><dd>{score.composer[locale]}</dd></div>}
-            <div><dt>{copy.difficulty}</dt><dd>{labels.difficulty[score.difficulty][locale]}</dd></div>
-            <div><dt>{copy.keyboard}</dt><dd>{score.keys}{locale === "ja" ? "鍵" : " keys"}</dd></div>
-            <div><dt>{copy.arrangement}</dt><dd>{labels.arrangement[score.arrangement][locale]}</dd></div>
-            <div><dt>{copy.version}</dt><dd>{labels.length[score.length][locale]}</dd></div>
+            <div><dt>{copy.difficulty}</dt><dd>{score.difficulty ? labels.difficulty[score.difficulty][locale] : "—"}</dd></div>
+            <div><dt>{copy.keyboard}</dt><dd>{score.keys ? `${score.keys}${locale === "ja" ? "鍵" : " keys"}` : "—"}</dd></div>
+            <div><dt>{copy.arrangement}</dt><dd>{score.arrangement ? labels.arrangement[score.arrangement][locale] : "—"}</dd></div>
+            <div><dt>{copy.version}</dt><dd>{score.length ? labels.length[score.length][locale] : "—"}</dd></div>
           </dl>
           <section className="score-description"><p className="detail-label">{copy.feature}</p><p>{score.features[locale]}</p></section>
           {score.youtubeId && <div className="score-video"><iframe src={`https://www.youtube-nocookie.com/embed/${score.youtubeId}`} title={`${score.title[locale]} YouTube`} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" /></div>}
           <section className="purchase-block"><p className="detail-label">{copy.purchase}</p><div>{score.purchaseLinks.map((link) => <a href={link.url} target="_blank" rel="noopener noreferrer" key={link.service}><strong>{link.service}</strong><span>{copy.external}</span></a>)}</div></section>
-          <section className="related-block"><p className="detail-label">{copy.related}</p><div>{related.map((item) => <Link href={`${basePath}/${item.slug}`} key={item.slug}><span>{item.title[locale]}</span><small>{item.artist[locale]} · {labels.difficulty[item.difficulty][locale]}</small></Link>)}</div></section>
+          <section className="related-block"><p className="detail-label">{copy.related}</p><div>{related.map((item) => <Link href={`${basePath}/${item.slug}`} key={item.slug}><span>{item.title[locale] || item.title.ja}</span><small>{item.artist[locale] || item.artist.ja}{item.difficulty ? ` · ${labels.difficulty[item.difficulty][locale]}` : ""}</small></Link>)}</div></section>
         </div>
       </article>
     </main>
