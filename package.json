@@ -19,6 +19,7 @@
     "catalog:integrate": "node scripts/match-service-links.mjs && node scripts/integrate-service-catalogs.mjs && npm run catalog:import",
     "catalog:group": "node scripts/build-song-library.mjs",
     "catalog:group:validate": "node scripts/validate-song-library.mjs",
+    "catalog:arrangements:review": "node scripts/find-arrangement-merge-candidates.mjs",
     "catalog:audit": "node scripts/audit-sheet-catalog.mjs"
   },
   "dependencies": {

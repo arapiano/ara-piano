@@ -9,6 +9,7 @@ const emptyFilters: Filters = { query: "", difficulties: [], keys: "", length: "
 const normalize = (value: string) => value.normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
 function versionLabel(item: SongArrangement, locale: Locale, index: number) {
+  if (item.label[locale]) return item.label[locale];
   const parts = [
     item.difficulty ? labels.difficulty[item.difficulty][locale] : null,
     item.transposition === "down-semitone" ? (locale === "ja" ? "半音下げ" : "Transposed") : null,

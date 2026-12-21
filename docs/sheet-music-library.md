@@ -1,4 +1,4 @@
-# ARA PIANO Sheet Music Library — Phase 2.3
+# ARA PIANO Sheet Music Library — Phase 2.4
 
 ## Source of truth
 
@@ -10,13 +10,21 @@ Each row represents one arrangement. Different services for the same arrangement
 
 ## Song grouping and corrections
 
-The generated library currently contains 664 unique songs, 808 arrangements, and 850 listing links. Grouping normalizes Japanese/English typography, spacing, punctuation, common difficulty/version suffixes, and known artist aliases, but only merges when normalized title and artist/composer identity agree.
+The generated library currently contains 664 unique songs, 806 arrangements, 808 source product records, and 850 listing links. Grouping normalizes Japanese/English typography, spacing, punctuation, common difficulty/version suffixes, and known artist aliases, but only merges when normalized title and artist/composer identity agree.
 
 Explicit title metadata is also separated into arrangement attributes. For example, `半音下げ` / `Transposed` becomes `transposition: "down-semitone"`, independently from difficulty. The list UI only displays attributes that are supported by source data.
 
 Manual corrections live in `data/song-group-overrides.csv`. Give multiple record IDs the same `song_id` to merge them; give a record its own `song_id` to split it. Run `npm run catalog:group` and `npm run catalog:group:validate` after editing. `reports/song-grouping-review.csv` lists groups requiring editorial review.
 
 The Phase 2.3 overrides explicitly merge four confirmed `戦場のメリークリスマス` records despite one malformed artist value, and explicitly keep the choral `旅立ちの日に` separate from 川嶋あい's `旅立ちの日に…`.
+
+## Arrangement merging and YouTube links
+
+`data/arrangement-overrides.csv` is the non-code editing surface for Phase 2.4. Assign the same `arrangement_id` to owner-confirmed products that are the same arrangement. The optional `label_ja`, `label_en`, and `youtube_url` columns control the version button and the YouTube link. To split an arrangement, give its source rows different arrangement IDs. To move a listing, change the corresponding record's arrangement ID. Product URLs remain in the master CSV.
+
+The confirmed `戦場のメリークリスマス` records are now two arrangements: standard early-intermediate and beginner/transposed/full-length. Both preserve their Piascore and kokomu links, and each has its matching YouTube video.
+
+Run `npm run catalog:arrangements:review` to generate `reports/arrangement-merge-candidates.csv`. Candidates require matching evidence from at least two known arrangement attributes (or an identical YouTube video) and are never merged automatically.
 
 All 808 legacy slugs remain generated and resolve through their owning Song. Canonical URLs use the representative Song slug.
 
@@ -71,6 +79,7 @@ npm run catalog:match:apply     # apply only exact high-confidence matches
 npm run catalog:integrate       # merge unique matches; keep all other public products separate
 npm run catalog:group           # rebuild Song -> Arrangement -> Listing data
 npm run catalog:group:validate  # prove that legacy slugs and every listing URL remain intact
+npm run catalog:arrangements:review # non-destructive possible duplicate report
 npm run validate:data
 npm run lint
 npm run build -- --webpack

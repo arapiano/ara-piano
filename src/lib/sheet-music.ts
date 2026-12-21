@@ -28,7 +28,10 @@ export type SheetMusic = {
 export type Listing = { service: string; url: string };
 export type SongArrangement = {
   id: string;
+  sourceRecordIds: string[];
   legacySlug: string;
+  legacySlugs: string[];
+  label: LocalizedText;
   difficulty: Difficulty | null;
   transposition: "down-semitone" | null;
   keys: 61 | 88 | null;

@@ -5,6 +5,8 @@ import { parseCsv, toCsv } from "./csv-utils.mjs";
 const scores = JSON.parse(fs.readFileSync(new URL("../src/data/sheet-music.json", import.meta.url), "utf8"));
 const overridePath = new URL("../data/song-group-overrides.csv", import.meta.url);
 const overrides = new Map((fs.existsSync(overridePath) ? parseCsv(fs.readFileSync(overridePath, "utf8")) : []).map((row) => [row.record_id, row.song_id]));
+const arrangementOverridePath = new URL("../data/arrangement-overrides.csv", import.meta.url);
+const arrangementOverrides = new Map((fs.existsSync(arrangementOverridePath) ? parseCsv(fs.readFileSync(arrangementOverridePath, "utf8")) : []).map((row) => [row.record_id, row]));
 
 const descriptorPattern = /(初級|初中級|初〜中級|初～中級|中級|中上級|中〜上級|上級|入門|初心者|簡単|半音下げ|原調|移調|transposed|フルサイズ|ショートサイズ|full\s*size|short\s*(size|ver(?:sion)?)|easy|beginner|intermediate|advanced|original\s*ver(?:sion)?|\d+\s*コーラス|ピアノ(?:ソロ)?|piano(?:\s*solo)?)/gi;
 const descriptorTest = new RegExp(descriptorPattern.source, "i");
@@ -32,6 +34,7 @@ function normalizePerson(value = "") {
 }
 const hash = (value) => createHash("sha1").update(value).digest("hex").slice(0, 12);
 const hasService = (score, service) => score.purchaseLinks.some((link) => link.service === service);
+const youtubeId = (value = "") => value.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/))([\w-]{11})/)?.[1] || "";
 
 const titleAliases = new Map();
 const personAliases = new Map();
@@ -65,6 +68,13 @@ const songs = [...groups.entries()].map(([id, arrangements]) => {
   const representative = arrangements.find((item) => hasService(item, "Piascore")) || arrangements[0];
   const titleAliasesList = [...new Set(arrangements.flatMap((item) => [item.title.ja, item.title.en]).filter(Boolean))];
   const artistAliases = [...new Set(arrangements.flatMap((item) => [item.artist.ja, item.artist.en, item.composer?.ja, item.composer?.en]).filter(Boolean))];
+  const arrangementGroups = new Map();
+  for (const item of arrangements) {
+    const recordId = item.id || item.slug;
+    const arrangementId = arrangementOverrides.get(recordId)?.arrangement_id || recordId;
+    if (!arrangementGroups.has(arrangementId)) arrangementGroups.set(arrangementId, []);
+    arrangementGroups.get(arrangementId).push(item);
+  }
   return {
     id,
     slug: representative.slug,
@@ -73,28 +83,38 @@ const songs = [...groups.entries()].map(([id, arrangements]) => {
     artist: { ja: representative.artist.ja || representative.artist.en, en: representative.artist.en || representative.artist.ja },
     titleAliases: titleAliasesList,
     artistAliases,
-    arrangements: arrangements.map((item) => ({
-      id: item.id || item.slug,
-      legacySlug: item.slug,
-      difficulty: item.difficulty,
-      transposition: transpositionPattern.test(`${item.title.ja} ${item.title.en}`) ? "down-semitone" : null,
-      keys: item.keys,
-      arrangement: item.arrangement,
-      length: item.length,
-      genre: item.genre,
-      occasions: item.occasions,
-      features: item.features,
-      youtubeId: item.youtubeId,
-      verification: item.verification,
-      listings: item.purchaseLinks.map((link) => ({ service: link.service, url: link.url })),
-    })),
+    arrangements: [...arrangementGroups.entries()].map(([arrangementId, records]) => {
+      const item = records.find((record) => hasService(record, "Piascore")) || records[0];
+      const overrideRows = records.map((record) => arrangementOverrides.get(record.id || record.slug)).filter(Boolean);
+      const override = overrideRows.find((row) => row.label_ja || row.label_en || row.youtube_url);
+      const listings = [...new Map(records.flatMap((record) => record.purchaseLinks).map((link) => [`${link.service}\t${link.url}`, { service: link.service, url: link.url }])).values()];
+      return {
+        id: arrangementId,
+        sourceRecordIds: records.map((record) => record.id || record.slug),
+        legacySlug: item.slug,
+        legacySlugs: records.map((record) => record.slug),
+        label: { ja: override?.label_ja || "", en: override?.label_en || "" },
+        difficulty: item.difficulty,
+        transposition: records.some((record) => transpositionPattern.test(`${record.title.ja} ${record.title.en}`)) ? "down-semitone" : null,
+        keys: item.keys,
+        arrangement: item.arrangement,
+        length: item.length,
+        genre: item.genre,
+        occasions: [...new Set(records.flatMap((record) => record.occasions))],
+        features: item.features,
+        youtubeId: youtubeId(override?.youtube_url) || records.find((record) => record.youtubeId)?.youtubeId,
+        verification: item.verification,
+        listings,
+      };
+    }),
   };
 }).sort((a, b) => a.title.ja.localeCompare(b.title.ja, "ja"));
 
 const beforeLinks = scores.reduce((sum, score) => sum + score.purchaseLinks.length, 0);
 const afterLinks = songs.reduce((sum, song) => sum + song.arrangements.reduce((subtotal, item) => subtotal + item.listings.length, 0), 0);
 const arrangementCount = songs.reduce((sum, song) => sum + song.arrangements.length, 0);
-if (arrangementCount !== scores.length) throw new Error(`Arrangement loss: ${scores.length} -> ${arrangementCount}`);
+const sourceRecordCount = songs.reduce((sum, song) => sum + song.arrangements.reduce((subtotal, item) => subtotal + item.sourceRecordIds.length, 0), 0);
+if (sourceRecordCount !== scores.length) throw new Error(`Source record loss: ${scores.length} -> ${sourceRecordCount}`);
 if (beforeLinks !== afterLinks) throw new Error(`Listing loss: ${beforeLinks} -> ${afterLinks}`);
 
 fs.writeFileSync(new URL("../src/data/song-library.json", import.meta.url), JSON.stringify(songs, null, 2) + "\n");
@@ -102,6 +122,6 @@ const reviewRows = songs.filter((song) => song.arrangements.length > 1).map((son
 fs.writeFileSync(new URL("../reports/song-grouping-review.csv", import.meta.url), toCsv(reviewRows, ["song_id", "title", "artist", "arrangements", "legacy_slugs"]));
 const serviceCounts = {};
 for (const song of songs) for (const arrangement of song.arrangements) for (const listing of arrangement.listings) serviceCounts[listing.service] = (serviceCounts[listing.service] || 0) + 1;
-const stats = { songs: songs.length, arrangements: arrangementCount, listings: afterLinks, services: serviceCounts, groupedSongs: reviewRows.length };
+const stats = { songs: songs.length, arrangements: arrangementCount, sourceRecords: sourceRecordCount, listings: afterLinks, services: serviceCounts, groupedSongs: reviewRows.length };
 fs.writeFileSync(new URL("../reports/song-library-stats.json", import.meta.url), JSON.stringify(stats, null, 2) + "\n");
 console.log(JSON.stringify(stats, null, 2));

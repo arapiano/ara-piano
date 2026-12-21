@@ -6,7 +6,9 @@ const arrangements = songs.flatMap((song) => song.arrangements.map((arrangement)
 const sourceUrls = source.flatMap((item) => item.purchaseLinks.map((link) => `${link.service}\t${link.url}`)).sort();
 const groupedUrls = arrangements.flatMap(({ arrangement }) => arrangement.listings.map((link) => `${link.service}\t${link.url}`)).sort();
 const sourceSlugs = source.map((item) => item.slug).sort();
-const groupedSlugs = arrangements.map(({ arrangement }) => arrangement.legacySlug).sort();
+const groupedSlugs = arrangements.flatMap(({ arrangement }) => arrangement.legacySlugs).sort();
+const groupedRecordIds = arrangements.flatMap(({ arrangement }) => arrangement.sourceRecordIds).sort();
+const sourceRecordIds = source.map((item) => item.id || item.slug).sort();
 const unique = (values) => new Set(values).size === values.length;
 const same = (left, right) => left.length === right.length && left.every((value, index) => value === right[index]);
 
@@ -14,13 +16,15 @@ const checks = {
   sourceRecords: source.length,
   uniqueSongs: songs.length,
   arrangements: arrangements.length,
+  sourceRecords: groupedRecordIds.length,
   sourceListings: sourceUrls.length,
   groupedListings: groupedUrls.length,
   uniqueSongIds: unique(songs.map((song) => song.id)),
   uniqueCanonicalSlugs: unique(songs.map((song) => song.slug)),
   allLegacySlugsPreserved: same(sourceSlugs, groupedSlugs),
+  allSourceRecordsPreserved: same(sourceRecordIds, groupedRecordIds),
   allListingLinksPreserved: same(sourceUrls, groupedUrls),
 };
 
 console.log(JSON.stringify(checks, null, 2));
-if (!checks.uniqueSongIds || !checks.uniqueCanonicalSlugs || !checks.allLegacySlugsPreserved || !checks.allListingLinksPreserved) process.exit(1);
+if (!checks.uniqueSongIds || !checks.uniqueCanonicalSlugs || !checks.allLegacySlugsPreserved || !checks.allSourceRecordsPreserved || !checks.allListingLinksPreserved) process.exit(1);
