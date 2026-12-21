@@ -1,10 +1,29 @@
-# ARA PIANO Sheet Music Library — Phase 2.1
+# ARA PIANO Sheet Music Library — Phase 2.2
 
 ## Source of truth
 
-`data/sheet-music-master.csv` is the editable master catalogue. `npm run catalog:import` converts it to `src/data/sheet-music.json`, which drives the Japanese and English list pages, filters, detail routes, metadata, and sitemap.
+`data/sheet-music-master.csv` is the editable master catalogue. `npm run catalog:import` converts it to the lossless arrangement/listing source `src/data/sheet-music.json`, then creates the grouped Song → Arrangement → Listing catalogue at `src/data/song-library.json`.
+
+The pre-migration master is preserved at `data/backups/sheet-music-master-pre-phase2.2.csv`. Its SHA-256 is identical to the working master at migration time: `a257a58487d40bc16af093fb34f0b16ad96ab620b3ebd48db2585dde0506b037`.
 
 Each row represents one arrangement. Different services for the same arrangement belong in that row's service URL columns. Different difficulty, arrangement, or length variants remain separate rows with permanent IDs.
+
+## Song grouping and corrections
+
+The generated library currently contains 665 unique songs, 808 arrangements, and 850 listing links. Grouping normalizes Japanese/English typography, spacing, punctuation, common difficulty/version suffixes, and known artist aliases, but only merges when normalized title and artist/composer identity agree.
+
+Manual corrections live in `data/song-group-overrides.csv`. Give multiple record IDs the same `song_id` to merge them; give a record its own `song_id` to split it. Run `npm run catalog:group` and `npm run catalog:group:validate` after editing. `reports/song-grouping-review.csv` lists groups requiring editorial review.
+
+All 808 legacy slugs remain generated and resolve through their owning Song. Canonical URLs use the representative Song slug.
+
+## Locale and service policy
+
+The shared catalogue is filtered at presentation time by `marketServices` in `src/lib/sheet-music.ts`:
+
+- Japanese: YouTube first when present, then Piascore, kokomu, mymusic5, mucome, Mapianist, and Music Bells last.
+- English: only songs available from mymusic5 or Mapianist; YouTube first when present, then mymusic5 and Mapianist.
+
+Unavailable services are never rendered. Add a future overseas store to the English priority array to make it eligible without splitting the database.
 
 Unknown fields stay blank. The importer converts blanks to `null`, and the interface displays them as unverified rather than inventing values.
 
@@ -46,6 +65,8 @@ npm run catalog:audit           # service counts, review list, duplicates
 npm run catalog:match           # create cross-service match suggestions
 npm run catalog:match:apply     # apply only exact high-confidence matches
 npm run catalog:integrate       # merge unique matches; keep all other public products separate
+npm run catalog:group           # rebuild Song -> Arrangement -> Listing data
+npm run catalog:group:validate  # prove that legacy slugs and every listing URL remain intact
 npm run validate:data
 npm run lint
 npm run build -- --webpack

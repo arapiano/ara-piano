@@ -1,0 +1,26 @@
+import fs from "node:fs";
+
+const source = JSON.parse(fs.readFileSync(new URL("../src/data/sheet-music.json", import.meta.url), "utf8"));
+const songs = JSON.parse(fs.readFileSync(new URL("../src/data/song-library.json", import.meta.url), "utf8"));
+const arrangements = songs.flatMap((song) => song.arrangements.map((arrangement) => ({ song, arrangement })));
+const sourceUrls = source.flatMap((item) => item.purchaseLinks.map((link) => `${link.service}\t${link.url}`)).sort();
+const groupedUrls = arrangements.flatMap(({ arrangement }) => arrangement.listings.map((link) => `${link.service}\t${link.url}`)).sort();
+const sourceSlugs = source.map((item) => item.slug).sort();
+const groupedSlugs = arrangements.map(({ arrangement }) => arrangement.legacySlug).sort();
+const unique = (values) => new Set(values).size === values.length;
+const same = (left, right) => left.length === right.length && left.every((value, index) => value === right[index]);
+
+const checks = {
+  sourceRecords: source.length,
+  uniqueSongs: songs.length,
+  arrangements: arrangements.length,
+  sourceListings: sourceUrls.length,
+  groupedListings: groupedUrls.length,
+  uniqueSongIds: unique(songs.map((song) => song.id)),
+  uniqueCanonicalSlugs: unique(songs.map((song) => song.slug)),
+  allLegacySlugsPreserved: same(sourceSlugs, groupedSlugs),
+  allListingLinksPreserved: same(sourceUrls, groupedUrls),
+};
+
+console.log(JSON.stringify(checks, null, 2));
+if (!checks.uniqueSongIds || !checks.uniqueCanonicalSlugs || !checks.allLegacySlugsPreserved || !checks.allListingLinksPreserved) process.exit(1);

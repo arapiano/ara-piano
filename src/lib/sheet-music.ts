@@ -1,4 +1,5 @@
 import rawSheetMusic from "@/data/sheet-music.json";
+import rawSongLibrary from "@/data/song-library.json";
 
 export type Locale = "ja" | "en";
 export type LocalizedText = Record<Locale, string>;
@@ -24,7 +25,56 @@ export type SheetMusic = {
   verification?: { status: "verified" | "needs-review"; fields: string[]; source?: string };
 };
 
+export type Listing = { service: string; url: string };
+export type SongArrangement = {
+  id: string;
+  legacySlug: string;
+  difficulty: Difficulty | null;
+  keys: 61 | 88 | null;
+  arrangement: Arrangement | null;
+  length: ScoreLength | null;
+  genre: string | null;
+  occasions: string[];
+  features: LocalizedText;
+  youtubeId?: string;
+  verification?: SheetMusic["verification"];
+  listings: Listing[];
+};
+export type Song = {
+  id: string;
+  slug: string;
+  legacySlugs: string[];
+  title: LocalizedText;
+  artist: LocalizedText;
+  titleAliases: string[];
+  artistAliases: string[];
+  arrangements: SongArrangement[];
+};
+
 export const sheetMusic = rawSheetMusic as SheetMusic[];
+export const songLibrary = rawSongLibrary as Song[];
+
+// Keep market-specific merchandising in one place. The catalog remains shared;
+// these lists control availability, filters, and link order for each locale.
+export const marketServices: Record<Locale, readonly string[]> = {
+  ja: ["Piascore", "kokomu", "mymusic5", "mucome", "Mapianist", "Music Bells"],
+  en: ["mymusic5", "Mapianist"],
+};
+
+export function visibleListings(locale: Locale, arrangement: SongArrangement) {
+  const priority = marketServices[locale];
+  return arrangement.listings
+    .filter((listing) => priority.includes(listing.service))
+    .sort((a, b) => priority.indexOf(a.service) - priority.indexOf(b.service));
+}
+
+export function visibleArrangements(locale: Locale, song: Song) {
+  return song.arrangements.filter((arrangement) => visibleListings(locale, arrangement).length > 0);
+}
+
+export function visibleSongs(locale: Locale) {
+  return songLibrary.filter((song) => visibleArrangements(locale, song).length > 0);
+}
 
 export const labels = {
   difficulty: {
@@ -65,5 +115,17 @@ export function getRelatedSheetMusic(score: SheetMusic, limit = 3) {
   return sheetMusic
     .filter((candidate) => candidate.slug !== score.slug)
     .sort((a, b) => Number(b.genre === score.genre) - Number(a.genre === score.genre))
+    .slice(0, limit);
+}
+
+export function getSongBySlug(slug: string) {
+  return songLibrary.find((song) => song.slug === slug || song.legacySlugs.includes(slug));
+}
+
+export function getRelatedSongs(song: Song, limit = 3) {
+  const genres = new Set(song.arrangements.map((item) => item.genre).filter(Boolean));
+  return songLibrary
+    .filter((candidate) => candidate.id !== song.id)
+    .sort((a, b) => Number(b.arrangements.some((item) => item.genre && genres.has(item.genre))) - Number(a.arrangements.some((item) => item.genre && genres.has(item.genre))))
     .slice(0, limit);
 }

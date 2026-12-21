@@ -1,23 +1,28 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ScoreDetailPage from "../../../components/ScoreDetailPage";
-import { getSheetMusic, sheetMusic } from "@/lib/sheet-music";
+import { getSongBySlug, sheetMusic, visibleArrangements } from "@/lib/sheet-music";
 
-export function generateStaticParams() { return sheetMusic.map(({ slug }) => ({ slug })); }
+export function generateStaticParams() {
+  return sheetMusic.filter(({ slug }) => {
+    const song = getSongBySlug(slug);
+    return song && visibleArrangements("en", song).length;
+  }).map(({ slug }) => ({ slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const score = getSheetMusic(slug);
-  if (!score) return {};
+  const song = getSongBySlug(slug);
+  if (!song || !visibleArrangements("en", song).length) return {};
   return {
-    title: `${score.title.en || score.title.ja} Sheet Music | ARA PIANO`,
-    description: `${score.title.en || score.title.ja} piano arrangement by ARA PIANO.${score.features.en ? ` ${score.features.en}` : ""}`,
-    alternates: { canonical: `/en/sheet-music/${slug}`, languages: { ja: `/sheet-music/${slug}`, en: `/en/sheet-music/${slug}` } },
+    title: `${song.title.en || song.title.ja} Sheet Music | ARA PIANO`,
+    description: `${song.title.en || song.title.ja} piano arrangement by ARA PIANO.`,
+    alternates: { canonical: `/en/sheet-music/${song.slug}`, languages: { ja: `/sheet-music/${song.slug}`, en: `/en/sheet-music/${song.slug}` } },
   };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const score = getSheetMusic((await params).slug);
-  if (!score) notFound();
-  return <ScoreDetailPage locale="en" score={score} />;
+  const song = getSongBySlug((await params).slug);
+  if (!song || !visibleArrangements("en", song).length) notFound();
+  return <ScoreDetailPage locale="en" song={song} />;
 }
