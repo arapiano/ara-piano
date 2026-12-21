@@ -6,8 +6,9 @@ const scores = JSON.parse(fs.readFileSync(new URL("../src/data/sheet-music.json"
 const overridePath = new URL("../data/song-group-overrides.csv", import.meta.url);
 const overrides = new Map((fs.existsSync(overridePath) ? parseCsv(fs.readFileSync(overridePath, "utf8")) : []).map((row) => [row.record_id, row.song_id]));
 
-const descriptorPattern = /(初級|初中級|初〜中級|初～中級|中級|中上級|中〜上級|上級|入門|初心者|簡単|半音下げ|原調|移調|フルサイズ|ショートサイズ|full\s*size|short\s*(size|ver(?:sion)?)|easy|beginner|intermediate|advanced|original\s*ver(?:sion)?|\d+\s*コーラス|ピアノ(?:ソロ)?|piano(?:\s*solo)?)/gi;
+const descriptorPattern = /(初級|初中級|初〜中級|初～中級|中級|中上級|中〜上級|上級|入門|初心者|簡単|半音下げ|原調|移調|transposed|フルサイズ|ショートサイズ|full\s*size|short\s*(size|ver(?:sion)?)|easy|beginner|intermediate|advanced|original\s*ver(?:sion)?|\d+\s*コーラス|ピアノ(?:ソロ)?|piano(?:\s*solo)?)/gi;
 const descriptorTest = new RegExp(descriptorPattern.source, "i");
+const transpositionPattern = /(半音下げ|半音下げver\.?|transposed)/i;
 function normalizeTitle(value = "") {
   return value.normalize("NFKC").toLowerCase()
     .replace(/[（(][^）)]*[）)]/g, (part) => descriptorTest.test(part) ? "" : part)
@@ -76,6 +77,7 @@ const songs = [...groups.entries()].map(([id, arrangements]) => {
       id: item.id || item.slug,
       legacySlug: item.slug,
       difficulty: item.difficulty,
+      transposition: transpositionPattern.test(`${item.title.ja} ${item.title.en}`) ? "down-semitone" : null,
       keys: item.keys,
       arrangement: item.arrangement,
       length: item.length,

@@ -1,4 +1,4 @@
-# ARA PIANO Sheet Music Library — Phase 2.2
+# ARA PIANO Sheet Music Library — Phase 2.3
 
 ## Source of truth
 
@@ -10,9 +10,13 @@ Each row represents one arrangement. Different services for the same arrangement
 
 ## Song grouping and corrections
 
-The generated library currently contains 665 unique songs, 808 arrangements, and 850 listing links. Grouping normalizes Japanese/English typography, spacing, punctuation, common difficulty/version suffixes, and known artist aliases, but only merges when normalized title and artist/composer identity agree.
+The generated library currently contains 664 unique songs, 808 arrangements, and 850 listing links. Grouping normalizes Japanese/English typography, spacing, punctuation, common difficulty/version suffixes, and known artist aliases, but only merges when normalized title and artist/composer identity agree.
+
+Explicit title metadata is also separated into arrangement attributes. For example, `半音下げ` / `Transposed` becomes `transposition: "down-semitone"`, independently from difficulty. The list UI only displays attributes that are supported by source data.
 
 Manual corrections live in `data/song-group-overrides.csv`. Give multiple record IDs the same `song_id` to merge them; give a record its own `song_id` to split it. Run `npm run catalog:group` and `npm run catalog:group:validate` after editing. `reports/song-grouping-review.csv` lists groups requiring editorial review.
+
+The Phase 2.3 overrides explicitly merge four confirmed `戦場のメリークリスマス` records despite one malformed artist value, and explicitly keep the choral `旅立ちの日に` separate from 川嶋あい's `旅立ちの日に…`.
 
 All 808 legacy slugs remain generated and resolve through their owning Song. Canonical URLs use the representative Song slug.
 

@@ -30,6 +30,7 @@ export type SongArrangement = {
   id: string;
   legacySlug: string;
   difficulty: Difficulty | null;
+  transposition: "down-semitone" | null;
   keys: 61 | 88 | null;
   arrangement: Arrangement | null;
   length: ScoreLength | null;
