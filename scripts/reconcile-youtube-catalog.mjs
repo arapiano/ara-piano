@@ -46,6 +46,11 @@ for (const video of videos.filter((item) => item.status === "collected")) {
   const links = Object.entries(video.links || {}).flatMap(([service, urls]) => urls.map((url) => ({ service, url, key: urlKey(url) })));
   descriptionLinks += links.length;
   if (links.length) videosWithLinks++;
+  const mixedServices = Object.entries(video.links || {}).filter(([, urls]) => urls.length > 1);
+  if (mixedServices.length) {
+    conflicts.push({ video_id: video.id, video_title: video.title, record_ids: "", reason: `Multiple URLs from the same service may represent different versions: ${mixedServices.map(([service, urls]) => `${service}(${urls.length})`).join("|")}` });
+    continue;
+  }
   const matchedRecords = [];
   for (const link of links) {
     const records = recordByUrl.get(link.key) || [];
@@ -91,6 +96,11 @@ fs.writeFileSync(new URL("data/youtube-listing-supplements.csv", root), toCsv(de
 fs.writeFileSync(new URL("reports/youtube-new-listings.csv", root), toCsv(newListings, ["video_id", "video_title", "service", "url", "reason"]));
 fs.writeFileSync(new URL("reports/youtube-unmatched-videos.csv", root), toCsv(unmatched, ["video_id", "video_title", "youtube_url", "sales_links", "reason"]));
 fs.writeFileSync(new URL("reports/youtube-reconciliation-conflicts.csv", root), toCsv(conflicts, ["video_id", "video_title", "record_ids", "reason"]));
+const manualReview = [
+  ...conflicts.map((row) => ({ type: "mixed-version-description", video_id: row.video_id, video_title: row.video_title, detail: row.reason })),
+  ...unmatched.map((row) => ({ type: "unmatched-product", video_id: row.video_id, video_title: row.video_title, detail: `${row.reason}; ${row.sales_links} sales link(s)` })),
+];
+fs.writeFileSync(new URL("reports/manual-review-phase2.6.csv", root), toCsv(manualReview, ["type", "video_id", "video_title", "detail"]));
 const stats = { channelVideos: videos.length, descriptionsCollected: videos.filter((item) => item.status === "collected").length, descriptionsFailed: videos.filter((item) => item.status === "failed").length, videosWithSalesLinks: videosWithLinks, descriptionLinks, matchedLinks, newListingUrls: newListings.length, integratedNewListings: listingSupplements.length, generatedArrangementOverrides: arrangements.length, generatedSongOverrides: songs.length, conflicts: conflicts.length, unmatchedVideos: unmatched.length };
 fs.writeFileSync(new URL("reports/youtube-reconciliation-stats.json", root), JSON.stringify(stats, null, 2) + "\n");
 console.log(JSON.stringify(stats, null, 2));

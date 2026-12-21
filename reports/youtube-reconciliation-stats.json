@@ -1,14 +1,14 @@
 {
   "channelVideos": 761,
-  "descriptionsCollected": 148,
-  "descriptionsFailed": 613,
-  "videosWithSalesLinks": 117,
-  "descriptionLinks": 383,
-  "matchedLinks": 259,
-  "newListingUrls": 124,
-  "integratedNewListings": 124,
-  "generatedArrangementOverrides": 231,
-  "generatedSongOverrides": 231,
-  "conflicts": 0,
-  "unmatchedVideos": 0
+  "descriptionsCollected": 761,
+  "descriptionsFailed": 0,
+  "videosWithSalesLinks": 455,
+  "descriptionLinks": 1209,
+  "matchedLinks": 852,
+  "newListingUrls": 276,
+  "integratedNewListings": 275,
+  "generatedArrangementOverrides": 731,
+  "generatedSongOverrides": 725,
+  "conflicts": 21,
+  "unmatchedVideos": 1
 }

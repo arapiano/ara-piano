@@ -26,6 +26,8 @@ Run `npm run catalog:youtube:api-and-reconcile`. The collector sends only video 
 
 The key is never written to a report or console output. Restrict it in Google Cloud to the YouTube Data API v3 and, where practical, to the machine/server that runs the collector. Rotate it immediately if it is exposed. Official references: [videos.list](https://developers.google.com/youtube/v3/docs/videos/list), [quota calculator](https://developers.google.com/youtube/v3/determine_quota_cost), [API key best practices](https://cloud.google.com/docs/authentication/api-keys-best-practices), and [YouTube API policies](https://developers.google.com/youtube/terms/developer-policies).
 
+After reconciliation, `reports/manual-review-phase2.6.csv` contains only ambiguous cases. A video description with multiple URLs from the same service is never auto-merged because those URLs can represent different versions. `reports/youtube-unmatched-videos.csv` contains descriptions whose sales URL does not match any existing product record. Resolve those rows through the CSV correction surfaces rather than changing application source code.
+
 ## Source of truth
 
 `data/sheet-music-master.csv` is the editable master catalogue. `npm run catalog:import` converts it to the lossless arrangement/listing source `src/data/sheet-music.json`, then creates the grouped Song → Arrangement → Listing catalogue at `src/data/song-library.json`.

@@ -1,14 +1,14 @@
 {
-  "songs": 596,
-  "arrangements": 691,
+  "songs": 434,
+  "arrangements": 443,
   "sourceRecords": 808,
-  "listings": 974,
+  "listings": 1118,
   "services": {
     "kokomu": 384,
-    "Piascore": 323,
+    "Piascore": 325,
     "Mapianist": 134,
-    "mymusic5": 60,
-    "mucome": 73
+    "mymusic5": 101,
+    "mucome": 174
   },
-  "groupedSongs": 82
+  "groupedSongs": 9
 }
