@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import { parseCsv, toCsv } from "./csv-utils.mjs";
 
-const master = parseCsv(fs.readFileSync(new URL("../data/sheet-music-master.csv", import.meta.url), "utf8"));
+const master = parseCsv(fs.readFileSync(new URL("../data/sheet-music-master.csv", import.meta.url), "utf8"))
+  .filter((row) => !row.source.startsWith("generated-service:"));
 const normalize = (value) => value.normalize("NFKC").toLowerCase()
   .replace(/\((初級|中級|上級|初中級|中上級|入門|簡単|easy|full size|short size)[^)]*\)/gi, "")
   .replace(/（(初級|中級|上級|初中級|中上級|入門|簡単)[^）]*）/g, "")

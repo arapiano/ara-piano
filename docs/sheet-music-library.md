@@ -1,4 +1,4 @@
-# ARA PIANO Sheet Music Library — Phase 2
+# ARA PIANO Sheet Music Library — Phase 2.1
 
 ## Source of truth
 
@@ -11,8 +11,9 @@ Unknown fields stay blank. The importer converts blanks to `null`, and the inter
 ## Current catalogue snapshot
 
 - 323 products from ARA PIANO's public Piascore publisher catalogue
-- 40 high-confidence kokomu URLs attached only when the normalized title and credited artist match and there is exactly one source candidate
-- Public candidate files: kokomu 383, Mapianist 134, mymusic5 10
+- Complete public catalogues currently imported: kokomu 383 and Mapianist 134
+- mymusic5: 10 server-readable products imported; its public profile displays 424 products and the visible pagination currently exposes 426 distinct links, which requires an official export to reconcile safely
+- Cross-service automatic merges: kokomu 40 and Mapianist 2; every other public item remains a standalone record until its arrangement identity is confirmed
 - mucome and Music Bells were not automatically collected because their terms or crawl rules do not permit the required automated catalogue retrieval
 
 The candidate report is `reports/service-link-suggestions.csv`. Rows that require editorial confirmation are intentionally not applied automatically.
@@ -44,6 +45,7 @@ npm run catalog:import          # master CSV -> JSON + validation
 npm run catalog:audit           # service counts, review list, duplicates
 npm run catalog:match           # create cross-service match suggestions
 npm run catalog:match:apply     # apply only exact high-confidence matches
+npm run catalog:integrate       # merge unique matches; keep all other public products separate
 npm run validate:data
 npm run lint
 npm run build -- --webpack
@@ -63,6 +65,7 @@ This avoids entering the same title and metadata once per service. Purchase URLs
 
 - `reports/sheet-music-needs-review.csv`
 - `reports/sheet-music-possible-duplicates.csv`
+- `reports/service-catalog-status.csv`
 
 The data validator rejects duplicate IDs/slugs, malformed direct URLs, unsupported controlled values, and records with no purchase URL. External HTTP link checks must use service-specific request limits and terms; they are not run automatically during builds.
 
@@ -77,7 +80,7 @@ To complete all services without unsafe scraping or false matches, export or cop
 - Music Bells
 - any kokomu or Mapianist items that do not exactly match the Piascore title and credited artist
 
-Minimum useful columns are `service`, `product_url`, `title`, and `artist`. Difficulty and arrangement make matching safer when a song has multiple versions.
+Minimum useful columns are `service`, `product_url`, `title`, and `artist`. Difficulty and arrangement make matching safer when a song has multiple versions. A matching title alone is never sufficient to merge two records.
 
 ## Scaling notes
 

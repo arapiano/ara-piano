@@ -2,15 +2,18 @@ import fs from "node:fs";
 import { toCsv } from "./csv-utils.mjs";
 
 const configs = {
-  kokomu: { service: "kokomu", base: "https://www.kokomu.jp/artist/ARAPIANO", product: "/sheet-music/", maxPages: 50, delay: 1600 },
-  mapianist: { service: "Mapianist", base: "https://www.mapianist.com/profile/1058756/sheet/post", product: "/sheet/", maxPages: 50, delay: 1600 },
-  mymusic5: { service: "mymusic5", base: "https://www.mymusic5.com/ja/ARAPIANO", product: "/ja/arapiano/", maxPages: 5, delay: 1600 },
+  kokomu: { service: "kokomu", base: "https://www.kokomu.jp/artist/ARAPIANO", product: "/sheet-music/", maxPages: 50, delay: 1600, order: "title-artist" },
+  mapianist: { service: "Mapianist", base: "https://www.mapianist.com/profile/1058756/sheet/post", product: "/sheet/", maxPages: 50, delay: 1600, order: "artist-title" },
+  mymusic5: { service: "mymusic5", base: "https://www.mymusic5.com/ja/ARAPIANO", product: "/ja/arapiano/", maxPages: 5, delay: 1600, order: "title-artist" },
 };
 const key = process.argv[2];
 const config = configs[key];
 if (!config) throw new Error(`Usage: node scripts/collect-public-catalog.mjs ${Object.keys(configs).join("|")}`);
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const products = new Map();
+const fields = (first, second) => config.order === "artist-title"
+  ? { source_title: second, source_artist: first }
+  : { source_title: first, source_artist: second };
 
 function visit(value, callback) {
   if (Array.isArray(value)) for (const item of value) visit(item, callback);
@@ -31,7 +34,8 @@ for (let page = 1; page <= config.maxPages; page++) {
         if (node["@type"] !== "ListItem" || typeof node.url !== "string" || !node.url.toLowerCase().includes(config.product)) return;
         const withoutMaker = String(node.name || "").replace(/\s+by\s+(ARA\s*PIANO|ARAPIANO|新本和正).*$/i, "").trim();
         const split = withoutMaker.lastIndexOf(" - ");
-        products.set(node.url, { service: config.service, source_title: split > 0 ? withoutMaker.slice(0, split).trim() : withoutMaker, source_artist: split > 0 ? withoutMaker.slice(split + 3).trim() : "", product_url: node.url, source_page: page });
+        const parsed = fields(split > 0 ? withoutMaker.slice(0, split).trim() : withoutMaker, split > 0 ? withoutMaker.slice(split + 3).trim() : "");
+        products.set(node.url, { service: config.service, ...parsed, product_url: node.url, source_page: page });
       });
     } catch { /* Ignore unrelated invalid JSON-LD blocks. */ }
   }
@@ -43,7 +47,8 @@ for (let page = 1; page <= config.maxPages; page++) {
     const clean = titleUnit.replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
     const split = clean.lastIndexOf(" - ");
     const productUrl = href.startsWith("http") ? href : new URL(href, config.base).href;
-    products.set(productUrl, { service: config.service, source_title: split > 0 ? clean.slice(0, split).trim() : clean, source_artist: split > 0 ? clean.slice(split + 3).trim() : "", product_url: productUrl, source_page: page });
+    const parsed = fields(split > 0 ? clean.slice(0, split).trim() : clean, split > 0 ? clean.slice(split + 3).trim() : "");
+    products.set(productUrl, { service: config.service, ...parsed, product_url: productUrl, source_page: page });
   }
   console.log(`${key} page ${page}: ${products.size - before} new products`);
   if (products.size === before) break;

@@ -16,6 +16,7 @@
     "catalog:collect:mymusic5": "node scripts/collect-public-catalog.mjs mymusic5",
     "catalog:match": "node scripts/match-service-links.mjs",
     "catalog:match:apply": "node scripts/match-service-links.mjs --apply-high-confidence",
+    "catalog:integrate": "node scripts/match-service-links.mjs && node scripts/integrate-service-catalogs.mjs && node scripts/import-sheet-catalog.mjs && node scripts/validate-sheet-music.mjs",
     "catalog:audit": "node scripts/audit-sheet-catalog.mjs"
   },
   "dependencies": {
