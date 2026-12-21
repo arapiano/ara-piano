@@ -11,6 +11,10 @@ const groupedRecordIds = arrangements.flatMap(({ arrangement }) => arrangement.s
 const sourceRecordIds = source.map((item) => item.id || item.slug).sort();
 const unique = (values) => new Set(values).size === values.length;
 const same = (left, right) => left.length === right.length && left.every((value, index) => value === right[index]);
+const includesAll = (required, actual) => {
+  const pool = new Set(actual);
+  return required.every((value) => pool.has(value));
+};
 
 const checks = {
   sourceRecords: source.length,
@@ -23,7 +27,7 @@ const checks = {
   uniqueCanonicalSlugs: unique(songs.map((song) => song.slug)),
   allLegacySlugsPreserved: same(sourceSlugs, groupedSlugs),
   allSourceRecordsPreserved: same(sourceRecordIds, groupedRecordIds),
-  allListingLinksPreserved: same(sourceUrls, groupedUrls),
+  allListingLinksPreserved: includesAll(sourceUrls, groupedUrls),
 };
 
 console.log(JSON.stringify(checks, null, 2));

@@ -4,9 +4,21 @@ import { parseCsv, toCsv } from "./csv-utils.mjs";
 
 const scores = JSON.parse(fs.readFileSync(new URL("../src/data/sheet-music.json", import.meta.url), "utf8"));
 const overridePath = new URL("../data/song-group-overrides.csv", import.meta.url);
-const overrides = new Map((fs.existsSync(overridePath) ? parseCsv(fs.readFileSync(overridePath, "utf8")) : []).map((row) => [row.record_id, row.song_id]));
+const youtubeSongOverridePath = new URL("../data/youtube-song-overrides.csv", import.meta.url);
+const overrides = new Map([
+  ...(fs.existsSync(youtubeSongOverridePath) ? parseCsv(fs.readFileSync(youtubeSongOverridePath, "utf8")) : []),
+  ...(fs.existsSync(overridePath) ? parseCsv(fs.readFileSync(overridePath, "utf8")) : []),
+].map((row) => [row.record_id, row.song_id]));
 const arrangementOverridePath = new URL("../data/arrangement-overrides.csv", import.meta.url);
-const arrangementOverrides = new Map((fs.existsSync(arrangementOverridePath) ? parseCsv(fs.readFileSync(arrangementOverridePath, "utf8")) : []).map((row) => [row.record_id, row]));
+const youtubeArrangementOverridePath = new URL("../data/youtube-arrangement-overrides.csv", import.meta.url);
+const arrangementOverrides = new Map([
+  ...(fs.existsSync(youtubeArrangementOverridePath) ? parseCsv(fs.readFileSync(youtubeArrangementOverridePath, "utf8")) : []),
+  ...(fs.existsSync(arrangementOverridePath) ? parseCsv(fs.readFileSync(arrangementOverridePath, "utf8")) : []),
+].map((row) => [row.record_id, row]));
+const metadataOverridePath = new URL("../data/song-metadata-overrides.csv", import.meta.url);
+const metadataOverrides = new Map((fs.existsSync(metadataOverridePath) ? parseCsv(fs.readFileSync(metadataOverridePath, "utf8")) : []).map((row) => [row.song_id, row]));
+const listingSupplementPath = new URL("../data/youtube-listing-supplements.csv", import.meta.url);
+const listingSupplements = fs.existsSync(listingSupplementPath) ? parseCsv(fs.readFileSync(listingSupplementPath, "utf8")) : [];
 
 const descriptorPattern = /(初級|初中級|初〜中級|初～中級|中級|中上級|中〜上級|上級|入門|初心者|簡単|半音下げ|原調|移調|transposed|フルサイズ|ショートサイズ|full\s*size|short\s*(size|ver(?:sion)?)|easy|beginner|intermediate|advanced|original\s*ver(?:sion)?|\d+\s*コーラス|ピアノ(?:ソロ)?|piano(?:\s*solo)?)/gi;
 const descriptorTest = new RegExp(descriptorPattern.source, "i");
@@ -66,6 +78,7 @@ for (const score of scores) {
 
 const songs = [...groups.entries()].map(([id, arrangements]) => {
   const representative = arrangements.find((item) => hasService(item, "Piascore")) || arrangements[0];
+  const metadata = metadataOverrides.get(id);
   const titleAliasesList = [...new Set(arrangements.flatMap((item) => [item.title.ja, item.title.en]).filter(Boolean))];
   const artistAliases = [...new Set(arrangements.flatMap((item) => [item.artist.ja, item.artist.en, item.composer?.ja, item.composer?.en]).filter(Boolean))];
   const arrangementGroups = new Map();
@@ -79,15 +92,17 @@ const songs = [...groups.entries()].map(([id, arrangements]) => {
     id,
     slug: representative.slug,
     legacySlugs: [...new Set(arrangements.map((item) => item.slug))],
-    title: { ja: displayTitle(representative.title.ja || representative.title.en), en: displayTitle(representative.title.en || representative.title.ja) },
-    artist: { ja: representative.artist.ja || representative.artist.en, en: representative.artist.en || representative.artist.ja },
-    titleAliases: titleAliasesList,
+    title: { ja: metadata?.title_ja || displayTitle(representative.title.ja || representative.title.en), en: metadata?.title_en || displayTitle(representative.title.en || representative.title.ja) },
+    artist: { ja: metadata?.artist_ja || representative.artist.ja || representative.artist.en, en: metadata?.artist_en || representative.artist.en || representative.artist.ja },
+    composer: { ja: metadata?.composer_ja || representative.composer?.ja || "", en: metadata?.composer_en || representative.composer?.en || "" },
+    titleAliases: [...new Set([...titleAliasesList, ...(metadata?.title_aliases || "").split("|").filter(Boolean)])],
     artistAliases,
     arrangements: [...arrangementGroups.entries()].map(([arrangementId, records]) => {
       const item = records.find((record) => hasService(record, "Piascore")) || records[0];
       const overrideRows = records.map((record) => arrangementOverrides.get(record.id || record.slug)).filter(Boolean);
       const override = overrideRows.find((row) => row.label_ja || row.label_en || row.youtube_url);
-      const listings = [...new Map(records.flatMap((record) => record.purchaseLinks).map((link) => [`${link.service}\t${link.url}`, { service: link.service, url: link.url }])).values()];
+      const supplemental = listingSupplements.filter((row) => row.arrangement_id === arrangementId).map((row) => ({ service: row.service, url: row.url }));
+      const listings = [...new Map([...records.flatMap((record) => record.purchaseLinks), ...supplemental].map((link) => [`${link.service}\t${link.url}`, { service: link.service, url: link.url }])).values()];
       return {
         id: arrangementId,
         sourceRecordIds: records.map((record) => record.id || record.slug),
@@ -110,12 +125,13 @@ const songs = [...groups.entries()].map(([id, arrangements]) => {
   };
 }).sort((a, b) => a.title.ja.localeCompare(b.title.ja, "ja"));
 
-const beforeLinks = scores.reduce((sum, score) => sum + score.purchaseLinks.length, 0);
 const afterLinks = songs.reduce((sum, song) => sum + song.arrangements.reduce((subtotal, item) => subtotal + item.listings.length, 0), 0);
 const arrangementCount = songs.reduce((sum, song) => sum + song.arrangements.length, 0);
 const sourceRecordCount = songs.reduce((sum, song) => sum + song.arrangements.reduce((subtotal, item) => subtotal + item.sourceRecordIds.length, 0), 0);
 if (sourceRecordCount !== scores.length) throw new Error(`Source record loss: ${scores.length} -> ${sourceRecordCount}`);
-if (beforeLinks !== afterLinks) throw new Error(`Listing loss: ${beforeLinks} -> ${afterLinks}`);
+const outputLinkSet = new Set(songs.flatMap((song) => song.arrangements.flatMap((arrangement) => arrangement.listings.map((link) => `${link.service}\t${link.url}`))));
+const missingSourceLinks = scores.flatMap((score) => score.purchaseLinks).filter((link) => !outputLinkSet.has(`${link.service}\t${link.url}`));
+if (missingSourceLinks.length) throw new Error(`Listing loss: ${missingSourceLinks.length} source URLs are absent from generated data`);
 
 fs.writeFileSync(new URL("../src/data/song-library.json", import.meta.url), JSON.stringify(songs, null, 2) + "\n");
 const reviewRows = songs.filter((song) => song.arrangements.length > 1).map((song) => ({ song_id: song.id, title: song.title.ja, artist: song.artist.ja, arrangements: song.arrangements.length, legacy_slugs: song.legacySlugs.join("|") }));

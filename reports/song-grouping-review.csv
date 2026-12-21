@@ -1,27 +1,21 @@
 song_id,title,artist,arrangements,legacy_slugs
+song-366-days,366日,HY,3,score-262019|kokomu-59384|mapianist-194585
 song-dbd83b9cd3aa,Another Sky,葉加瀬 太郎,2,score-110750|kokomu-14614
 song-9c583a7c0fac,Asian Dream Song,久石 譲,2,score-247640|mapianist-195189
 song-2bd058bccb4c,"Baby, God Bless You .",清塚 信也,2,score-76399|kokomu-6913
 song-c3dcf9ff7690,Beautiful World,宇多田 ヒカル,2,score-98332|kokomu-9848
-song-0619e654b1ae,Carol of the Bells,マイコラ・レオントーヴィッチュ,3,carol-of-the-bells-beginner|kokomu-250693|mapianist-277585
 song-f6ae55816295,Cry Baby,Official髭男dism,2,kokomu-15251|kokomu-15088
 song-eda6ff0510de,departure!,HUNTER×HUNTER,2,kokomu-27166|mapianist-99632
 song-1cf71d2dc489,Dynamite,防弾少年団(BTS),2,kokomu-6921|kokomu-7059
 song-c804a9f9f763,ENDLESS RAIN,X,3,kokomu-21114|kokomu-7876|mapianist-201273
 song-dda85cf35368,energy flow,坂本 龍一,2,score-123353|kokomu-17785
-song-acd972b120e9,Family Song,星野 源,2,score-316946|kokomu-85771
 song-c756380b5685,First Love,宇多田 ヒカル,2,score-117742|kokomu-16555
 song-32897eb809f0,Flower Dance,DJ OKAWARI,2,kokomu-32719|mapianist-99634
 song-d9d05b14e0d3,Forever Love,X JAPAN,4,kokomu-15022|kokomu-42936|mapianist-114554|mapianist-201278
 song-1041092117df,Get Wild,TM NETWORK,3,kokomu-58205|kokomu-6912|mapianist-114559
-song-63ba3c2d4358,HANABI,Mr.Children,2,score-348598|kokomu-6891
-song-ed4a891eebc5,Have Yourself A Merry Little Christmas,"Hugh Martin, Ralph Blane",2,kokomu-228332|mapianist-257758
-song-7e6b20e5d71d,Heal The World,Michael Jackson,2,mapianist-177586|mymusic5-390263
 song-70c73c99ac91,I LOVE...,Official髭男dism,2,score-68083|kokomu-6867
 song-3f08f558c631,I Will Be There With You,David Foster,2,kokomu-10718|mymusic5-365419
 song-61f212622587,It's a Small World,It's a Small World,2,mapianist-195781|mymusic5-65167
-song-e2898f5b5d64,JIN-仁- Main Title,高見 優,2,score-322787|kokomu-88538
-song-70a794700fe6,Last Christmas,Wham!,4,kokomu-245961|kokomu-7058|kokomu-113035|mapianist-273858
 song-07aba9ee2aa4,Laughter,Official髭男dism,2,score-73302|kokomu-6877
 song-056c2959caef,Lemon,米津 玄師,2,score-68103|kokomu-6869
 song-8a6af2af7a45,Let It Be,Beatles,2,kokomu-12324|mymusic5-365433
@@ -29,18 +23,11 @@ song-bd5eecbf23c6,M,浜崎 あゆみ,2,score-67690|kokomu-6866
 song-402c2c6ec8df,My Heart Will Go On,TITANIC,2,mapianist-201265|mymusic5-365427
 song-ed8682bc8858,Oriental Wind,伊右衛門,2,kokomu-14301|mymusic5-365444
 song-935e52f3f3d3,Pretender,Official髭男dism,2,score-81083|kokomu-6831
-song-89ec824a03b6,Rain,坂本龍一,2,rain-ryuichi-sakamoto|mapianist-196135
-song-dda5f289e65c,See You Again,Wiz Khalifa ft. Charlie Puth,2,kokomu-15046|kokomu-98116
-song-ef1dd8b5a1f9,Soranji,Mrs. GREEN APPLE,2,kokomu-71556|mapianist-198588
 song-905edc8b2b74,Summer,久石 譲,2,score-71260|kokomu-6885
-song-b0088178762a,The Christmas Song,Mel Torme&Robert Wells,2,kokomu-239355|mapianist-267445
 song-42d86a865a4a,The Rain,久石譲,2,kokomu-38232|mapianist-199183
 song-7654828f5677,Universe,Official髭男dism,2,kokomu-8565|kokomu-8625
-song-dd2f8980ea09,Waltz For Debby,Bill Evans,2,kokomu-223255|mapianist-252570
-song-47532181692d,We Are The World,USA for Africa,2,kokomu-160706|mapianist-190232
 song-a81ee4219048,Without You,YOSHIKI,2,kokomu-42829|mapianist-114943
 song-f41bdcc76875,You Raise Me Up,Celtic Woman,2,mapianist-196683|mymusic5-365489
-song-a56fc0801bd5,You've Got A Friend In Me,Randy Newman,2,mapianist-176004|mymusic5-388839
 song-879cf3ebcffe,アイノカタチ Feat.HIDE(GReeeeN),MISIA,2,kokomu-8221|kokomu-7725
 song-b1916f571670,アシタカとサン,久石 譲,2,score-73419|kokomu-6902
 song-8d08d32df876,あの夏へ,久石 譲,3,score-69897|kokomu-6871|kokomu-23394
@@ -50,56 +37,43 @@ song-0705f520d8a8,うっせぇわ,Ado,2,kokomu-8902|kokomu-8747
 song-98a36ce32b85,エトピリカ,葉加瀬 太郎,2,score-76484|kokomu-6915
 song-cc6cb53cfb9d,カイト,嵐,2,score-71112|kokomu-15630
 song-c093ff0d397c,きらり,藤井 風,2,score-105262|kokomu-11546
-song-c3d62ee7dad7,クリスマス・イブ,山下 達郎,5,score-379927|score-125529|kokomu-18188|kokomu-7142|kokomu-113297
+song-c3d62ee7dad7,クリスマス・イブ,山下 達郎,3,score-125529|kokomu-18188|kokomu-7142
 song-f2c40bd80f65,クリスマスソング,back number,2,kokomu-6927|kokomu-7060
 song-eba8b6efdd99,クリスマスメドレー,未確認,2,kokomu-7372|kokomu-135867
 song-51628a96efac,さくら(独唱),森山 直太朗,2,score-97428|kokomu-9691
-song-02494c781460,さんぽ,久石譲,3,sanpo-full-size|kokomu-6893|kokomu-147411
-song-e7df8e33033e,すてきなホリデイ,竹内 まりや,2,score-374057|kokomu-7211
 song-65422b1fa1e8,たしかなこと,小田 和正,2,score-113850|kokomu-15202
 song-cc5080d66841,テーマ・オブ・半沢直樹~MAIN TITLE~ .,服部 隆之,2,score-71398|kokomu-6886
 song-92fd4262755d,ドライフラワー,優里,3,score-91681|kokomu-7414|kokomu-8879
 song-46e81608e795,パッヘルベルのカノン,ヨハン・パッヘルベル,2,score-141311|score-74572
 song-c8490644695a,パプリカ,Foorin,2,score-69138|kokomu-6870
-song-697a449ce864,ひこうき雲,荒井由実,3,hikoukigumo-intermediate|kokomu-6918|kokomu-207851
 song-6e116170b8e8,ひまわりの約束,秦 基博,2,score-109292|kokomu-13302
 song-7ae147158b9d,マリーゴールド,あいみょん,2,score-102634|kokomu-10918
-song-149b9e48ff93,メリクリ,BoA,3,score-307092|kokomu-7057|kokomu-81455
-song-e24c7fd0ccfe,もう恋なんてしない,槇原 敬之,2,score-319725|kokomu-86877
 song-4dcafa186d48,やさしさで溢れるように,JUJU,2,kokomu-7651|kokomu-8029
 song-45313aa02324,愛の花,あいみょん,2,score-194998|kokomu-33973
-song-d7980f5b7f84,愛をこめて花束を,Superfly,2,kokomu-7652|kokomu-95003
 song-22c640e775a8,愛を知るまでは,あいみょん,2,score-106965|kokomu-12184
 song-50160dcf993c,炎,LiSA,2,score-78442|kokomu-6920
 song-e7da5210e988,廻廻奇譚,Eve,3,score-94043|kokomu-7619|kokomu-9238
-song-9ab1c50af9bb,海の見える街,久石譲,5,umi-no-mieru-machi|score-73034|kokomu-6898|kokomu-187341|mapianist-215527
+song-9ab1c50af9bb,海の見える街,久石 譲,2,score-73034|kokomu-6898
 song-04425e2febaf,感電,米津 玄師,2,score-73333|kokomu-6878
 song-d4b6f1042404,君をのせて,天空の城ラピュタ,2,kokomu-10959|mapianist-290702
-song-e0edcc53d317,桜の木になろう,AKB48,2,score-329098|kokomu-91301
 song-3c1ffadb005a,桜坂,福山 雅治,2,score-97964|kokomu-9779
 song-f5921b84453e,三日月,絢香,2,score-113708|kokomu-15152
 song-9695f6ee7855,糸,中島 みゆき,4,score-227673|score-67689|kokomu-44041|kokomu-6865
-song-d247822fc32a,時には昔の話を,加藤 登紀子,2,score-290784|kokomu-73023
 song-78ea4c4c2e29,手紙〜拝啓 十五の君へ〜,アンジェラ・アキ,2,score-94733|kokomu-9342
 song-0de424819aed,宿命,Official髭男dism,2,score-68084|kokomu-6868
-song-36ac05966074,春よ、来い,松任谷 由実,6,score-403838|score-399985|score-95533|kokomu-9500|kokomu-131773|kokomu-133496
-song-1cf72ba1735c,春泥棒,ヨルシカ,2,kokomu-9433|kokomu-134588
-song-a23f862c9c1c,少年時代,井上陽水,5,shounen-jidai|score-106551|kokomu-11985|kokomu-191003|mapianist-218726
+song-36ac05966074,春よ、来い,松任谷 由実,2,score-95533|kokomu-9500
+song-a23f862c9c1c,少年時代,井上 陽水,2,score-106551|kokomu-11985
 song-1e57a600c32c,情熱大陸,葉加瀬 太郎,2,score-110637|kokomu-14613
-song-f77a9ad03a14,真夏の果実,サザンオールスターズ,3,score-73304|kokomu-6887|kokomu-104228
+song-f77a9ad03a14,真夏の果実,サザンオールスターズ,2,score-73304|kokomu-6887
 song-bbaeede72cb7,星影のエール,GReeeeN,2,score-67168|kokomu-6861
 song-6083b6f60092,千本桜,黒うさ,3,score-138446|kokomu-21021|kokomu-9778
-song-merry-christmas-mr-lawrence,戦場のメリークリスマス,坂本龍一,2,merry-christmas-mr-lawrence-beginner|score-122993|kokomu-17704|kokomu-214552
+song-merry-christmas-mr-lawrence,戦場のメリークリスマス,坂本龍一,2,merry-christmas-mr-lawrence-beginner|score-122993|kokomu-17704|kokomu-214552|mapianist-244438
 song-fc006f19a107,卒業写真,荒井 由実,2,score-140797|kokomu-21579
 song-eb08c0d0ebd6,打上花火,DAOKO×米津玄師,2,kokomu-13554|kokomu-11000
 song-ff00fd09cc86,猫,DISH,2,score-78872|kokomu-6922
-song-20f57018c9a4,波乗りジョニー,桑田 佳祐,2,score-269943|kokomu-62690
-song-5059eb65f696,白い恋人達,桑田 佳祐,3,score-307236|kokomu-7314|kokomu-81507
 song-93ec437d9561,白日,King Gnu,3,kokomu-8030|kokomu-6863|mapianist-290705
 song-e58c531665d1,負けないで,ZARD,2,score-74958|kokomu-6889
-song-900f9aeffded,風のとおり道,久石譲,4,kaze-no-toorimichi|score-72213|kokomu-6895|kokomu-191947
-song-1e1eb10654b2,粉雪,レミオロメン,2,kokomu-7236|kokomu-113779
-song-7be9e9b0f570,僕のこと,Mrs.GREEN APPLE,2,kokomu-6907|kokomu-95546
+song-900f9aeffded,風のとおり道,久石 譲,2,score-72213|kokomu-6895
 song-2737c48f9e7f,明日の翼,久石譲,2,kokomu-7233|mapianist-208653
 song-3818244d20a9,裸の心,あいみょん,2,score-70013|kokomu-6873
 song-tabidachi-no-hi-ni-kawashima-ai,旅立ちの日に...,川嶋 あい,2,score-93708|kokomu-9217

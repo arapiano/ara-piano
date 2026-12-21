@@ -1,4 +1,18 @@
-# ARA PIANO Sheet Music Library — Phase 2.4
+# ARA PIANO Sheet Music Library — Phase 2.5
+
+## YouTube-first reconciliation
+
+`data/imports/youtube-descriptions.json` is a resumable snapshot of public ARA PIANO video metadata. `npm run catalog:youtube:reconcile` matches canonical product IDs in descriptions to source records, then rebuilds the Song → Arrangement → Listing library. Exact product URLs published together in one video description are treated as strong same-arrangement evidence; title similarity alone is never used for this automatic merge.
+
+Generated, non-code correction surfaces are:
+
+- `data/youtube-arrangement-overrides.csv` — records joined to a video-backed arrangement
+- `data/youtube-song-overrides.csv` — records grouped into the same song by that evidence
+- `data/youtube-listing-supplements.csv` — new product URLs confirmed in a matching video description
+- `data/song-metadata-overrides.csv` — editorial song title, artist, composer, and aliases
+- `data/arrangement-master.csv` — one review/export row per arrangement
+
+Owner-curated rows in `data/arrangement-overrides.csv` and `data/song-group-overrides.csv` take precedence over generated rows. This keeps automatic refreshes reversible. To retry YouTube pages that were temporarily rate-limited, run `node scripts/collect-youtube-descriptions.mjs --retry-failed --delay=5000 --limit=20`, then reconcile again. Do not reduce the delay aggressively.
 
 ## Source of truth
 
@@ -10,7 +24,7 @@ Each row represents one arrangement. Different services for the same arrangement
 
 ## Song grouping and corrections
 
-The generated library currently contains 664 unique songs, 806 arrangements, 808 source product records, and 850 listing links. Grouping normalizes Japanese/English typography, spacing, punctuation, common difficulty/version suffixes, and known artist aliases, but only merges when normalized title and artist/composer identity agree.
+The generated library preserves all 808 source product records and all original 850 listing links. YouTube-confirmed supplemental URLs may increase the grouped listing count. Grouping normalizes Japanese/English typography, spacing, punctuation, common difficulty/version suffixes, and known artist aliases, but only merges automatically when exact sales URLs supply stronger evidence.
 
 Explicit title metadata is also separated into arrangement attributes. For example, `半音下げ` / `Transposed` becomes `transposition: "down-semitone"`, independently from difficulty. The list UI only displays attributes that are supported by source data.
 
@@ -32,7 +46,7 @@ All 808 legacy slugs remain generated and resolve through their owning Song. Can
 
 The shared catalogue is filtered at presentation time by `marketServices` in `src/lib/sheet-music.ts`:
 
-- Japanese: YouTube first when present, then Piascore, kokomu, mymusic5, mucome, Mapianist, and Music Bells last.
+- Japanese: YouTube first when present, then Piascore, mymusic5, kokomu, and mucome. Mapianist and Music Bells remain stored but hidden.
 - English: only songs available from mymusic5 or Mapianist; YouTube first when present, then mymusic5 and Mapianist.
 
 Unavailable services are never rendered. Add a future overseas store to the English priority array to make it eligible without splitting the database.
@@ -80,6 +94,8 @@ npm run catalog:integrate       # merge unique matches; keep all other public pr
 npm run catalog:group           # rebuild Song -> Arrangement -> Listing data
 npm run catalog:group:validate  # prove that legacy slugs and every listing URL remain intact
 npm run catalog:arrangements:review # non-destructive possible duplicate report
+npm run catalog:youtube:reconcile # apply exact-URL YouTube evidence and rebuild
+npm run catalog:arrangements:export # regenerate one-row-per-arrangement review CSV
 npm run validate:data
 npm run lint
 npm run build -- --webpack

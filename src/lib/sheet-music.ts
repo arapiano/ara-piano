@@ -50,6 +50,7 @@ export type Song = {
   legacySlugs: string[];
   title: LocalizedText;
   artist: LocalizedText;
+  composer?: LocalizedText;
   titleAliases: string[];
   artistAliases: string[];
   arrangements: SongArrangement[];
@@ -61,7 +62,7 @@ export const songLibrary = rawSongLibrary as Song[];
 // Keep market-specific merchandising in one place. The catalog remains shared;
 // these lists control availability, filters, and link order for each locale.
 export const marketServices: Record<Locale, readonly string[]> = {
-  ja: ["Piascore", "kokomu", "mymusic5", "mucome", "Mapianist", "Music Bells"],
+  ja: ["Piascore", "mymusic5", "kokomu", "mucome"],
   en: ["mymusic5", "Mapianist"],
 };
 
