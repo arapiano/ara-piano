@@ -14,6 +14,18 @@ Generated, non-code correction surfaces are:
 
 Owner-curated rows in `data/arrangement-overrides.csv` and `data/song-group-overrides.csv` take precedence over generated rows. This keeps automatic refreshes reversible. To retry YouTube pages that were temporarily rate-limited, run `node scripts/collect-youtube-descriptions.mjs --retry-failed --delay=5000 --limit=20`, then reconcile again. Do not reduce the delay aggressively.
 
+### Official YouTube Data API collection
+
+Phase 2.6 uses the official YouTube Data API v3 rather than public watch-page requests. Create a restricted API key and save it only in the ignored local file `.env.local`:
+
+```text
+YOUTUBE_DATA_API_KEY=your_restricted_key
+```
+
+Run `npm run catalog:youtube:api-and-reconcile`. The collector sends only video IDs to `videos.list`, requests `part=snippet`, and uses batches of 50. It reads `data/imports/youtube-descriptions.json`, skips every successfully collected video by default, writes a checkpoint after every batch, and can resume after interruption. The remaining 613 videos therefore require about 13 `videos.list` calls. Use `npm run catalog:youtube:api -- --refresh-stale=30` when stored API metadata must be refreshed under the current YouTube API policies.
+
+The key is never written to a report or console output. Restrict it in Google Cloud to the YouTube Data API v3 and, where practical, to the machine/server that runs the collector. Rotate it immediately if it is exposed. Official references: [videos.list](https://developers.google.com/youtube/v3/docs/videos/list), [quota calculator](https://developers.google.com/youtube/v3/determine_quota_cost), [API key best practices](https://cloud.google.com/docs/authentication/api-keys-best-practices), and [YouTube API policies](https://developers.google.com/youtube/terms/developer-policies).
+
 ## Source of truth
 
 `data/sheet-music-master.csv` is the editable master catalogue. `npm run catalog:import` converts it to the lossless arrangement/listing source `src/data/sheet-music.json`, then creates the grouped Song → Arrangement → Listing catalogue at `src/data/song-library.json`.
@@ -95,6 +107,8 @@ npm run catalog:group           # rebuild Song -> Arrangement -> Listing data
 npm run catalog:group:validate  # prove that legacy slugs and every listing URL remain intact
 npm run catalog:arrangements:review # non-destructive possible duplicate report
 npm run catalog:youtube:reconcile # apply exact-URL YouTube evidence and rebuild
+npm run catalog:youtube:api # fetch only missing video snippets through the official API
+npm run catalog:youtube:api-and-reconcile # fetch, match, rebuild, and export the master
 npm run catalog:arrangements:export # regenerate one-row-per-arrangement review CSV
 npm run validate:data
 npm run lint

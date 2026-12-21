@@ -21,6 +21,8 @@
     "catalog:group:validate": "node scripts/validate-song-library.mjs",
     "catalog:arrangements:review": "node scripts/find-arrangement-merge-candidates.mjs",
     "catalog:youtube:reconcile": "node scripts/reconcile-youtube-catalog.mjs && node scripts/build-song-library.mjs && node scripts/export-arrangement-master.mjs",
+    "catalog:youtube:api": "node scripts/collect-youtube-api.mjs",
+    "catalog:youtube:api-and-reconcile": "node scripts/collect-youtube-api.mjs && npm run catalog:youtube:reconcile",
     "catalog:arrangements:export": "node scripts/export-arrangement-master.mjs",
     "catalog:audit": "node scripts/audit-sheet-catalog.mjs"
   },
