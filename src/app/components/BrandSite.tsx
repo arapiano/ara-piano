@@ -34,7 +34,7 @@ const awards = [
 const text = {
   ja: {
     language: "EN", languageHref: "/en",
-    heroYoutube: "YouTube", heroStore: "楽譜を探す", sheetLibraryHref: "/sheet-music", sheetLibraryLink: "曲名や難易度から楽譜を探す",
+    heroYoutube: "YouTube", heroStore: "楽譜を探す", sheetLibraryHref: "/sheet-music", sheetLibraryTitle: "Sheet Music Library", sheetLibraryDescription: "曲名や難易度から楽譜・演奏動画を探す",
     storeIntro: "楽譜や音楽配信など、ARA PIANOの作品をご覧いただけます。",
     sheetMusic: "楽譜", character: "LINEスタンプ", music: "音楽配信", bgm: "BGM・音楽素材",
     youtubeIntro: "ピアノアレンジ動画やレッスン動画を配信しています。",
@@ -53,7 +53,7 @@ const text = {
   },
   en: {
     language: "JP", languageHref: "/",
-    heroYoutube: "YouTube", heroStore: "Find Sheet Music", sheetLibraryHref: "/en/sheet-music", sheetLibraryLink: "Search the sheet music library",
+    heroYoutube: "YouTube", heroStore: "Find Sheet Music", sheetLibraryHref: "/en/sheet-music", sheetLibraryTitle: "Sheet Music Library", sheetLibraryDescription: "Find sheet music and performance videos by title or difficulty",
     storeIntro: "Find ARA PIANO sheet music, music, and sound resources.",
     sheetMusic: "Sheet Music", character: "LINE Stickers", music: "Music Streaming", bgm: "BGM & Sound Resources",
     youtubeIntro: "Piano performances, song guides, and practical playing techniques for everyday music-making.",
@@ -107,7 +107,13 @@ export default function BrandSite({ locale }: { locale: Locale }) {
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
-  const nav = ["About", "Store", "YouTube", "Contact"];
+  const nav = [
+    { label: "About", href: "#about" },
+    { label: "Sheet Music", href: t.sheetLibraryHref },
+    { label: "Store", href: "#store" },
+    { label: "YouTube", href: "#youtube" },
+    { label: "Contact", href: "#contact" },
+  ];
   const closeMenu = () => setMenuOpen(false);
   const submitContact = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -128,12 +134,16 @@ export default function BrandSite({ locale }: { locale: Locale }) {
       <header className="site-header">
         <a className="brand" href="#top" aria-label="ARA PIANO home">ARA PIANO</a>
         <nav className="desktop-nav" aria-label="Primary navigation">
-          {nav.map((item) => <a href={`#${item.toLowerCase()}`} key={item}>{item}</a>)}
+          {nav.map((item) => item.href.startsWith("#")
+            ? <a href={item.href} key={item.label}>{item.label}</a>
+            : <Link href={item.href} key={item.label}>{item.label}</Link>)}
           <Link className="language" href={t.languageHref}>{t.language}</Link>
         </nav>
         <button className={`menu-button${menuOpen ? " open" : ""}`} type="button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}><span /><span /></button>
         <nav id="mobile-navigation" className={`mobile-nav${menuOpen ? " open" : ""}`} aria-label="Mobile navigation">
-          {nav.map((item, index) => <a href={`#${item.toLowerCase()}`} key={item} onClick={closeMenu}><span>0{index + 1}</span>{item}</a>)}
+          {nav.map((item, index) => item.href.startsWith("#")
+            ? <a href={item.href} key={item.label} onClick={closeMenu}><span>0{index + 1}</span>{item.label}</a>
+            : <Link href={item.href} key={item.label} onClick={closeMenu}><span>0{index + 1}</span>{item.label}</Link>)}
           <Link href={t.languageHref} onClick={closeMenu}><span>—</span>{t.language}</Link>
         </nav>
       </header>
@@ -156,7 +166,11 @@ export default function BrandSite({ locale }: { locale: Locale }) {
         <div className="section-index">01</div>
         <div className="section-content">
           <div className="section-heading reveal"><p className="eyebrow">Store</p><h2>Store</h2><p>{t.storeIntro}</p></div>
-          <Link className="sheet-library-cta reveal" href={t.sheetLibraryHref}>{t.sheetLibraryLink}</Link>
+          <Link className="sheet-library-cta reveal" href={t.sheetLibraryHref}>
+            <span className="sheet-library-search" aria-hidden="true" />
+            <span className="sheet-library-copy"><strong>{t.sheetLibraryTitle}</strong><small>{t.sheetLibraryDescription}</small></span>
+            <span className="sheet-library-arrow" aria-hidden="true" />
+          </Link>
           <div className="store-grid">
             <StoreGroup title={t.sheetMusic} items={stores.sheetMusic} locale={locale} />
             <StoreGroup title={t.character} items={stores.character} locale={locale} />
