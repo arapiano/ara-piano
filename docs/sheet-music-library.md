@@ -6,6 +6,12 @@ The complete imported catalogue remains in the repository. The public Japanese a
 
 Run `npm run catalog:youtube:reconcile` after an approved CSV correction. This rebuilds the grouped catalogue, the one-row-per-arrangement master, and `reports/publication-status.json`. Never change a review row to published solely because titles look similar.
 
+## Search-first home and difficulty
+
+The home search submits `q` to the locale-specific library. The three home difficulty links submit `level=beginner`, `level=intermediate`, or `level=advanced`. The library reads these parameters on load and applies the same client-side search and filters used on the library page.
+
+When an exact linked YouTube video title contains an explicit `☆1`–`☆10` or `★1`–`★10`, the generated arrangement receives that star value. Stars 1–3 map to Beginner, 4–7 to Intermediate, and 8–10 to Advanced. If no explicit star exists, the existing verified difficulty is retained; no star value is inferred. Run `node scripts/build-song-library.mjs` and `node scripts/export-arrangement-master.mjs` after refreshing the cached YouTube data.
+
 ## YouTube-first reconciliation
 
 `data/imports/youtube-descriptions.json` is a resumable snapshot of public ARA PIANO video metadata. `npm run catalog:youtube:reconcile` matches canonical product IDs in descriptions to source records, then rebuilds the Song → Arrangement → Listing library. Exact product URLs published together in one video description are treated as strong same-arrangement evidence; title similarity alone is never used for this automatic merge.

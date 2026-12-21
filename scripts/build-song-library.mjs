@@ -21,6 +21,12 @@ const metadataOverridePath = new URL("../data/song-metadata-overrides.csv", impo
 const metadataOverrides = new Map((fs.existsSync(metadataOverridePath) ? parseCsv(fs.readFileSync(metadataOverridePath, "utf8")) : []).map((row) => [row.song_id, row]));
 const listingSupplementPath = new URL("../data/youtube-listing-supplements.csv", import.meta.url);
 const listingSupplements = fs.existsSync(listingSupplementPath) ? parseCsv(fs.readFileSync(listingSupplementPath, "utf8")) : [];
+const youtubeDescriptionsPath = new URL("../data/imports/youtube-descriptions.json", import.meta.url);
+const youtubeDescriptions = fs.existsSync(youtubeDescriptionsPath) ? JSON.parse(fs.readFileSync(youtubeDescriptionsPath, "utf8")) : [];
+const youtubeStars = new Map(youtubeDescriptions.map((video) => {
+  const match = (video.title || "").match(/[☆★⭐︎⭐]\s*([0-9]{1,2})/);
+  return [video.id, match ? Number(match[1]) : null];
+}).filter(([, stars]) => stars && stars >= 1 && stars <= 10));
 
 const descriptorPattern = /(初級|初中級|初〜中級|初～中級|中級|中上級|中〜上級|上級|入門|初心者|簡単|半音下げ|原調|移調|transposed|フルサイズ|ショートサイズ|full\s*size|short\s*(size|ver(?:sion)?)|easy|beginner|intermediate|advanced|original\s*ver(?:sion)?|\d+\s*コーラス|ピアノ(?:ソロ)?|piano(?:\s*solo)?)/gi;
 const descriptorTest = new RegExp(descriptorPattern.source, "i");
@@ -123,6 +129,7 @@ const songs = [...groups.entries()].map(([id, arrangements]) => {
         occasions: [...new Set(records.flatMap((record) => record.occasions))],
         features: item.features,
         youtubeId: youtubeId(override?.youtube_url) || records.find((record) => record.youtubeId)?.youtubeId,
+        stars: youtubeStars.get(youtubeId(override?.youtube_url) || records.find((record) => record.youtubeId)?.youtubeId) || null,
         verification: item.verification,
         publicationStatus: ownerConfirmed || youtubeConfirmed ? "published" : "review",
         publicationEvidence: ownerConfirmed ? "owner-confirmed" : youtubeConfirmed ? "youtube-description-exact-url" : "unverified-source-record",

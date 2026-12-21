@@ -23,6 +23,7 @@ for (const song of songs) for (const arrangement of song.arrangements) {
     version_ja: arrangement.label.ja,
     version_en: arrangement.label.en,
     youtube_url: arrangement.youtubeId ? `https://www.youtube.com/watch?v=${arrangement.youtubeId}` : "",
+    stars: arrangement.stars || "",
     piascore_url: urls.Piascore,
     mymusic5_url: urls.mymusic5,
     kokomu_url: urls.kokomu,
@@ -36,6 +37,6 @@ for (const song of songs) for (const arrangement of song.arrangements) {
     legacy_slugs: arrangement.legacySlugs.join("|"),
   });
 }
-const columns = ["song_id", "arrangement_id", "title_ja", "title_en", "title_aliases", "artist_ja", "artist_en", "composer_ja", "composer_en", "difficulty", "transposition", "keys", "length", "version_ja", "version_en", "youtube_url", "piascore_url", "mymusic5_url", "kokomu_url", "mucome_url", "mapianist_url", "other_links", "verification", "publication_status", "publication_evidence", "source_record_ids", "legacy_slugs"];
+const columns = ["song_id", "arrangement_id", "title_ja", "title_en", "title_aliases", "artist_ja", "artist_en", "composer_ja", "composer_en", "difficulty", "stars", "transposition", "keys", "length", "version_ja", "version_en", "youtube_url", "piascore_url", "mymusic5_url", "kokomu_url", "mucome_url", "mapianist_url", "other_links", "verification", "publication_status", "publication_evidence", "source_record_ids", "legacy_slugs"];
 fs.writeFileSync(new URL("../data/arrangement-master.csv", import.meta.url), toCsv(rows, columns));
 console.log(`Exported ${rows.length} arrangements to data/arrangement-master.csv`);

@@ -41,6 +41,7 @@ export type SongArrangement = {
   occasions: string[];
   features: LocalizedText;
   youtubeId?: string;
+  stars: number | null;
   verification?: SheetMusic["verification"];
   publicationStatus: "published" | "review";
   publicationEvidence: "owner-confirmed" | "youtube-description-exact-url" | "unverified-source-record";

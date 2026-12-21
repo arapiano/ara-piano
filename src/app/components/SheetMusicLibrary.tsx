@@ -1,16 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { labels, marketServices, visibleListings, type Locale, type Song, type SongArrangement } from "@/lib/sheet-music";
 
-type Filters = { query: string; difficulties: string[]; keys: string; length: string; genre: string; occasion: string; service: string };
-const emptyFilters: Filters = { query: "", difficulties: [], keys: "", length: "", genre: "", occasion: "", service: "" };
+type Level = "beginner" | "intermediate" | "advanced";
+type Filters = { query: string; levels: Level[]; keys: string; length: string; genre: string; occasion: string; service: string };
+const emptyFilters: Filters = { query: "", levels: [], keys: "", length: "", genre: "", occasion: "", service: "" };
 const normalize = (value: string) => value.normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+
+function levelFor(item: SongArrangement): Level | null {
+  if (item.stars) return item.stars <= 3 ? "beginner" : item.stars <= 7 ? "intermediate" : "advanced";
+  if (item.difficulty === "beginner") return "beginner";
+  if (item.difficulty === "early-intermediate" || item.difficulty === "intermediate") return "intermediate";
+  if (item.difficulty === "advanced") return "advanced";
+  return null;
+}
 
 function versionLabel(item: SongArrangement, locale: Locale, index: number) {
   if (item.label[locale]) return item.label[locale];
   const parts = [
+    item.stars ? `★${item.stars}` : null,
     item.difficulty ? labels.difficulty[item.difficulty][locale] : null,
     item.transposition === "down-semitone" ? (locale === "ja" ? "半音下げ" : "Transposed") : null,
     item.length ? labels.length[item.length][locale] : null,
@@ -31,6 +41,7 @@ function SongResultCard({ locale, song, arrangements, index, basePath }: { local
       <h2>{song.title[locale] || song.title.ja}</h2>
       {showArtist && <p>{artist}</p>}
       {arrangements.length > 1 && <div className="version-buttons" aria-label={locale === "ja" ? "バージョンを選択" : "Choose a version"}>{arrangements.map((item, itemIndex) => <button type="button" aria-pressed={selected.id === item.id} onClick={() => setSelectedId(item.id)} key={item.id}>{versionLabel(item, locale, itemIndex)}</button>)}</div>}
+      {arrangements.length === 1 && selected.stars && <p className="score-stars" aria-label={`${locale === "ja" ? "難易度" : "Difficulty"} ${selected.stars}`}>★{selected.stars}</p>}
       <div className="score-service-links">
         {selected.youtubeId && <a className="youtube-link" href={`https://www.youtube.com/watch?v=${selected.youtubeId}`} target="_blank" rel="noopener noreferrer"><span className="youtube-mark" aria-hidden="true">▶</span>YouTube</a>}
         {visibleListings(locale, selected).map((listing) => <a href={listing.url} target="_blank" rel="noopener noreferrer" data-purchase-service={listing.service} data-song-id={song.id} data-arrangement-id={selected.id} onClick={() => window.dispatchEvent(new CustomEvent("ara:purchase-click", { detail: { songId: song.id, arrangementId: selected.id, service: listing.service } }))} key={listing.service}>{listing.service}<span aria-hidden="true">↗</span></a>)}
@@ -50,6 +61,17 @@ export default function SheetMusicLibrary({ locale, songs }: { locale: Locale; s
     search: "Search by title, artist, or composer", difficulty: "Difficulty", keys: "Keyboard", length: "Version", genre: "Genre", occasion: "Season / occasion", service: "Store",
     all: "All", count: "songs", reset: "Clear filters", empty: "No songs match these filters. Try another spelling or remove a filter.", more: "Show more",
   };
+  const levelLabels: Record<Level, string> = locale === "ja"
+    ? { beginner: "初級", intermediate: "中級", advanced: "上級" }
+    : { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" };
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const query = params.get("q") || "";
+    const level = params.get("level");
+    const levels = level && ["beginner", "intermediate", "advanced"].includes(level) ? [level as Level] : [];
+    if (query || levels.length) setFilters((current) => ({ ...current, query, levels }));
+  }, []);
   const basePath = locale === "ja" ? "/sheet-music" : "/en/sheet-music";
   const arrangements = songs.flatMap((song) => song.arrangements.filter((item) => visibleListings(locale, item).length));
   const genres = Array.from(new Set(arrangements.map((item) => item.genre).filter((value): value is string => Boolean(value))));
@@ -60,7 +82,7 @@ export default function SheetMusicLibrary({ locale, songs }: { locale: Locale; s
     const query = normalize(filters.query.trim());
     return songs.map((song) => ({ song, arrangements: song.arrangements.filter((item) =>
       visibleListings(locale, item).length > 0
-      && (!filters.difficulties.length || Boolean(item.difficulty && filters.difficulties.includes(item.difficulty)))
+      && (!filters.levels.length || Boolean(levelFor(item) && filters.levels.includes(levelFor(item)!)))
       && (!filters.keys || String(item.keys) === filters.keys)
       && (!filters.length || item.length === filters.length)
       && (!filters.genre || item.genre === filters.genre)
@@ -72,15 +94,15 @@ export default function SheetMusicLibrary({ locale, songs }: { locale: Locale; s
     });
   }, [filters, locale, songs]);
   const visibleResults = results.slice(0, visibleCount);
-  const hasFilters = Boolean(filters.query || filters.difficulties.length || filters.keys || filters.length || filters.genre || filters.occasion || filters.service);
-  const set = (key: Exclude<keyof Filters, "difficulties">, value: string) => { setVisibleCount(40); setFilters((current) => ({ ...current, [key]: value })); };
-  const toggleDifficulty = (value: string) => { setVisibleCount(40); setFilters((current) => ({ ...current, difficulties: current.difficulties.includes(value) ? current.difficulties.filter((item) => item !== value) : [...current.difficulties, value] })); };
-  const select = (key: Exclude<keyof Filters, "difficulties">, label: string, options: { value: string; label: string }[]) => <label className="library-select" key={key}><span>{label}</span><select value={filters[key]} onChange={(event) => set(key, event.target.value)}><option value="">{copy.all}</option>{options.map((option) => <option value={option.value} key={option.value}>{option.label}</option>)}</select></label>;
+  const hasFilters = Boolean(filters.query || filters.levels.length || filters.keys || filters.length || filters.genre || filters.occasion || filters.service);
+  const set = (key: Exclude<keyof Filters, "levels">, value: string) => { setVisibleCount(40); setFilters((current) => ({ ...current, [key]: value })); };
+  const toggleLevel = (value: Level) => { setVisibleCount(40); setFilters((current) => ({ ...current, levels: current.levels.includes(value) ? current.levels.filter((item) => item !== value) : [...current.levels, value] })); };
+  const select = (key: Exclude<keyof Filters, "levels">, label: string, options: { value: string; label: string }[]) => <label className="library-select" key={key}><span>{label}</span><select value={filters[key]} onChange={(event) => set(key, event.target.value)}><option value="">{copy.all}</option>{options.map((option) => <option value={option.value} key={option.value}>{option.label}</option>)}</select></label>;
 
   return <>
     <div className="library-search-panel">
       <label className="library-search"><span className="sr-only">{copy.search}</span><input type="search" value={filters.query} onChange={(event) => set("query", event.target.value)} placeholder={copy.search} autoComplete="off" /><span aria-hidden="true" className="search-mark" /></label>
-      <fieldset className="difficulty-filter"><legend>{copy.difficulty}</legend><div>{Object.entries(labels.difficulty).map(([value, label]) => <button type="button" aria-pressed={filters.difficulties.includes(value)} onClick={() => toggleDifficulty(value)} key={value}>{label[locale]}</button>)}</div></fieldset>
+      <fieldset className="difficulty-filter"><legend>{copy.difficulty}</legend><div>{(Object.keys(levelLabels) as Level[]).map((value) => <button type="button" aria-pressed={filters.levels.includes(value)} onClick={() => toggleLevel(value)} key={value}>{levelLabels[value]}</button>)}</div></fieldset>
       <div className="library-filters">
         {select("keys", copy.keys, [{ value: "61", label: locale === "ja" ? "61鍵" : "61 keys" }, { value: "88", label: locale === "ja" ? "88鍵" : "88 keys" }])}
         {select("length", copy.length, Object.entries(labels.length).map(([value, label]) => ({ value, label: label[locale] })))}

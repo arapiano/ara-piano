@@ -34,6 +34,7 @@ const awards = [
 const text = {
   ja: {
     language: "EN", languageHref: "/en",
+    searchMessage: "弾きたい曲を探す", searchPlaceholder: "曲名・アーティスト名", beginner: "初級", intermediate: "中級", advanced: "上級", allScores: "すべての楽譜",
     heroYoutube: "YouTube", heroStore: "楽譜を探す", sheetLibraryHref: "/sheet-music", sheetLibraryTitle: "Sheet Music Library", sheetLibraryDescription: "曲名や難易度から楽譜・演奏動画を探す",
     storeIntro: "楽譜や音楽配信など、ARA PIANOの作品をご覧いただけます。",
     sheetMusic: "楽譜", character: "LINEスタンプ", music: "音楽配信", bgm: "BGM・音楽素材",
@@ -53,6 +54,7 @@ const text = {
   },
   en: {
     language: "JP", languageHref: "/",
+    searchMessage: "Find a song to play", searchPlaceholder: "Song title or artist", beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced", allScores: "All sheet music",
     heroYoutube: "YouTube", heroStore: "Find Sheet Music", sheetLibraryHref: "/en/sheet-music", sheetLibraryTitle: "Sheet Music Library", sheetLibraryDescription: "Find sheet music and performance videos by title or difficulty",
     storeIntro: "Find ARA PIANO sheet music, music, and sound resources.",
     sheetMusic: "Sheet Music", character: "LINE Stickers", music: "Music Streaming", bgm: "BGM & Sound Resources",
@@ -150,14 +152,21 @@ export default function BrandSite({ locale }: { locale: Locale }) {
 
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="hero-light" aria-hidden="true" />
-        <div className="hero-lockup">
-          <h1 id="hero-title">ARA PIANO</h1>
-          <p>Life with Piano.</p>
-          <Image className="signature" src="/kazumasa-aramoto-signature.png" alt="Kazumasa Aramoto" width={292} height={43} priority />
-          <div className="hero-actions">
-            <a href="https://www.youtube.com/@arapiano" target="_blank" rel="noopener noreferrer">{t.heroYoutube}</a>
-            <Link href={t.sheetLibraryHref}>{t.heroStore}</Link>
-          </div>
+        <div className="hero-search-lockup">
+          <p className="hero-tagline">Life with Piano.</p>
+          <h1 id="hero-title">{t.searchMessage}</h1>
+          <form className="hero-search" action={t.sheetLibraryHref} method="get">
+            <span className="hero-search-icon" aria-hidden="true" />
+            <label className="sr-only" htmlFor={`hero-score-search-${locale}`}>{t.searchPlaceholder}</label>
+            <input id={`hero-score-search-${locale}`} name="q" type="search" placeholder={t.searchPlaceholder} autoComplete="off" />
+            <button className="sr-only" type="submit">{t.searchMessage}</button>
+          </form>
+          <nav className="hero-level-links" aria-label={locale === "ja" ? "難易度から探す" : "Browse by difficulty"}>
+            <Link href={`${t.sheetLibraryHref}?level=beginner`}>{t.beginner}</Link>
+            <Link href={`${t.sheetLibraryHref}?level=intermediate`}>{t.intermediate}</Link>
+            <Link href={`${t.sheetLibraryHref}?level=advanced`}>{t.advanced}</Link>
+            <Link href={t.sheetLibraryHref}>{t.allScores}</Link>
+          </nav>
         </div>
         <a className="scroll-hint" href="#store"><span>Scroll</span><i /></a>
       </section>
