@@ -34,7 +34,7 @@ const awards = [
 const text = {
   ja: {
     language: "EN", languageHref: "/en",
-    heroYoutube: "YouTube", heroStore: "Storeを見る",
+    heroYoutube: "YouTube", heroStore: "楽譜を探す", sheetLibraryHref: "/sheet-music", sheetLibraryLink: "曲名や難易度から楽譜を探す",
     storeIntro: "楽譜や音楽配信など、ARA PIANOの作品をご覧いただけます。",
     sheetMusic: "楽譜", character: "LINEスタンプ", music: "音楽配信", bgm: "BGM・音楽素材",
     youtubeIntro: "ピアノアレンジ動画やレッスン動画を配信しています。",
@@ -53,7 +53,7 @@ const text = {
   },
   en: {
     language: "JP", languageHref: "/",
-    heroYoutube: "YouTube", heroStore: "View Store",
+    heroYoutube: "YouTube", heroStore: "Find Sheet Music", sheetLibraryHref: "/en/sheet-music", sheetLibraryLink: "Search the sheet music library",
     storeIntro: "Find ARA PIANO sheet music, music, and sound resources.",
     sheetMusic: "Sheet Music", character: "LINE Stickers", music: "Music Streaming", bgm: "BGM & Sound Resources",
     youtubeIntro: "Piano performances, song guides, and practical playing techniques for everyday music-making.",
@@ -146,7 +146,7 @@ export default function BrandSite({ locale }: { locale: Locale }) {
           <Image className="signature" src="/kazumasa-aramoto-signature.png" alt="Kazumasa Aramoto" width={292} height={43} priority />
           <div className="hero-actions">
             <a href="https://www.youtube.com/@arapiano" target="_blank" rel="noopener noreferrer">{t.heroYoutube}</a>
-            <a href="#store">{t.heroStore}</a>
+            <Link href={t.sheetLibraryHref}>{t.heroStore}</Link>
           </div>
         </div>
         <a className="scroll-hint" href="#store"><span>Scroll</span><i /></a>
@@ -156,6 +156,7 @@ export default function BrandSite({ locale }: { locale: Locale }) {
         <div className="section-index">01</div>
         <div className="section-content">
           <div className="section-heading reveal"><p className="eyebrow">Store</p><h2>Store</h2><p>{t.storeIntro}</p></div>
+          <Link className="sheet-library-cta reveal" href={t.sheetLibraryHref}>{t.sheetLibraryLink}</Link>
           <div className="store-grid">
             <StoreGroup title={t.sheetMusic} items={stores.sheetMusic} locale={locale} />
             <StoreGroup title={t.character} items={stores.character} locale={locale} />
