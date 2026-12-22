@@ -1,5 +1,7 @@
 # ARA PIANO Redesign — Local Working Copy
 
+[運用マニュアル](docs/operations-ja.md) — GA4のイベント・告知後の効果測定・楽曲更新・要確認一覧・復元方法。本番基準は `f318ba7`。
+
 ARA PIANO公式サイトと、確認済みデータのみを表示する Sheet Music Library の作業コピーです。
 
 ## 次回の作業開始場所
@@ -41,7 +43,7 @@ npm run start -- --port 3001
 5. Contact
 6. Footer
 
-グローバルナビゲーションは `About / Store / YouTube / Contact / EN` のみです。
+グローバルナビゲーションは `About / Sheet Music / Store / YouTube / Contact / EN`。トップの検索窓から楽譜ライブラリへ、下の「次の一曲を見つける」からRepertoire Finderへ移動できます。
 
 ## 楽譜ライブラリ
 
@@ -65,7 +67,6 @@ npm run start -- --port 3001
 ## 検証コマンド
 
 ```bash
-npm run catalog:youtube:reconcile
 npm run catalog:group:validate
 npm run validate:data
 npm run lint

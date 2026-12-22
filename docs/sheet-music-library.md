@@ -4,7 +4,7 @@
 
 The complete imported catalogue remains in the repository. The public Japanese and English views render only arrangements whose `publicationStatus` is `published`. Publication currently requires either an owner-curated arrangement override or an exact product URL confirmed in an ARA PIANO YouTube description. All other arrangements remain `review` and are listed in `reports/unpublished-arrangements.csv`.
 
-Run `npm run catalog:youtube:reconcile` after an approved CSV correction. This rebuilds the grouped catalogue, the one-row-per-arrangement master, and `reports/publication-status.json`. Never change a review row to published solely because titles look similar.
+After editing the source CSV, run `npm run catalog:import` first, then `npm run catalog:youtube:reconcile`. See the [Japanese operations manual](operations-ja.md) for the release baseline and review queue.
 
 ## Search-first home and difficulty
 
@@ -24,7 +24,7 @@ Generated, non-code correction surfaces are:
 - `data/song-metadata-overrides.csv` — editorial song title, artist, composer, and aliases
 - `data/arrangement-master.csv` — one review/export row per arrangement
 
-Owner-curated rows in `data/arrangement-overrides.csv` and `data/song-group-overrides.csv` take precedence over generated rows. This keeps automatic refreshes reversible. To retry YouTube pages that were temporarily rate-limited, run `node scripts/collect-youtube-descriptions.mjs --retry-failed --delay=5000 --limit=20`, then reconcile again. Do not reduce the delay aggressively.
+Owner-curated rows in `data/arrangement-overrides.csv` and `data/song-group-overrides.csv` take precedence over generated rows. Use the official API workflow below for video metadata.
 
 ### Official YouTube Data API collection
 
@@ -34,7 +34,7 @@ Phase 2.6 uses the official YouTube Data API v3 rather than public watch-page re
 YOUTUBE_DATA_API_KEY=your_restricted_key
 ```
 
-Run `npm run catalog:youtube:api-and-reconcile`. The collector sends only video IDs to `videos.list`, requests `part=snippet`, and uses batches of 50. It reads `data/imports/youtube-descriptions.json`, skips every successfully collected video by default, writes a checkpoint after every batch, and can resume after interruption. The remaining 613 videos therefore require about 13 `videos.list` calls. Use `npm run catalog:youtube:api -- --refresh-stale=30` when stored API metadata must be refreshed under the current YouTube API policies.
+The API collector reads `data/imports/youtube-channel-flat.json` entries. Update this inventory first. `npm run catalog:youtube:api` requests missing snippets in batches of up to 50, saving checkpoints. Use `npm run catalog:youtube:api -- --refresh-stale=30` for stale metadata and reconcile after importing the source CSV. The saved inventory contains 761 collected videos.
 
 The key is never written to a report or console output. Restrict it in Google Cloud to the YouTube Data API v3 and, where practical, to the machine/server that runs the collector. Rotate it immediately if it is exposed. Official references: [videos.list](https://developers.google.com/youtube/v3/docs/videos/list), [quota calculator](https://developers.google.com/youtube/v3/determine_quota_cost), [API key best practices](https://cloud.google.com/docs/authentication/api-keys-best-practices), and [YouTube API policies](https://developers.google.com/youtube/terms/developer-policies).
 
@@ -46,7 +46,7 @@ After reconciliation, `reports/manual-review-phase2.6.csv` contains only ambiguo
 
 The pre-migration master is preserved at `data/backups/sheet-music-master-pre-phase2.2.csv`. Its SHA-256 is identical to the working master at migration time: `a257a58487d40bc16af093fb34f0b16ad96ab620b3ebd48db2585dde0506b037`.
 
-Each row represents one arrangement. Different services for the same arrangement belong in that row's service URL columns. Different difficulty, arrangement, or length variants remain separate rows with permanent IDs.
+Source rows are product records. Multiple legacy rows can belong to one arrangement. `data/arrangement-master.csv` is a generated view, not the source CSV.
 
 ## Song grouping and corrections
 
@@ -66,7 +66,7 @@ The confirmed `戦場のメリークリスマス` records are now two arrangemen
 
 Run `npm run catalog:arrangements:review` to generate `reports/arrangement-merge-candidates.csv`. Candidates require matching evidence from at least two known arrangement attributes (or an identical YouTube video) and are never merged automatically.
 
-All 808 legacy slugs remain generated and resolve through their owning Song. Canonical URLs use the representative Song slug.
+All 808 source records are preserved internally. Only published, market-visible arrangements are eligible for public detail pages.
 
 ## Locale and service policy
 
@@ -79,7 +79,7 @@ Unavailable services are never rendered. Add a future overseas store to the Engl
 
 Unknown fields stay blank. The importer converts blanks to `null`, and the interface displays them as unverified rather than inventing values.
 
-## Current catalogue snapshot
+## Historical service imports (before YouTube reconciliation)
 
 - 323 products from ARA PIANO's public Piascore publisher catalogue
 - Complete public catalogues currently imported: kokomu 383 and Mapianist 134
@@ -96,7 +96,7 @@ The candidate report is `reports/service-link-suggestions.csv`. Rows that requir
 3. Keep `id` and `slug` permanent and unique. Do not reuse an ID after publication.
 4. Leave uncertain fields blank and set `verification_status` to `needs-review`.
 5. Export UTF-8 CSV to the same path.
-6. Run `npm run catalog:import`.
+6. Run `npm run catalog:import` and then `npm run catalog:youtube:reconcile`.
 7. Run `npm run catalog:audit`, `npm run lint`, and `npm run build -- --webpack`.
 8. Check `/sheet-music`, `/en/sheet-music`, and the affected detail pages.
 
@@ -147,7 +147,7 @@ This avoids entering the same title and metadata once per service. Purchase URLs
 
 The data validator rejects duplicate IDs/slugs, malformed direct URLs, unsupported controlled values, and records with no purchase URL. External HTTP link checks must use service-specific request limits and terms; they are not run automatically during builds.
 
-Purchase links emit the browser event `ara:purchase-click` with `scoreId` and `service`. It is ready to connect to the site's approved analytics provider without changing the catalogue.
+GA4 records approved external store links as `sheet_store_click` through delegated click handling. See [operations](operations-ja.md) for event names, consent and interpretation.
 
 ## Remaining inputs required for full coverage
 
