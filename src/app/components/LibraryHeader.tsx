@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/sheet-music";
 
-export default function LibraryHeader({ locale }: { locale: Locale }) {
+export default function LibraryHeader({ locale, alternatePath }: { locale: Locale; alternatePath?: string }) {
   const [open, setOpen] = useState(false);
   useEffect(() => { document.documentElement.lang = locale; }, [locale]);
   const home = locale === "ja" ? "/" : "/en";
-  const alternate = locale === "ja" ? "/en/sheet-music" : "/sheet-music";
+  const alternate = alternatePath ?? (locale === "ja" ? "/en/sheet-music" : "/sheet-music");
   const navigation = locale === "ja"
     ? [["楽譜を探す", "/sheet-music"], ["公式サイト", "/"]]
     : [["Find Sheet Music", "/en/sheet-music"], ["Official Site", "/en"]];

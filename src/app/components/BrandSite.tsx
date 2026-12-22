@@ -170,6 +170,12 @@ export default function BrandSite({ locale }: { locale: Locale }) {
             <Link href={`${t.sheetLibraryHref}?level=advanced`}>{t.advanced}</Link>
             <Link href={t.sheetLibraryHref}>{t.allScores}</Link>
           </nav>
+          <div className="finder-entry" lang={locale}>
+            {locale === "ja" && <span>次に何を弾こうか迷っていますか？</span>}
+            <Link prefetch={false} href={locale === "ja" ? "/repertoire-finder" : "/en/repertoire-finder"}>
+              {locale === "ja" ? "次の一曲を見つける" : "Find Your Next Piece."} <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
         <a className="scroll-hint" href="#store"><span>Scroll</span><i /></a>
       </section>

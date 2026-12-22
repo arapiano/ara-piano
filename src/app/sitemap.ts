@@ -5,6 +5,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://www.ara-piano.com";
   const now = new Date();
   const details = songLibrary.flatMap((song) => [...(visibleArrangements("ja", song).length ? [`/sheet-music/${song.slug}`] : []), ...(visibleArrangements("en", song).length ? [`/en/sheet-music/${song.slug}`] : [])]);
-  return ["", "/en", "/sheet-music", "/en/sheet-music", ...details]
+  return ["", "/en", "/sheet-music", "/en/sheet-music", "/repertoire-finder", "/en/repertoire-finder", ...details]
     .map((path) => ({ url: `${base}${path}`, lastModified: now, changeFrequency: path.includes("sheet-music") ? "monthly" as const : "yearly" as const, priority: path.includes("sheet-music/") ? 0.7 : path.includes("sheet-music") ? 0.9 : 1 }));
 }
