@@ -153,8 +153,11 @@ export default function BrandSite({ locale }: { locale: Locale }) {
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="hero-light" aria-hidden="true" />
         <div className="hero-search-lockup">
-          <p className="hero-tagline">Life with Piano.</p>
-          <h1 id="hero-title">{t.searchMessage}</h1>
+          <div className="hero-lockup">
+            <h1 id="hero-title">ARA PIANO</h1>
+            <p>Life with Piano.</p>
+          </div>
+          <p className="hero-search-message">{t.searchMessage}</p>
           <form className="hero-search" action={t.sheetLibraryHref} method="get">
             <span className="hero-search-icon" aria-hidden="true" />
             <label className="sr-only" htmlFor={`hero-score-search-${locale}`}>{t.searchPlaceholder}</label>
