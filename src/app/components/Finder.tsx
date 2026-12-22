@@ -17,7 +17,6 @@ function syncHistory(seen: Set<string>) {
 function track(event: string, locale: Locale, data: Record<string, unknown> = {}) {
   const detail = { event: "finder_" + event, locale, ...data };
   window.dispatchEvent(new CustomEvent("ara:finder", { detail }));
-  (window as Window & {dataLayer?: unknown[]}).dataLayer?.push(detail);
 }
 
 export default function Finder({ pieces, names, locale }: {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Analytics from "./components/Analytics";
 
 export const metadata: Metadata = {
   title: "ARA PIANO | Life with Piano.",
@@ -19,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja" className="h-full">
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">{children}<Analytics /></body>
     </html>
   );
 }

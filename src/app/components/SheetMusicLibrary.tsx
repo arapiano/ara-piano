@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { measure } from "@/lib/analytics";
 import { useEffect, useMemo, useState } from "react";
 import { labels, marketServices, visibleListings, type Locale, type Song, type SongArrangement } from "@/lib/sheet-music";
 
@@ -96,7 +97,11 @@ export default function SheetMusicLibrary({ locale, songs }: { locale: Locale; s
   const visibleResults = results.slice(0, visibleCount);
   const hasFilters = Boolean(filters.query || filters.levels.length || filters.keys || filters.length || filters.genre || filters.occasion || filters.service);
   const set = (key: Exclude<keyof Filters, "levels">, value: string) => { setVisibleCount(40); setFilters((current) => ({ ...current, [key]: value })); };
-  const toggleLevel = (value: Level) => { setVisibleCount(40); setFilters((current) => ({ ...current, levels: current.levels.includes(value) ? current.levels.filter((item) => item !== value) : [...current.levels, value] })); };
+  const toggleLevel = (value: Level) => {
+    if (!filters.levels.includes(value)) measure("difficulty_select", {difficulty:value});
+    setVisibleCount(40);
+    setFilters((current) => ({ ...current, levels: current.levels.includes(value) ? current.levels.filter((item) => item !== value) : [...current.levels, value] }));
+  };
   const select = (key: Exclude<keyof Filters, "levels">, label: string, options: { value: string; label: string }[]) => <label className="library-select" key={key}><span>{label}</span><select value={filters[key]} onChange={(event) => set(key, event.target.value)}><option value="">{copy.all}</option>{options.map((option) => <option value={option.value} key={option.value}>{option.label}</option>)}</select></label>;
 
   return <>
