@@ -42,7 +42,17 @@ let videosWithLinks = 0;
 let matchedLinks = 0;
 let descriptionLinks = 0;
 
-for (const video of videos.filter((item) => item.status === "collected")) {
+// Resolve duplicate lesson/short videos as a unit, never by incidental API order.
+const candidates = videos.filter(item => item.status === "collected");
+const keys = video => Object.values(video.links).flat().map(urlKey);
+const owners = new Map();
+for (const video of candidates.filter(v=>Object.values(v.links).every(us=>us.length<=1))) {
+  for (const k of keys(video)) {
+    if (!owners.has(k)) owners.set(k,[]);
+    owners.get(k).push(video);
+  }
+}
+for (const video of candidates) {
   const links = Object.entries(video.links || {}).flatMap(([service, urls]) => urls.map((url) => ({ service, url, key: urlKey(url) })));
   descriptionLinks += links.length;
   if (links.length) videosWithLinks++;
@@ -51,6 +61,14 @@ for (const video of videos.filter((item) => item.status === "collected")) {
     conflicts.push({ video_id: video.id, video_title: video.title, record_ids: "", reason: `Multiple URLs from the same service may represent different versions: ${mixedServices.map(([service, urls]) => `${service}(${urls.length})`).join("|")}` });
     continue;
   }
+  const overlapping = [...new Set(keys(video).flatMap(k=>owners.get(k)||[]))];
+  const complete = overlapping.filter(v=>overlapping.every(other=>keys(other).every(k=>keys(v).includes(k))));
+  if (overlapping.length && !complete.length) {
+    conflicts.push({video_id:video.id,video_title:video.title,reason:"Shared product with incompatible link sets"});
+    continue;
+  }
+  const preferred = complete.find(v=>!/＃shorts|#shorts|Part[1-9]|ポイント解説/i.test(v.title) && /☆|★/.test(v.title)) || complete[0];
+  if (preferred && preferred!==video) continue;
   const matchedRecords = [];
   for (const link of links) {
     const records = recordByUrl.get(link.key) || [];

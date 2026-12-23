@@ -7,7 +7,7 @@ const decode = (text) => text.replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").re
 const difficultyMap = { "初級": "beginner", "初〜中級": "early-intermediate", "中級": "intermediate", "中〜上級": "advanced", "上級": "advanced" };
 const arrangementMap = { "ピアノ（ソロ）": "solo", "ピアノ（伴奏）": "choral-accompaniment", "アンサンブル（ピアノ＋歌）": "choral-accompaniment" };
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const existing = fs.existsSync(masterUrl) ? parseCsv(fs.readFileSync(masterUrl, "utf8")) : [];
+const existing = !process.argv.includes("--snapshot") && fs.existsSync(masterUrl) ? parseCsv(fs.readFileSync(masterUrl, "utf8")) : [];
 const byPiascore = new Map(existing.filter((row) => row.piascore_url).map((row) => [row.piascore_url, row]));
 const collected = [];
 

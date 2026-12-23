@@ -4,7 +4,7 @@ import rawSongLibrary from "@/data/song-library.json";
 export type Locale = "ja" | "en";
 export type LocalizedText = Record<Locale, string>;
 export type Difficulty = "beginner" | "early-intermediate" | "intermediate" | "advanced";
-export type Arrangement = "solo" | "choral-accompaniment";
+export type Arrangement = "solo" | "choral-accompaniment" | "duet";
 export type ScoreLength = "full" | "short";
 
 export type SheetMusic = {
@@ -70,6 +70,7 @@ export const marketServices: Record<Locale, readonly string[]> = {
 };
 
 export function visibleListings(locale: Locale, arrangement: SongArrangement) {
+  if (arrangement.publicationStatus !== "published") return [];
   const priority = marketServices[locale];
   return arrangement.listings
     .filter((listing) => priority.includes(listing.service))
@@ -93,6 +94,7 @@ export const labels = {
   },
   arrangement: {
     solo: { ja: "ピアノソロ", en: "Piano solo" },
+    duet: { ja: "ピアノ連弾", en: "Piano duet" },
     "choral-accompaniment": { ja: "歌・合唱伴奏", en: "Vocal / choral accompaniment" },
   },
   length: {

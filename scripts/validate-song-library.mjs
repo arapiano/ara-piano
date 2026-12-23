@@ -27,7 +27,7 @@ const checks = {
   uniqueCanonicalSlugs: unique(songs.map((song) => song.slug)),
   allLegacySlugsPreserved: same(sourceSlugs, groupedSlugs),
   allSourceRecordsPreserved: same(sourceRecordIds, groupedRecordIds),
-  allListingLinksPreserved: includesAll(sourceUrls, groupedUrls),
+  allListingLinksPreserved: includesAll(sourceUrls, groupedUrls.concat(arrangements.flatMap(({arrangement:a})=>(a.excludedListings||[]).map(l=>l.service+"\t"+l.url)))),
 };
 
 console.log(JSON.stringify(checks, null, 2));

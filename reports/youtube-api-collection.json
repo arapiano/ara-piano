@@ -1,11 +1,11 @@
 {
-  "channelVideos": 761,
-  "previouslyCollected": 148,
-  "requestedVideos": 613,
-  "apiRequests": 13,
-  "collectedTotal": 761,
+  "channelVideos": 800,
+  "previouslyCollected": 761,
+  "requestedVideos": 800,
+  "apiRequests": 16,
+  "collectedTotal": 800,
   "remainingUncollected": 0,
   "notReturnedByApi": 0,
   "missingFromApi": [],
-  "completedAt": "2026-12-21T12:33:55.433Z"
+  "completedAt": "2026-12-23T07:53:50.945Z"
 }

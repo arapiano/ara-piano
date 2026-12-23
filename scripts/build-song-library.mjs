@@ -24,8 +24,9 @@ const listingSupplements = fs.existsSync(listingSupplementPath) ? parseCsv(fs.re
 const youtubeDescriptionsPath = new URL("../data/imports/youtube-descriptions.json", import.meta.url);
 const youtubeDescriptions = fs.existsSync(youtubeDescriptionsPath) ? JSON.parse(fs.readFileSync(youtubeDescriptionsPath, "utf8")) : [];
 const youtubeStars = new Map(youtubeDescriptions.map((video) => {
-  const match = (video.title || "").match(/[☆★⭐︎⭐]\s*([0-9]{1,2})/);
-  return [video.id, match ? Number(match[1]) : null];
+  const title = (video.title || "").normalize("NFKC");
+  const match = title.match(/[☆★⭐]\uFE0F?\s*([0-9]{1,2})/u);
+  return [video.id, match ? Number(match[1]) : title.match(/レベル\s*(☆+)/)?.[1].length];
 }).filter(([, stars]) => stars && stars >= 1 && stars <= 10));
 
 const descriptorPattern = /(初級|初中級|初〜中級|初～中級|中級|中上級|中〜上級|上級|入門|初心者|簡単|半音下げ|原調|移調|transposed|フルサイズ|ショートサイズ|full\s*size|short\s*(size|ver(?:sion)?)|easy|beginner|intermediate|advanced|original\s*ver(?:sion)?|\d+\s*コーラス|ピアノ(?:ソロ)?|piano(?:\s*solo)?)/gi;
@@ -40,9 +41,11 @@ function normalizeTitle(value = "") {
 }
 function displayTitle(value = "") {
   return value.normalize("NFKC")
+    .replaceAll("&#x27;", "'")
     .replace(/[（(][^）)]*[）)]/g, (part) => descriptorTest.test(part) ? "" : part)
     .replace(descriptorPattern, "")
-    .replace(/(?:楽譜|score|ver(?:sion)?)[.!。．]*$/gi, "")
+    .trim().replace(/(?:楽譜|score|\s+ver(?:sion)?)[.!。．]*$/gi, "")
+    .replace(/\s+\.$/,"")
     .replace(/\s{2,}/g, " ")
     .replace(/[\s・·:：—–-]+$/g, "")
     .trim() || value;
@@ -84,6 +87,17 @@ for (const score of scores) {
   groups.get(songId).push(score);
 }
 
+const blocked = new Set();
+for (const name of ["store-exceptions","mymusic-availability"]) {
+  const path=new URL("../reports/"+name+".csv",import.meta.url);
+  if(fs.existsSync(path)) for(const row of parseCsv(fs.readFileSync(path,"utf8"))) {
+    if(["missing","unavailable"].includes(row.status)) blocked.add(productKey(row.url));
+  }
+}
+function productKey(url) {
+  const u=new URL(url);
+  return u.hostname.replace(/^www\./,"")+":"+(u.searchParams.get("sheet_id")||u.searchParams.get("id")||u.pathname.match(/\d+$/)?.[0]||u.pathname);
+}
 const songs = [...groups.entries()].map(([id, arrangements]) => {
   const representative = arrangements.find((item) => hasService(item, "Piascore")) || arrangements[0];
   const metadata = metadataOverrides.get(id);
@@ -110,7 +124,9 @@ const songs = [...groups.entries()].map(([id, arrangements]) => {
       const overrideRows = records.map((record) => arrangementOverrides.get(record.id || record.slug)).filter(Boolean);
       const override = overrideRows.find((row) => row.label_ja || row.label_en || row.youtube_url);
       const supplemental = listingSupplements.filter((row) => row.arrangement_id === arrangementId).map((row) => ({ service: row.service, url: row.url }));
-      const listings = [...new Map([...records.flatMap((record) => record.purchaseLinks), ...supplemental].map((link) => [`${link.service}\t${link.url}`, { service: link.service, url: link.url }])).values()];
+      const all = [...records.flatMap(record=>record.purchaseLinks), ...supplemental];
+      const excludedListings = all.filter(l=>blocked.has(productKey(l.url)) || /(^|\.)musicnotes\.com$/i.test(new URL(l.url).hostname) || l.url.includes("mucome.net/creater/"));
+      const listings = [...new Map(all.filter(l=>!excludedListings.includes(l)).map(l=>[productKey(l.url),l])).values()];
       const recordIds = records.map((record) => record.id || record.slug);
       const ownerConfirmed = recordIds.some((recordId) => curatedArrangementOverrides.has(recordId));
       const youtubeConfirmed = recordIds.some((recordId) => youtubeArrangementOverrides.has(recordId));
@@ -131,7 +147,8 @@ const songs = [...groups.entries()].map(([id, arrangements]) => {
         youtubeId: youtubeId(override?.youtube_url) || records.find((record) => record.youtubeId)?.youtubeId,
         stars: youtubeStars.get(youtubeId(override?.youtube_url) || records.find((record) => record.youtubeId)?.youtubeId) || null,
         verification: item.verification,
-        publicationStatus: ownerConfirmed || youtubeConfirmed ? "published" : "review",
+        publicationStatus: listings.length && (ownerConfirmed || youtubeConfirmed) ? "published" : "review",
+        ...(excludedListings.length ? {excludedListings} : {}),
         publicationEvidence: ownerConfirmed ? "owner-confirmed" : youtubeConfirmed ? "youtube-description-exact-url" : "unverified-source-record",
         listings,
       };
@@ -143,7 +160,7 @@ const afterLinks = songs.reduce((sum, song) => sum + song.arrangements.reduce((s
 const arrangementCount = songs.reduce((sum, song) => sum + song.arrangements.length, 0);
 const sourceRecordCount = songs.reduce((sum, song) => sum + song.arrangements.reduce((subtotal, item) => subtotal + item.sourceRecordIds.length, 0), 0);
 if (sourceRecordCount !== scores.length) throw new Error(`Source record loss: ${scores.length} -> ${sourceRecordCount}`);
-const outputLinkSet = new Set(songs.flatMap((song) => song.arrangements.flatMap((arrangement) => arrangement.listings.map((link) => `${link.service}\t${link.url}`))));
+const outputLinkSet = new Set(songs.flatMap(song=>song.arrangements.flatMap(a=>[...a.listings,...(a.excludedListings||[])].map(l=>l.service+"\t"+l.url))));
 const missingSourceLinks = scores.flatMap((score) => score.purchaseLinks).filter((link) => !outputLinkSet.has(`${link.service}\t${link.url}`));
 if (missingSourceLinks.length) throw new Error(`Listing loss: ${missingSourceLinks.length} source URLs are absent from generated data`);
 
