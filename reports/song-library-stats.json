@@ -2,24 +2,24 @@
   "songs": 413,
   "arrangements": 457,
   "sourceRecords": 813,
-  "listings": 1263,
+  "listings": 1265,
   "services": {
     "kokomu": 384,
-    "Piascore": 323,
-    "Mapianist": 202,
-    "mymusic5": 181,
-    "mucome": 173
+    "Piascore": 324,
+    "Mapianist": 192,
+    "mymusic5": 191,
+    "mucome": 174
   },
   "groupedSongs": 40,
   "publishedSongs": 338,
   "publishedArrangements": 375,
-  "publishedListings": 1183,
+  "publishedListings": 1206,
   "publishedServices": {
-    "Piascore": 300,
+    "Piascore": 301,
     "kokomu": 365,
-    "Mapianist": 164,
-    "mymusic5": 181,
-    "mucome": 173
+    "Mapianist": 175,
+    "mymusic5": 191,
+    "mucome": 174
   },
   "reviewSongs": 75,
   "reviewArrangements": 82

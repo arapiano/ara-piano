@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {parseCsv,toCsv} from "./csv-utils.mjs";
 const ref=process.argv[2]||"HEAD";
 const read=p=>fs.readFileSync(p,"utf8");
-const before=p=>JSON.parse(execFileSync("git",["show",ref+":"+p],{maxBuffer:50000000}));
+const before=p=>JSON.parse(execFileSync("git",["show",ref+":"+p],{cwd:process.env.CATALOG_ROOT||process.cwd(),maxBuffer:50000000}));
 const write=(name,rows,columns)=>fs.writeFileSync("reports/"+name+".csv",toCsv(rows,columns));
 const path="src/data/song-library.json", yt="data/imports/youtube-descriptions.json";
 const videos=new Map(JSON.parse(read(yt)).map(v=>[v.id,v]));
@@ -34,7 +34,7 @@ const legacy=previous.flatMap(v=>[...v.description.matchAll(/https?:\/\/(?:www\.
   const match=links.find(u=>u.endsWith("/"+id)||u.endsWith("="+id));
   return {video:v.id,old_url:url,current:match||links.join("|"),status:match?"same-id":"review-id"};
 }));
-write("legacy-mymusic",legacy,["video","old_url","current","status"]);
+if(legacy.length) write("legacy-mymusic",legacy,["video","old_url","current","status"]);
 const review=[];
 const seenSeller = new Set();
 for(const row of parseCsv(read("reports/store-exceptions.csv")))if(row.status!=="listed")review.push({reason:row.status,url:row.url,title:row.title});

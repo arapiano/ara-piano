@@ -17,10 +17,11 @@ for(const url of missing){
   const r=await fetch(url,{redirect:"manual",signal:AbortSignal.timeout(15000),headers:{"User-Agent":"ARA-PIANO-catalog-maintenance/1.0"}});
   const html=await r.text();
   const title=html.match(/<title[^>]*>(.*?)<\/title>/s)?.[1]?.trim()||"";
-  const status=[404,410].includes(r.status)?"missing":r.ok&&/schema.org\/(Discontinued|OutOfStock)/.test(html)?"unavailable":r.ok&&html.includes("schema.org/InStock")?"listed":"unknown";
+  const deleted=url.includes("mapianist.com") && /"youtubeVideoId":.{0,480}?"status":"deleted"/.test(html.replaceAll('\\"','"'));
+  const status=[404,410].includes(r.status)?"missing":deleted||r.ok&&/schema.org\/(Discontinued|OutOfStock)/.test(html)?"unavailable":r.ok&&html.includes("schema.org/InStock")?"listed":"unknown";
   const index=results.findIndex(row=>key(row.url)===key(url));
   results[index<0?results.length:index]={url,status,http:r.status,title,checked:new Date().toISOString()};
-  if([403,429].includes(r.status)) break;
+  if([401,403,429].includes(r.status)||r.status>=500) throw Error("Store check failed: HTTP "+r.status);
   await delay(1500);
 }
 fs.writeFileSync("reports/store-exceptions.csv",toCsv(results,["url","status","http","title","checked"]));

@@ -5,6 +5,7 @@ const videos=JSON.parse(fs.readFileSync("data/imports/youtube-descriptions.json"
 const file="reports/mymusic-availability.csv";
 const rows=new Map((fs.existsSync(file)?parseCsv(fs.readFileSync(file,"utf8")):[]).map(r=>[r.id,r]));
 const ids=new Set(videos.flatMap(v=>v.links.mymusic5||[]).map(u=>u.match(/(\d+)\/?$/)?.[1]).filter(Boolean));
+for(const row of parseCsv(fs.readFileSync("data/verified-links.csv","utf8"))) if(row.service==="mymusic5") ids.add(row.url.match(/\d+$/)[0]);
 for(const id of ids){
   if(rows.has(id)&&rows.get(id).status!=="unknown"&&Date.now()-Date.parse(rows.get(id).checked)<86400000) continue;
   const url="https://www.mymusic5.com/"+(rows.get(id)?.status==="unknown"?"":"ja/")+"arapiano/"+id;

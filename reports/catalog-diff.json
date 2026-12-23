@@ -1,66 +1,17 @@
 {
-  "ref": "backup/pre-catalog-refresh-20261223",
-  "changedDescriptions": 595,
-  "legacy": {
-    "same-id": 70,
-    "review-id": 3
-  },
+  "ref": "0234958",
+  "changedDescriptions": 1,
+  "legacy": {},
   "changes": {
-    "hold": 23,
-    "video": 26,
-    "url": 4,
-    "add": 161
+    "add": 23
   },
   "review": {
-    "unavailable": 1,
+    "unavailable": 22,
     "missing": 4,
-    "unknown": 9,
     "mixed-version-description": 21,
-    "check public URL": 1,
-    "seller-only": 70
+    "seller-only": 58
   },
   "before": {
-    "overall": {
-      "songs": 369,
-      "arrangements": 370,
-      "youtubeLinks": 370,
-      "purchaseLinks": 1045,
-      "services": {
-        "Piascore": 302,
-        "kokomu": 366,
-        "Mapianist": 103,
-        "mymusic5": 100,
-        "mucome": 174
-      }
-    },
-    "ja": {
-      "songs": 369,
-      "arrangements": 370,
-      "youtubeLinks": 370,
-      "purchaseLinks": 942,
-      "services": {
-        "Piascore": 302,
-        "mymusic5": 100,
-        "kokomu": 366,
-        "mucome": 174
-      }
-    },
-    "en": {
-      "songs": 118,
-      "arrangements": 119,
-      "youtubeLinks": 119,
-      "purchaseLinks": 203,
-      "services": {
-        "mymusic5": 100,
-        "Mapianist": 103
-      }
-    },
-    "review": {
-      "songs": 65,
-      "arrangements": 73
-    }
-  },
-  "after": {
     "overall": {
       "songs": 338,
       "arrangements": 375,
@@ -94,6 +45,47 @@
       "services": {
         "mymusic5": 181,
         "Mapianist": 164
+      }
+    },
+    "review": {
+      "songs": 75,
+      "arrangements": 82
+    }
+  },
+  "after": {
+    "overall": {
+      "songs": 338,
+      "arrangements": 375,
+      "youtubeLinks": 375,
+      "purchaseLinks": 1206,
+      "services": {
+        "Piascore": 301,
+        "kokomu": 365,
+        "Mapianist": 175,
+        "mymusic5": 191,
+        "mucome": 174
+      }
+    },
+    "ja": {
+      "songs": 338,
+      "arrangements": 375,
+      "youtubeLinks": 375,
+      "purchaseLinks": 1031,
+      "services": {
+        "Piascore": 301,
+        "mymusic5": 191,
+        "kokomu": 365,
+        "mucome": 174
+      }
+    },
+    "en": {
+      "songs": 176,
+      "arrangements": 191,
+      "youtubeLinks": 191,
+      "purchaseLinks": 366,
+      "services": {
+        "mymusic5": 191,
+        "Mapianist": 175
       }
     },
     "review": {

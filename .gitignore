@@ -41,3 +41,4 @@ yarn-error.log*
 next-env.d.ts
 /reports/snapshot/scripts/
 /reports/snapshot/*.log
+/.catalog-runs/

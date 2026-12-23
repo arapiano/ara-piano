@@ -23,6 +23,8 @@ const listingSupplementPath = new URL("../data/youtube-listing-supplements.csv",
 const listingSupplements = fs.existsSync(listingSupplementPath) ? parseCsv(fs.readFileSync(listingSupplementPath, "utf8")) : [];
 const youtubeDescriptionsPath = new URL("../data/imports/youtube-descriptions.json", import.meta.url);
 const youtubeDescriptions = fs.existsSync(youtubeDescriptionsPath) ? JSON.parse(fs.readFileSync(youtubeDescriptionsPath, "utf8")) : [];
+const corrections = new Map(parseCsv(fs.readFileSync(new URL("../data/verified-versions.csv",import.meta.url),"utf8")).map(row=>[row.arrangement_id,row]));
+const verifiedLinks = parseCsv(fs.readFileSync(new URL("../data/verified-links.csv",import.meta.url),"utf8"));
 const youtubeStars = new Map(youtubeDescriptions.map((video) => {
   const title = (video.title || "").normalize("NFKC");
   const match = title.match(/[☆★⭐]\uFE0F?\s*([0-9]{1,2})/u);
@@ -124,7 +126,14 @@ const songs = [...groups.entries()].map(([id, arrangements]) => {
       const overrideRows = records.map((record) => arrangementOverrides.get(record.id || record.slug)).filter(Boolean);
       const override = overrideRows.find((row) => row.label_ja || row.label_en || row.youtube_url);
       const supplemental = listingSupplements.filter((row) => row.arrangement_id === arrangementId).map((row) => ({ service: row.service, url: row.url }));
+      const video = youtubeId(override?.youtube_url) || records.find(record=>record.youtubeId)?.youtubeId;
+      const correction = corrections.get(arrangementId);
+      if (correction && correction.video_id !== video) throw Error("Review metadata for "+arrangementId);
       const all = [...records.flatMap(record=>record.purchaseLinks), ...supplemental];
+      for (const row of verifiedLinks.filter(row=>row.arrangement_id===arrangementId)) {
+        if (row.video_id!==video || all.some(l=>l.service===row.service && productKey(l.url)!==productKey(row.url))) throw Error("Review listing conflict: "+arrangementId);
+        if (!all.some(l=>l.service===row.service)) all.push({service:row.service,url:row.url});
+      }
       const excludedListings = all.filter(l=>blocked.has(productKey(l.url)) || /(^|\.)musicnotes\.com$/i.test(new URL(l.url).hostname) || l.url.includes("mucome.net/creater/"));
       const listings = [...new Map(all.filter(l=>!excludedListings.includes(l)).map(l=>[productKey(l.url),l])).values()];
       const recordIds = records.map((record) => record.id || record.slug);
@@ -136,16 +145,16 @@ const songs = [...groups.entries()].map(([id, arrangements]) => {
         legacySlug: item.slug,
         legacySlugs: records.map((record) => record.slug),
         label: { ja: override?.label_ja || "", en: override?.label_en || "" },
-        difficulty: item.difficulty,
+        difficulty: correction?.difficulty || item.difficulty,
         transposition: records.some((record) => transpositionPattern.test(`${record.title.ja} ${record.title.en}`)) ? "down-semitone" : null,
         keys: item.keys,
-        arrangement: item.arrangement,
-        length: item.length,
-        genre: item.genre,
-        occasions: [...new Set(records.flatMap((record) => record.occasions))],
+        arrangement: correction?.arrangement || item.arrangement,
+        length: correction?.length || item.length,
+        genre: correction?.genre || item.genre,
+        occasions: [...new Set([...records.flatMap(record=>record.occasions),...(correction?.occasions.split("|").filter(Boolean)||[])])],
         features: item.features,
         youtubeId: youtubeId(override?.youtube_url) || records.find((record) => record.youtubeId)?.youtubeId,
-        stars: youtubeStars.get(youtubeId(override?.youtube_url) || records.find((record) => record.youtubeId)?.youtubeId) || null,
+        stars: Number(correction?.stars) || youtubeStars.get(video) || null,
         verification: item.verification,
         publicationStatus: listings.length && (ownerConfirmed || youtubeConfirmed) ? "published" : "review",
         ...(excludedListings.length ? {excludedListings} : {}),
