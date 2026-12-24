@@ -1,3 +1,4 @@
+import { levelFor } from "./difficulty.mjs";
 import type { Difficulty, Listing } from "./sheet-music";
 
 export type Direction = -1 | 0 | 1;
@@ -16,9 +17,8 @@ export function normalize(text: string) {
 }
 
 function band(p: Piece) {
-  if (p.stars) return p.stars <= 3 ? 1 : p.stars <= 7 ? 2 : 3;
-  if (!p.difficulty) return null;
-  return p.difficulty === "beginner" ? 1 : p.difficulty === "advanced" ? 3 : 2;
+  const level = levelFor(p);
+  return !level ? null : level === "beginner" ? 1 : level === "intermediate" ? 2 : 3;
 }
 
 export function rankPieces(pieces: Piece[], source: Piece, direction: Direction, genre: string, seen: Set<string>) {

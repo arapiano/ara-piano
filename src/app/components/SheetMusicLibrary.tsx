@@ -1,30 +1,23 @@
 "use client";
 
+import { levelFor } from "@/lib/difficulty.mjs";
 import {categories,label,total} from "@/lib/categories";
 import {tagsFor} from "@/lib/category-tags";
 import Link from "next/link";
 import { measure } from "@/lib/analytics";
 import { useEffect, useMemo, useState } from "react";
-import { labels, marketServices, visibleListings, type Locale, type Song, type SongArrangement } from "@/lib/sheet-music";
+import { difficultyText, labels, marketServices, visibleListings, type Locale, type Song, type SongArrangement } from "@/lib/sheet-music";
 
 type Level = "beginner" | "intermediate" | "advanced";
 type Filters = { category: string; query: string; levels: Level[]; keys: string; length: string; genre: string; occasion: string; service: string };
 const emptyFilters: Filters = { category:"", query: "", levels: [], keys: "", length: "", genre: "", occasion: "", service: "" };
 const normalize = (value: string) => value.normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
-function levelFor(item: SongArrangement): Level | null {
-  if (item.stars) return item.stars <= 3 ? "beginner" : item.stars <= 7 ? "intermediate" : "advanced";
-  if (item.difficulty === "beginner") return "beginner";
-  if (item.difficulty === "early-intermediate" || item.difficulty === "intermediate") return "intermediate";
-  if (item.difficulty === "advanced") return "advanced";
-  return null;
-}
-
 function versionLabel(item: SongArrangement, locale: Locale, index: number) {
-  if (item.label[locale]) return item.label[locale];
+  if (item.label[locale]) return item.stars ? `★${item.stars} · ${item.label[locale]}` : item.label[locale];
   const parts = [
     item.stars ? `★${item.stars}` : null,
-    item.difficulty ? labels.difficulty[item.difficulty][locale] : null,
+    difficultyText(item, locale),
     item.transposition === "down-semitone" ? (locale === "ja" ? "半音下げ" : "Transposed") : null,
     item.length ? labels.length[item.length][locale] : null,
   ].filter(Boolean);

@@ -1,3 +1,4 @@
+import { levelFor } from "@/lib/difficulty.mjs";
 import rawSheetMusic from "@/data/sheet-music.json";
 import rawSongLibrary from "@/data/song-library.json";
 
@@ -60,7 +61,23 @@ export type Song = {
 };
 
 export const sheetMusic = rawSheetMusic as SheetMusic[];
-export const songLibrary = rawSongLibrary as Song[];
+// Project the public level without rewriting seller metadata or curated labels on disk.
+export const songLibrary = (rawSongLibrary as Song[]).map(song => ({
+  ...song,
+  arrangements: song.arrangements.map(item => {
+    if (item.stars == null) return item;
+    const difficulty = levelFor(item);
+    const label = {
+      ja: item.label.ja.replace(/^(初〜中級|初級|中級|上級)(・|$)/, ""),
+      en: item.label.en.replace(/^(Early intermediate|Beginner|Intermediate|Advanced)( · |$)/, ""),
+    };
+    const features = difficulty === "intermediate" ? {
+      ja: item.features.ja.replace(/(中上級|初中級)ソロ/g, "中級ソロ"),
+      en: item.features.en.replace(/(upper|early)-intermediate solo/g, "intermediate solo"),
+    } : item.features;
+    return { ...item, difficulty, label, features };
+  }),
+}));
 
 // Keep market-specific merchandising in one place. The catalog remains shared;
 // these lists control availability, filters, and link order for each locale.
@@ -138,4 +155,9 @@ export function getRelatedSongs(song: Song, limit = 3) {
     .filter((candidate) => candidate.id !== song.id)
     .sort((a, b) => Number(b.arrangements.some((item) => item.genre && genres.has(item.genre))) - Number(a.arrangements.some((item) => item.genre && genres.has(item.genre))))
     .slice(0, limit);
+}
+
+export function difficultyText(item: SongArrangement, locale: Locale) {
+  if (item.stars && item.difficulty === "advanced") return locale === "ja" ? "上級" : "Advanced";
+  return item.difficulty ? labels.difficulty[item.difficulty][locale] : null;
 }

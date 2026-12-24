@@ -1,3 +1,4 @@
+import { parseTitle } from "../src/lib/difficulty.mjs";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { parseCsv, toCsv } from "./csv-utils.mjs";
@@ -67,7 +68,7 @@ for (const video of candidates) {
     conflicts.push({video_id:video.id,video_title:video.title,reason:"Shared product with incompatible link sets"});
     continue;
   }
-  const preferred = complete.find(v=>!/＃shorts|#shorts|Part[1-9]|ポイント解説/i.test(v.title) && /☆|★/.test(v.title)) || complete[0];
+  const preferred = complete.find(v=>!/＃shorts|#shorts|Part[1-9]|ポイント解説/i.test(v.title) && parseTitle(v.title)) || complete[0];
   if (preferred && preferred!==video) continue;
   const matchedRecords = [];
   for (const link of links) {

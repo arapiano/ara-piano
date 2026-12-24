@@ -1,3 +1,4 @@
+import { levelFor } from "../src/lib/difficulty.mjs";
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {toCsv} from "./csv-utils.mjs";
@@ -19,7 +20,7 @@ for(const l of lists)if(mappings[l.id]&&l.videos.includes(x.youtubeId))r.add(map
 if(["jazz","anime","film","classical","jpop"].includes(x.genre))r.add(x.genre);
 for(const tag of x.occasions)if(["summer","winter","christmas","spring","autumn","graduation"].includes(tag))r.add(tag);
 if(x.keys)r.add("keys"+x.keys);
-const level=x.stars?x.stars<=3?"beginner":x.stars<=7?"intermediate":"advanced":x.difficulty==="early-intermediate"?"intermediate":x.difficulty;
+const level=levelFor(x);
 if(level)r.add(level);
 if(/初心者向け/.test(t))r.add("first");
 if(/発表会などにも最適/.test(v.get(x.youtubeId)?.description||""))r.add("recital");
@@ -28,7 +29,7 @@ if(/ジブリ/.test(t)&&!t.includes("ジブリ以外"))r.add("ghibli");
 if(/ディズニー/.test(t))r.add("disney");
 for(const [tag,songs] of Object.entries(selections))if(songs.includes(x.s))r.add(tag);
 for(const tag of arrangementTags[x.id]??[])r.add(tag);
-return [...r];
+return [...r].filter(tag=>!["beginner","intermediate","advanced"].includes(tag)||tag===level);
 }
 const index=Object.fromEntries(a.map(x=>[x.id,tags(x)]));
 const stats=lists.map(l=>{

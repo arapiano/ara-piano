@@ -1,3 +1,4 @@
+import { parseTitle } from "../src/lib/difficulty.mjs";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { parseCsv, toCsv } from "./csv-utils.mjs";
@@ -33,10 +34,9 @@ for (const row of parseCsv(fs.readFileSync(new URL("../data/thumbnail-keys.csv",
 }
 const verifiedLinks = parseCsv(fs.readFileSync(new URL("../data/verified-links.csv",import.meta.url),"utf8"));
 const youtubeStars = new Map(youtubeDescriptions.map((video) => {
-  const title = (video.title || "").normalize("NFKC");
-  const match = title.match(/[☆★⭐]\uFE0F?\s*([0-9]{1,2})/u);
-  return [video.id, match ? Number(match[1]) : title.match(/レベル\s*(☆+)/)?.[1].length];
-}).filter(([, stars]) => stars && stars >= 1 && stars <= 10));
+  // Description text can contain links to other tutorials with unrelated ratings.
+  return [video.id, parseTitle(video.title || "")?.stars];
+}));
 
 const descriptorPattern = /(初級|初中級|初〜中級|初～中級|中級|中上級|中〜上級|上級|入門|初心者|簡単|半音下げ|原調|移調|transposed|フルサイズ|ショートサイズ|full\s*size|short\s*(size|ver(?:sion)?)|easy|beginner|intermediate|advanced|original\s*ver(?:sion)?|\d+\s*コーラス|ピアノ(?:ソロ)?|piano(?:\s*solo)?)/gi;
 const descriptorTest = new RegExp(descriptorPattern.source, "i");
@@ -139,6 +139,10 @@ const songs = [...groups.entries()].map(([id, arrangements]) => {
         throw Error("Review keyboard or video conflict for " + arrangementId);
       }
       const correction = corrections.get(arrangementId);
+      if (correction?.stars && (!/^(10|[1-9])$/.test(correction.stars) ||
+          (youtubeStars.has(video) && youtubeStars.get(video) != null && youtubeStars.get(video) !== Number(correction.stars)))) {
+        throw Error("Review verified star rating for " + arrangementId);
+      }
       if (correction && correction.video_id !== video) throw Error("Review metadata for "+arrangementId);
       const all = [...records.flatMap(record=>record.purchaseLinks), ...supplemental];
       for (const row of verifiedLinks.filter(row=>row.arrangement_id===arrangementId)) {

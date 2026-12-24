@@ -1,6 +1,6 @@
 import Link from "next/link";
 import LibraryHeader from "./LibraryHeader";
-import { getRelatedSongs, labels, visibleArrangements, visibleListings, type Locale, type Song, type SongArrangement } from "@/lib/sheet-music";
+import { difficultyText, getRelatedSongs, labels, visibleArrangements, visibleListings, type Locale, type Song, type SongArrangement } from "@/lib/sheet-music";
 
 export default function ScoreDetailPage({ locale, song }: { locale: Locale; song: Song }) {
   const arrangements = visibleArrangements(locale, song);
@@ -11,7 +11,7 @@ export default function ScoreDetailPage({ locale, song }: { locale: Locale; song
   } : {
     back: "Back to the library", difficulty: "Difficulty", keyboard: "Keyboard", arrangement: "Arrangement", version: "Version", feature: "About this arrangement", purchase: "Watch / purchase", related: "Related scores", external: "Opens an external site", unknown: "To be confirmed", versions: "Versions",
   };
-  const difficulty = (item: SongArrangement) => [item.stars ? `★${item.stars}` : null, item.difficulty ? labels.difficulty[item.difficulty][locale] : null].filter(Boolean).join(" · ") || copy.unknown;
+  const difficulty = (item: SongArrangement) => [item.stars ? `★${item.stars}` : null, difficultyText(item, locale)].filter(Boolean).join(" · ") || copy.unknown;
   const arrangement = (item: SongArrangement) => item.arrangement ? labels.arrangement[item.arrangement][locale] : copy.unknown;
   const length = (item: SongArrangement) => item.length ? labels.length[item.length][locale] : copy.unknown;
 
