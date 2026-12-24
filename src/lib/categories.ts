@@ -24,12 +24,20 @@ export const groups: [string,string,Category[]][] = [
   ["難易度・演奏目的","Levels & goals",["first","practice","recital","beginner","intermediate","advanced"]],
   ["鍵盤数","Keyboard size",["keys61","keys88"]]
 ];
-const calendar: [number,Category[]][] = [
-  [2,["winter","graduation"]],[4,["graduation","spring"]],[8,["summer"]],
-  [10,["autumn"]],[12,["christmas","winter"]]
+// Last month of each period, followed by two picks and optional market fallback.
+const calendar: [number, Category[]][] = [
+  [2, ["winter", "graduation", "jazz"]],
+  [4, ["graduation", "spring", "anime"]],
+  [8, ["summer", "film"]],
+  [10, ["autumn", "jazz"]],
+  [12, ["christmas", "winter"]],
 ];
-export function featured(month:number,locale:Locale){
-  const seasonal=calendar.find(([end])=>month<=end)?.[1]??[];
-  const order:Category[]=[...seasonal,"first","ghibli","classical","anime","jazz","jpop","disney","film"];
-  return order.filter(id=>total(id,locale)>0).slice(0,8);
+const permanent: Record<Locale, Category[]> = {
+  ja: ["first", "keys61", "ghibli", "disney", "jpop", "classical"],
+  en: ["first", "keys61", "ghibli", "jpop", "classical", "disney"],
+};
+export function featured(month: number, locale: Locale) {
+  const picks = calendar.find(([end]) => month <= end)?.[1] ?? [];
+  const seasonal = picks.filter(id => total(id, locale) > 0).slice(0, 2);
+  return [...seasonal, ...permanent[locale]].filter(id => total(id, locale) > 0);
 }

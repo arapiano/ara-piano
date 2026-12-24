@@ -27,3 +27,9 @@ npm run lint && npm run build -- --webpack
 ```sh
 node scripts/build-song-library.mjs && node scripts/export-arrangement-master.mjs && node scripts/build-categories.mjs && npm run catalog:group:validate
 ```
+
+## 2026-12-24 公開時の設定
+
+通年枠は初心者向け、61鍵、ジブリ、ディズニー、J-POP、クラシック。英語ではJ-Pop、ClassicalをDisneyの前に配置。季節枠は1〜2月に冬と卒業、3〜4月に卒業と春、5〜8月に夏と映画・ドラマ、9〜10月に秋とジャズ、11〜12月にクリスマスと冬。卒業が0曲の英語版では1〜2月はジャズ、3〜4月はアニメに差し替える。
+
+公開前の復元タグは backup/pre-collections-20261224（bad502c）。別フォルダで確認するには git worktree add --detach ../ara-before-collections backup/pre-collections-20261224 を使用する。緊急時はVercelで直前の成功済み本番デプロイにロールバックし、Gitではカテゴリ関連の3コミットだけを新しい順にrevertして再検証する。本番履歴の強制上書きは行わない。
