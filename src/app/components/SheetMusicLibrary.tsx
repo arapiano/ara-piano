@@ -1,13 +1,15 @@
 "use client";
 
+import {categories,label,total} from "@/lib/categories";
+import {tagsFor} from "@/lib/category-tags";
 import Link from "next/link";
 import { measure } from "@/lib/analytics";
 import { useEffect, useMemo, useState } from "react";
 import { labels, marketServices, visibleListings, type Locale, type Song, type SongArrangement } from "@/lib/sheet-music";
 
 type Level = "beginner" | "intermediate" | "advanced";
-type Filters = { query: string; levels: Level[]; keys: string; length: string; genre: string; occasion: string; service: string };
-const emptyFilters: Filters = { query: "", levels: [], keys: "", length: "", genre: "", occasion: "", service: "" };
+type Filters = { category: string; query: string; levels: Level[]; keys: string; length: string; genre: string; occasion: string; service: string };
+const emptyFilters: Filters = { category:"", query: "", levels: [], keys: "", length: "", genre: "", occasion: "", service: "" };
 const normalize = (value: string) => value.normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
 function levelFor(item: SongArrangement): Level | null {
@@ -52,7 +54,7 @@ function SongResultCard({ locale, song, arrangements, index, basePath }: { local
   </article>;
 }
 
-export default function SheetMusicLibrary({ locale, songs }: { locale: Locale; songs: Song[] }) {
+export default function SheetMusicLibrary({ locale, songs, collection=false }: { collection?:boolean; locale: Locale; songs: Song[] }) {
   const [filters, setFilters] = useState<Filters>(emptyFilters);
   const [visibleCount, setVisibleCount] = useState(40);
   const copy = locale === "ja" ? {
@@ -83,6 +85,7 @@ export default function SheetMusicLibrary({ locale, songs }: { locale: Locale; s
     const query = normalize(filters.query.trim());
     return songs.map((song) => ({ song, arrangements: song.arrangements.filter((item) =>
       visibleListings(locale, item).length > 0
+      && (!filters.category || tagsFor(item.id).includes(filters.category))
       && (!filters.levels.length || Boolean(levelFor(item) && filters.levels.includes(levelFor(item)!)))
       && (!filters.keys || String(item.keys) === filters.keys)
       && (!filters.length || item.length === filters.length)
@@ -95,8 +98,10 @@ export default function SheetMusicLibrary({ locale, songs }: { locale: Locale; s
     });
   }, [filters, locale, songs]);
   const visibleResults = results.slice(0, visibleCount);
-  const hasFilters = Boolean(filters.query || filters.levels.length || filters.keys || filters.length || filters.genre || filters.occasion || filters.service);
-  const set = (key: Exclude<keyof Filters, "levels">, value: string) => { setVisibleCount(40); setFilters((current) => ({ ...current, [key]: value })); };
+  const hasFilters = Boolean(filters.category || filters.query || filters.levels.length || filters.keys || filters.length || filters.genre || filters.occasion || filters.service);
+  const set = (key: Exclude<keyof Filters, "levels">, value: string) => {
+    if(key==="category" && value) measure("category_filter_select",{category_id:value,category_source:"library"});
+    setVisibleCount(40); setFilters((current) => ({ ...current, [key]: value })); };
   const toggleLevel = (value: Level) => {
     if (!filters.levels.includes(value)) measure("difficulty_select", {difficulty:value});
     setVisibleCount(40);
@@ -109,6 +114,7 @@ export default function SheetMusicLibrary({ locale, songs }: { locale: Locale; s
       <label className="library-search"><span className="sr-only">{copy.search}</span><input type="search" value={filters.query} onChange={(event) => set("query", event.target.value)} placeholder={copy.search} autoComplete="off" /><span aria-hidden="true" className="search-mark" /></label>
       <fieldset className="difficulty-filter"><legend>{copy.difficulty}</legend><div>{(Object.keys(levelLabels) as Level[]).map((value) => <button type="button" aria-pressed={filters.levels.includes(value)} onClick={() => toggleLevel(value)} key={value}>{levelLabels[value]}</button>)}</div></fieldset>
       <div className="library-filters">
+        {!collection && select("category",locale==="ja"?"カテゴリ":"Category",categories.filter(id=>total(id,locale)).map(value=>({value,label:label(value,locale)})))}
         {select("keys", copy.keys, [{ value: "61", label: locale === "ja" ? "61鍵" : "61 keys" }, { value: "88", label: locale === "ja" ? "88鍵" : "88 keys" }])}
         {select("length", copy.length, Object.entries(labels.length).map(([value, label]) => ({ value, label: label[locale] })))}
         {select("genre", copy.genre, genres.map((value) => ({ value, label: labels.genre[value]?.[locale] ?? value })))}

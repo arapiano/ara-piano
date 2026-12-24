@@ -1,3 +1,4 @@
+import {categories} from "./categories";
 const id = "G-0ZXGJXXMB2";
 const site = "https://www.ara-piano.com";
 const duration = 180 * 86400;
@@ -86,7 +87,8 @@ function currentPage() {
   const path = location.pathname;
   const en = /^\/en(\/|$)/.test(path);
   const section = en ? path.slice(3) || "/" : path;
-  const page = section === "/" ? "home" : section === "/sheet-music" ? "library" :
+  const category = categories.find(id=>section==="/categories/"+id);
+  const page = category ? "category" : section==="/categories" ? "categories" : section === "/" ? "home" : section === "/sheet-music" ? "library" :
     section === "/repertoire-finder" ? "finder" : section === "/privacy" ? "privacy" :
     section.startsWith("/sheet-music/") && document.querySelector(".score-detail-page") ? "score" : null;
   if (!page) return null;
@@ -105,6 +107,11 @@ export function pageView() {
   if (!frame) start();
   command("set",page);
   command("event","page_view",page);
+  if (page.site_section === "category") {
+    const id=lastPath.split("/").pop()!;
+    const source=new URLSearchParams(location.search).get("from");
+    command("event","category_view",{...page,category_id:id,category_source:source==="home"||source==="categories"?source:"direct_or_other"});
+  }
   if (page.site_section === "finder") command("event","finder_visit",page);
 }
 
@@ -124,6 +131,7 @@ const stores: Record<string,string> = {
 export function linkClick(event: MouseEvent) {
   const link = event.target instanceof Element && event.target.closest("a");
   if (!link || (event.type === "auxclick" && event.button !== 1)) return;
+  if(link.dataset.category) measure("category_card_click",{category_id:link.dataset.category,category_source:link.dataset.source || "categories"});
   const host = link.hostname.replace(/^www\./,"");
   if (host === "youtube.com") measure("youtube_click");
   else if (stores[host] && !link.closest(".awards-list")) measure("sheet_store_click",{store_name:stores[host]});

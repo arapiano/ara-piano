@@ -1,0 +1,90 @@
+{
+  "anime": {
+    "ja": 68,
+    "en": 45
+  },
+  "intermediate": {
+    "ja": 159,
+    "en": 93
+  },
+  "jpop": {
+    "ja": 131,
+    "en": 48
+  },
+  "beginner": {
+    "ja": 188,
+    "en": 81
+  },
+  "graduation": {
+    "ja": 7,
+    "en": 0
+  },
+  "ghibli": {
+    "ja": 21,
+    "en": 17
+  },
+  "advanced": {
+    "ja": 15,
+    "en": 11
+  },
+  "jazz": {
+    "ja": 9,
+    "en": 9
+  },
+  "autumn": {
+    "ja": 2,
+    "en": 2
+  },
+  "film": {
+    "ja": 39,
+    "en": 26
+  },
+  "christmas": {
+    "ja": 22,
+    "en": 14
+  },
+  "classical": {
+    "ja": 15,
+    "en": 15
+  },
+  "winter": {
+    "ja": 9,
+    "en": 3
+  },
+  "keys61": {
+    "ja": 7,
+    "en": 7
+  },
+  "practice": {
+    "ja": 3,
+    "en": 0
+  },
+  "western": {
+    "ja": 17,
+    "en": 17
+  },
+  "first": {
+    "ja": 11,
+    "en": 6
+  },
+  "keys88": {
+    "ja": 5,
+    "en": 5
+  },
+  "spring": {
+    "ja": 10,
+    "en": 4
+  },
+  "summer": {
+    "ja": 9,
+    "en": 4
+  },
+  "disney": {
+    "ja": 8,
+    "en": 8
+  },
+  "recital": {
+    "ja": 1,
+    "en": 1
+  }
+}

@@ -6,7 +6,7 @@ export type Piece = {
   version: string; level: string; difficulty: Difficulty | null; stars: number | null;
   genre: string | null; occasions: string[]; youtubeId?: string; listings: Listing[];
   // Optional descriptors for future curated or score-derived data.
-  keys?: number | null; leftHand?: string; octaves?: boolean; rhythm?: string;
+  categories?: string[]; keys?: number | null; leftHand?: string; octaves?: boolean; rhythm?: string;
   seconds?: number; mood?: string; techniques?: string[];
 };
 
@@ -43,10 +43,11 @@ export function rankPieces(pieces: Piece[], source: Piece, direction: Direction,
     const distance = Math.abs(delta - direction);
     const available = 40 + (preferred ? 25 : 0) + (source.occasions.length ? 5 : 0);
     const score = (40 - distance * 10 + (genreMatch ? 25 : 0) + (occasion ? 5 : 0)) / available;
-    return [{ piece, score, precise, delta, genreMatch, occasion, relaxed: !!genre && !genreMatch }];
+    const affinity = source.categories?.filter(tag=>piece.categories?.includes(tag)).length ?? 0;
+    return [{ piece, affinity, score, precise, delta, genreMatch, occasion, relaxed: !!genre && !genreMatch }];
   });
   ranked.sort((a,b) => Number(a.relaxed) - Number(b.relaxed) || b.score - a.score ||
-    Number(b.precise) - Number(a.precise) || a.piece.id.localeCompare(b.piece.id));
+    Number(b.precise) - Number(a.precise) || b.affinity - a.affinity || a.piece.id.localeCompare(b.piece.id));
   const unique = new Set<string>();
   return ranked.filter(({piece}) => {
     if (unique.has(piece.songId)) return false;

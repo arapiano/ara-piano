@@ -1,3 +1,4 @@
+import {tagsFor} from "@/lib/category-tags";
 import { labels, songLibrary, visibleArrangements, visibleListings, visibleSongs, type Locale } from "@/lib/sheet-music";
 import { normalize, type Piece } from "@/lib/repertoire";
 import LibraryHeader from "./LibraryHeader";
@@ -26,7 +27,7 @@ export default function FinderPage({ locale }: { locale: Locale }) {
       version: a.label[locale] || (!a.stars && a.difficulty ? labels.difficulty[a.difficulty][locale] : ""),
       level: a.stars ? "★" + a.stars : a.difficulty ? labels.difficulty[a.difficulty][locale] : "",
       difficulty: a.difficulty, stars: a.stars, keys: a.keys, genre: a.genre,
-      occasions: a.occasions, youtubeId: a.youtubeId, listings: visibleListings(locale, a),
+      categories: tagsFor(a.id).filter(t=>!["beginner","intermediate","advanced","keys61","keys88"].includes(t)), occasions: a.occasions, youtubeId: a.youtubeId, listings: visibleListings(locale, a),
     };
   }));
   const names = Object.fromEntries(Object.entries({...labels.genre, ...labels.occasion}).map(([key, value]) => [key,value[locale]]));

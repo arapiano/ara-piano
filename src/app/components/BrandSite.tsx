@@ -1,5 +1,6 @@
 "use client";
 
+import Collections from "./Collections";
 import Image from "next/image";
 import Link from "next/link";
 import { type FormEvent, useEffect, useState } from "react";
@@ -177,9 +178,10 @@ export default function BrandSite({ locale }: { locale: Locale }) {
             </Link>
           </div>
         </div>
-        <a className="scroll-hint" href="#store"><span>Scroll</span><i /></a>
+        <a className="scroll-hint" href="#categories"><span>Scroll</span><i /></a>
       </section>
 
+      <Collections locale={locale} />
       <section className="section store" id="store">
         <div className="section-index">01</div>
         <div className="section-content">
