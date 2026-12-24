@@ -11,6 +11,10 @@
     "ja": 159,
     "en": 93
   },
+  "recital": {
+    "ja": 14,
+    "en": 14
+  },
   "jpop": {
     "ja": 131,
     "en": 48
@@ -20,12 +24,12 @@
     "en": 81
   },
   "graduation": {
-    "ja": 7,
-    "en": 0
+    "ja": 9,
+    "en": 1
   },
   "ghibli": {
-    "ja": 21,
-    "en": 17
+    "ja": 23,
+    "en": 19
   },
   "keys88": {
     "ja": 12,
@@ -40,51 +44,47 @@
     "en": 9
   },
   "autumn": {
-    "ja": 2,
-    "en": 2
+    "ja": 10,
+    "en": 7
   },
   "film": {
     "ja": 39,
     "en": 26
   },
   "christmas": {
-    "ja": 22,
-    "en": 14
+    "ja": 23,
+    "en": 15
   },
   "classical": {
     "ja": 15,
     "en": 15
   },
   "winter": {
-    "ja": 9,
-    "en": 3
+    "ja": 12,
+    "en": 4
   },
   "practice": {
     "ja": 3,
     "en": 0
   },
+  "first": {
+    "ja": 22,
+    "en": 15
+  },
   "western": {
     "ja": 17,
     "en": 17
   },
-  "first": {
-    "ja": 11,
-    "en": 6
-  },
   "spring": {
-    "ja": 10,
+    "ja": 12,
     "en": 4
   },
   "summer": {
-    "ja": 9,
-    "en": 4
+    "ja": 13,
+    "en": 5
   },
   "disney": {
     "ja": 8,
     "en": 8
-  },
-  "recital": {
-    "ja": 1,
-    "en": 1
   }
 }

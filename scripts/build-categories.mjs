@@ -4,6 +4,7 @@ import {toCsv} from "./csv-utils.mjs";
 const read=path=>JSON.parse(fs.readFileSync(path));
 const {lists,date}=read(".catalog-runs/playlists.json");
 assert(Date.now()-Date.parse(date)<29*86400000,"Refresh playlists before building");
+const arrangementTags=read("data/category-arrangements.json");
 const selections=read("data/category-selections.json");
 const s=read("src/data/song-library.json");
 const a=s.flatMap(x=>x.arrangements.filter(v=>v.publicationStatus==="published").map(v=>({...v,s:x.id,t:x.title.ja})));
@@ -26,6 +27,7 @@ if(/映画|ドラマ/.test(t))r.add("film");
 if(/ジブリ/.test(t)&&!t.includes("ジブリ以外"))r.add("ghibli");
 if(/ディズニー/.test(t))r.add("disney");
 for(const [tag,songs] of Object.entries(selections))if(songs.includes(x.s))r.add(tag);
+for(const tag of arrangementTags[x.id]??[])r.add(tag);
 return [...r];
 }
 const index=Object.fromEntries(a.map(x=>[x.id,tags(x)]));
