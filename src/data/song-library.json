@@ -198,7 +198,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -214,7 +214,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -381,7 +380,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -397,7 +396,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -554,7 +552,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -570,7 +568,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -884,7 +881,7 @@
         },
         "difficulty": "advanced",
         "transposition": null,
-        "keys": null,
+        "keys": 88,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -900,7 +897,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -970,7 +966,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": null,
         "length": null,
         "genre": "jazz",
@@ -987,7 +983,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -1305,7 +1300,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -1321,7 +1316,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -1478,7 +1472,7 @@
         },
         "difficulty": "advanced",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -1494,7 +1488,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -1830,7 +1823,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -1846,7 +1839,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -2337,7 +2329,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -2353,7 +2345,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -2767,7 +2758,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": "full",
         "genre": "jpop",
@@ -2783,7 +2774,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -3171,7 +3161,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -3187,7 +3177,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -3526,7 +3515,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -3542,7 +3531,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -3615,7 +3603,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 88,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -3632,7 +3620,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -4139,7 +4126,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -4155,7 +4142,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -4537,7 +4523,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": "full",
         "genre": null,
@@ -4553,7 +4539,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -4919,7 +4904,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -4938,7 +4923,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -5180,7 +5164,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -5197,7 +5181,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -5352,7 +5335,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -5369,7 +5352,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -5611,7 +5593,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -5627,7 +5609,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -5779,7 +5760,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -5796,7 +5777,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -6606,7 +6586,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -6625,7 +6605,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -6669,7 +6648,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -6688,7 +6667,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -7149,7 +7127,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "film",
@@ -7165,7 +7143,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -7326,7 +7303,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -7342,7 +7319,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -7650,7 +7626,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -7667,7 +7643,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -7740,7 +7715,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jazz",
@@ -7757,7 +7732,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -7830,7 +7804,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "film",
@@ -7847,7 +7821,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -8085,7 +8058,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jazz",
@@ -8102,7 +8075,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -8438,7 +8410,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -8454,7 +8426,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -9386,7 +9357,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -9402,7 +9373,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -9473,7 +9443,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -9489,7 +9459,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -9715,7 +9684,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -9731,7 +9700,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -10130,7 +10098,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "film",
@@ -10146,7 +10114,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -10225,7 +10192,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "film",
@@ -10241,7 +10208,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -10662,7 +10628,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -10679,7 +10645,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -10838,7 +10803,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -10854,7 +10819,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -10928,7 +10892,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": null,
         "length": null,
         "genre": null,
@@ -10945,7 +10909,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -11586,7 +11549,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jazz",
@@ -11603,7 +11566,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -11675,7 +11637,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -11692,7 +11654,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -11924,7 +11885,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -11941,7 +11902,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -12091,7 +12051,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -12108,7 +12068,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -12266,7 +12225,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -12283,7 +12242,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -12779,7 +12737,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "classical",
@@ -12795,7 +12753,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -12874,7 +12831,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "classical",
@@ -12890,7 +12847,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -13227,7 +13183,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": null,
         "length": null,
         "genre": null,
@@ -13244,7 +13200,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -13388,7 +13343,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -13404,7 +13359,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -13561,7 +13515,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -13577,7 +13531,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -13656,7 +13609,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -13672,7 +13625,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -13826,7 +13778,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -13842,7 +13794,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -14011,7 +13962,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -14029,7 +13980,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -14324,7 +14274,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -14340,7 +14290,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -14801,7 +14750,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -14818,7 +14767,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -14892,7 +14840,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -14908,7 +14856,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -15052,7 +14999,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -15068,7 +15015,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -15134,7 +15080,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": null,
         "length": null,
         "genre": null,
@@ -15151,7 +15097,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -15390,7 +15335,7 @@
         },
         "difficulty": "advanced",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -15406,7 +15351,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -15493,7 +15437,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 88,
         "arrangement": "solo",
         "length": "short",
         "genre": "jpop",
@@ -15511,7 +15455,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -15560,7 +15503,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -15578,7 +15521,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -16254,7 +16196,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -16272,7 +16214,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -16351,7 +16292,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -16367,7 +16308,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -16712,7 +16652,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -16728,7 +16668,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -16807,7 +16746,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -16824,7 +16763,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -17225,7 +17163,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": "full",
         "genre": "jpop",
@@ -17243,7 +17181,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -17379,7 +17316,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 88,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -17395,7 +17332,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -17561,7 +17497,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "classical",
@@ -17577,7 +17513,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -17828,7 +17763,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -17844,7 +17779,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -17915,7 +17849,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -17931,7 +17865,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -18674,7 +18607,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -18690,7 +18623,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -18846,7 +18778,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -18862,7 +18794,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -18929,7 +18860,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -18945,7 +18876,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -19111,7 +19041,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "classical",
@@ -19128,7 +19058,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -19222,7 +19151,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "classical",
@@ -19238,7 +19167,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -20297,7 +20225,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "classical",
@@ -20313,7 +20241,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -20647,7 +20574,7 @@
         },
         "difficulty": "advanced",
         "transposition": null,
-        "keys": null,
+        "keys": 88,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -20663,7 +20590,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -20742,7 +20668,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -20758,7 +20684,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -20839,7 +20764,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -20855,7 +20780,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -21066,7 +20990,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -21082,7 +21006,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -21149,7 +21072,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -21165,7 +21088,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -21600,7 +21522,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -21616,7 +21538,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -21860,7 +21781,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -21876,7 +21797,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -21956,7 +21876,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -21972,7 +21892,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -22051,7 +21970,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -22067,7 +21986,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -22141,7 +22059,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -22157,7 +22075,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -22224,7 +22141,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "classical",
@@ -22240,7 +22157,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -22323,7 +22239,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -22339,7 +22255,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -22491,7 +22406,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -22507,7 +22422,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -22581,7 +22495,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": "full",
         "genre": null,
@@ -22597,7 +22511,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -22807,7 +22720,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -22823,7 +22736,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -23463,7 +23375,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -23479,7 +23391,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -23632,7 +23543,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "classical",
@@ -23648,7 +23559,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -23823,7 +23733,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -23839,7 +23749,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -23997,7 +23906,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -24013,7 +23922,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -24075,7 +23983,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -24091,7 +23999,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -24940,7 +24847,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -24956,7 +24863,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -25035,7 +24941,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -25051,7 +24957,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -25355,7 +25260,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -25371,7 +25276,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -25530,7 +25434,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": "full",
         "genre": "anime",
@@ -25547,7 +25451,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -25765,7 +25668,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -25781,7 +25684,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -25943,7 +25845,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -25959,7 +25861,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -26726,7 +26627,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -26742,7 +26643,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -27406,7 +27306,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -27422,7 +27322,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -27554,7 +27453,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "film",
@@ -27570,7 +27469,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -27724,7 +27622,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "film",
@@ -27740,7 +27638,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -28075,7 +27972,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -28091,7 +27988,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -28180,7 +28076,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": "down-semitone",
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -28196,7 +28092,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -28239,7 +28134,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -28255,7 +28150,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -28448,7 +28342,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -28465,7 +28359,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -28612,7 +28505,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -28628,7 +28521,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -29029,7 +28921,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -29045,7 +28937,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -29121,7 +29012,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -29137,7 +29028,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -29303,7 +29193,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -29319,7 +29209,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -29784,7 +29673,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -29800,7 +29689,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -29965,7 +29853,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 88,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -29981,7 +29869,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -30060,7 +29947,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "film",
@@ -30076,7 +29963,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -30138,7 +30024,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": null,
         "length": null,
         "genre": null,
@@ -30155,7 +30041,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -30308,7 +30193,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -30324,7 +30209,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -30555,7 +30439,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -30571,7 +30455,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -30717,7 +30600,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -30733,7 +30616,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -30817,7 +30699,7 @@
         },
         "difficulty": "advanced",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -30833,7 +30715,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -30908,7 +30789,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -30924,7 +30805,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -30995,7 +30875,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "classical",
@@ -31011,7 +30891,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -31240,7 +31119,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -31256,7 +31135,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -31499,7 +31377,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -31515,7 +31393,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -31665,7 +31542,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -31681,7 +31558,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -32051,7 +31927,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -32068,7 +31944,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -32142,7 +32017,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -32158,7 +32033,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -32316,7 +32190,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -32332,7 +32206,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -32399,7 +32272,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -32415,7 +32288,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -32568,7 +32440,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -32584,7 +32456,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -32742,7 +32613,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jazz",
@@ -32759,7 +32630,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -33079,7 +32949,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -33095,7 +32965,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -33675,7 +33544,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -33691,7 +33560,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -33758,7 +33626,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -33774,7 +33642,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -34124,7 +33991,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -34140,7 +34007,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -34219,7 +34085,7 @@
         },
         "difficulty": "beginner",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -34235,7 +34101,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -34458,7 +34323,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -34474,7 +34339,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -34557,7 +34421,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 88,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -34573,7 +34437,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -34709,7 +34572,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": "full",
         "genre": null,
@@ -34725,7 +34588,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -35023,7 +34885,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -35039,7 +34901,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -35119,7 +34980,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -35135,7 +34996,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -35271,7 +35131,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "anime",
@@ -35287,7 +35147,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -35801,7 +35660,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -35817,7 +35676,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -35888,7 +35746,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": "jpop",
@@ -35904,7 +35762,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -36485,7 +36342,7 @@
         },
         "difficulty": "intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -36501,7 +36358,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -36572,7 +36428,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -36588,7 +36444,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"
@@ -36815,7 +36670,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -36834,7 +36689,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -36878,7 +36732,7 @@
         },
         "difficulty": null,
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -36897,7 +36751,6 @@
             "title_en",
             "artist_en",
             "difficulty",
-            "keys",
             "arrangement",
             "length",
             "genre",
@@ -37231,7 +37084,7 @@
         },
         "difficulty": "early-intermediate",
         "transposition": null,
-        "keys": null,
+        "keys": 61,
         "arrangement": "solo",
         "length": null,
         "genre": null,
@@ -37247,7 +37100,6 @@
           "fields": [
             "title_en",
             "artist_en",
-            "keys",
             "genre",
             "features_ja",
             "features_en"

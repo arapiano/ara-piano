@@ -17,3 +17,13 @@ npm run lint && npm run build -- --webpack
 - Finderは既存の難易度・ジャンル・スコア・星の精度が同等の候補のみ共通テーマ数で並べ替える。鍵盤数と難易度タグは加点しない。
 - GA4は同意後のみ category_card_click、category_view、category_filter_select を記録する。category_id、category_source がイベントスコープの追加候補。site_language と site_section は既存の定義を使う。共有用には ?from= を含めないURLを使用する。
 - プレビューは npm run start -- --hostname 127.0.0.1 --port 3024 で起動する。データ更新処理には公開操作を含めない。
+
+## サムネイルの鍵盤数
+
+2026年12月24日の公開375版について、[全件の判定](../reports/thumbnail-keys-audit.csv)、[既存値との矛盾](../reports/thumbnail-keys-review.csv)、[明記なし](../reports/thumbnail-keys-unmarked.csv) を保存した。画像に明記された値でマスターの空欄を補ったものだけを data/thumbnail-keys.csv に記録している。動画IDとアレンジIDのペアを使用し、同曲の別版には転用しない。既存値と矛盾する場合は元データを優先し、確認が済むまで補完用CSVに追加しない。動画の差し替えや新しい元データとの矛盾があれば生成を停止する。
+
+新規分の確認後は補完用CSVに arrangement_id,video_id,detected（61または88）を追記して次を実行する。プレイリストのキャッシュが古ければ先に上記の取得を行う。
+
+```sh
+node scripts/build-song-library.mjs && node scripts/export-arrangement-master.mjs && node scripts/build-categories.mjs && npm run catalog:group:validate
+```

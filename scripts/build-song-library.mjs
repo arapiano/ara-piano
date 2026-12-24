@@ -24,6 +24,13 @@ const listingSupplements = fs.existsSync(listingSupplementPath) ? parseCsv(fs.re
 const youtubeDescriptionsPath = new URL("../data/imports/youtube-descriptions.json", import.meta.url);
 const youtubeDescriptions = fs.existsSync(youtubeDescriptionsPath) ? JSON.parse(fs.readFileSync(youtubeDescriptionsPath, "utf8")) : [];
 const corrections = new Map(parseCsv(fs.readFileSync(new URL("../data/verified-versions.csv",import.meta.url),"utf8")).map(row=>[row.arrangement_id,row]));
+const thumbnailKeys = new Map();
+for (const row of parseCsv(fs.readFileSync(new URL("../data/thumbnail-keys.csv", import.meta.url), "utf8"))) {
+  if (!row.video_id || !["61", "88"].includes(row.detected) || thumbnailKeys.has(row.arrangement_id)) {
+    throw Error("Review thumbnail entry for " + row.arrangement_id);
+  }
+  thumbnailKeys.set(row.arrangement_id, row);
+}
 const verifiedLinks = parseCsv(fs.readFileSync(new URL("../data/verified-links.csv",import.meta.url),"utf8"));
 const youtubeStars = new Map(youtubeDescriptions.map((video) => {
   const title = (video.title || "").normalize("NFKC");
@@ -127,6 +134,10 @@ const songs = [...groups.entries()].map(([id, arrangements]) => {
       const override = overrideRows.find((row) => row.label_ja || row.label_en || row.youtube_url);
       const supplemental = listingSupplements.filter((row) => row.arrangement_id === arrangementId).map((row) => ({ service: row.service, url: row.url }));
       const video = youtubeId(override?.youtube_url) || records.find(record=>record.youtubeId)?.youtubeId;
+      const keyboard = thumbnailKeys.get(arrangementId);
+      if (keyboard && (keyboard.video_id !== video || records.some(record => record.keys && record.keys !== Number(keyboard.detected)))) {
+        throw Error("Review keyboard or video conflict for " + arrangementId);
+      }
       const correction = corrections.get(arrangementId);
       if (correction && correction.video_id !== video) throw Error("Review metadata for "+arrangementId);
       const all = [...records.flatMap(record=>record.purchaseLinks), ...supplemental];
@@ -147,7 +158,7 @@ const songs = [...groups.entries()].map(([id, arrangements]) => {
         label: { ja: override?.label_ja || "", en: override?.label_en || "" },
         difficulty: correction?.difficulty || item.difficulty,
         transposition: records.some((record) => transpositionPattern.test(`${record.title.ja} ${record.title.en}`)) ? "down-semitone" : null,
-        keys: item.keys,
+        keys: item.keys ?? (keyboard ? Number(keyboard.detected) : null),
         arrangement: correction?.arrangement || item.arrangement,
         length: correction?.length || item.length,
         genre: correction?.genre || item.genre,
@@ -155,7 +166,9 @@ const songs = [...groups.entries()].map(([id, arrangements]) => {
         features: item.features,
         youtubeId: youtubeId(override?.youtube_url) || records.find((record) => record.youtubeId)?.youtubeId,
         stars: Number(correction?.stars) || youtubeStars.get(video) || null,
-        verification: item.verification,
+        verification: keyboard && item.verification?.fields
+          ? { ...item.verification, fields: item.verification.fields.filter(field => field !== "keys") }
+          : item.verification,
         publicationStatus: listings.length && (ownerConfirmed || youtubeConfirmed) ? "published" : "review",
         ...(excludedListings.length ? {excludedListings} : {}),
         publicationEvidence: ownerConfirmed ? "owner-confirmed" : youtubeConfirmed ? "youtube-description-exact-url" : "unverified-source-record",
