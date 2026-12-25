@@ -1,0 +1,32 @@
+name: Refresh homepage videos
+on:
+  schedule:
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: homepage-videos
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'arapiano/ara-piano' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - name: Check both languages with the public-data key
+        env:
+          YOUTUBE_DATA_API_KEY: ${{ secrets.HOME_VIDEOS_YOUTUBE_KEY }}
+        run: node scripts/home-videos.mjs --scheduled
+      - name: Publish validated snapshot only when needed
+        run: |
+          set -eu
+          file=src/data/home-videos.json
+          if git diff --quiet -- "$file"; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$file"
+          git commit -m "Refresh public homepage video rankings" -- "$file"
+          git push origin HEAD:main

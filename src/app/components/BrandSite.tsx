@@ -1,5 +1,7 @@
 "use client";
 
+import VideoRow from "./VideoRows";
+import type { homeVideos } from "@/lib/home-videos";
 import Collections from "./Collections";
 import Image from "next/image";
 import Link from "next/link";
@@ -36,11 +38,9 @@ const text = {
   ja: {
     language: "EN", languageHref: "/en",
     searchMessage: "弾きたい曲を探す", searchPlaceholder: "曲名・アーティスト名", beginner: "初級", intermediate: "中級", advanced: "上級", allScores: "すべての楽譜",
-    heroYoutube: "YouTube", heroStore: "楽譜を探す", sheetLibraryHref: "/sheet-music", sheetLibraryTitle: "Sheet Music Library", sheetLibraryDescription: "曲名や難易度から楽譜・演奏動画を探す",
+    sheetLibraryHref: "/sheet-music", sheetLibraryTitle: "Sheet Music Library", sheetLibraryDescription: "曲名や難易度から楽譜・演奏動画を探す",
     storeIntro: "楽譜や音楽配信など、ARA PIANOの作品をご覧いただけます。",
     sheetMusic: "楽譜", character: "LINEスタンプ", music: "音楽配信", bgm: "BGM・音楽素材",
-    youtubeIntro: "ピアノアレンジ動画やレッスン動画を配信しています。",
-    youtubeLink: "YouTubeチャンネルを見る",
     philosophyLead: <>音楽を、限られた人だけのものにしない。<br />学びたい人が、自分のペースで音楽を楽しめる場所をつくる。</>,
     philosophyBody: "難しさを理由に諦めるのではなく、弾ける喜びから始める。作曲、演奏、映像、教育を通して、音楽と人との距離を近づける。それが、ARA PIANOの目指す「音楽の民主化」である。",
     role: "作曲家・ピアノYouTuber・株式会社ARA PIANO代表",
@@ -56,11 +56,9 @@ const text = {
   en: {
     language: "JP", languageHref: "/",
     searchMessage: "Find a song to play", searchPlaceholder: "Song title or artist", beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced", allScores: "All sheet music",
-    heroYoutube: "YouTube", heroStore: "Find Sheet Music", sheetLibraryHref: "/en/sheet-music", sheetLibraryTitle: "Sheet Music Library", sheetLibraryDescription: "Find sheet music and performance videos by title or difficulty",
+    sheetLibraryHref: "/en/sheet-music", sheetLibraryTitle: "Sheet Music Library", sheetLibraryDescription: "Find sheet music and performance videos by title or difficulty",
     storeIntro: "Find ARA PIANO sheet music, music, and sound resources.",
     sheetMusic: "Sheet Music", character: "LINE Stickers", music: "Music Streaming", bgm: "BGM & Sound Resources",
-    youtubeIntro: "Piano performances, song guides, and practical playing techniques for everyday music-making.",
-    youtubeLink: "Visit the YouTube channel",
     philosophyLead: <>Music should not belong only to a gifted few.<br />We create a place where anyone can learn and enjoy music at their own pace.</>,
     philosophyBody: "Rather than giving up because music feels difficult, begin with the joy of being able to play. Through composition, performance, film, and education, ARA PIANO brings music closer to more people.",
     role: "Composer / Piano YouTuber / CEO of ARA PIANO Inc.",
@@ -102,7 +100,7 @@ function StoreGroup({ title, items, locale }: { title: string; items: string[][]
   );
 }
 
-export default function BrandSite({ locale }: { locale: Locale }) {
+export default function BrandSite({ locale, videos }: { locale: Locale; videos:ReturnType<typeof homeVideos> }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [formStatus, setFormStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const t = text[locale];
@@ -178,9 +176,12 @@ export default function BrandSite({ locale }: { locale: Locale }) {
             </Link>
           </div>
         </div>
-        <a className="scroll-hint" href="#categories"><span>Scroll</span><i /></a>
       </section>
 
+      <div id="youtube" className="video-shelves">
+        <VideoRow locale={locale} cards={videos.latest} latest />
+        <VideoRow locale={locale} cards={videos.popular} />
+      </div>
       <Collections locale={locale} />
       <section className="section store" id="store">
         <div className="section-index">01</div>
@@ -200,27 +201,15 @@ export default function BrandSite({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="section youtube" id="youtube">
-        <div className="section-index">02</div>
-        <div className="section-content">
-          <div className="section-heading reveal"><p className="eyebrow">YouTube</p><h2>YouTube</h2><p>{t.youtubeIntro}</p></div>
-          <a className="video-feature reveal" href="https://www.youtube.com/watch?v=3HIj15kQJ_0" target="_blank" rel="noopener noreferrer">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="https://img.youtube.com/vi/3HIj15kQJ_0/maxresdefault.jpg" alt="スパークル ピアノ演奏動画" width="1280" height="720" loading="lazy" />
-            <span className="play"><i /></span>
-          </a>
-          <a className="text-link reveal" href="https://www.youtube.com/@arapiano" target="_blank" rel="noopener noreferrer">{t.youtubeLink}<span>External <ExternalArrow /></span></a>
-        </div>
-      </section>
-
       <section className="section about" id="about">
-        <div className="section-index">03</div>
+        <div className="section-index">02</div>
         <div className="section-content">
           <p className="eyebrow reveal">About</p>
           <div className="philosophy-block reveal"><p className="sub-label">ARA PIANO</p><h2>Music, made<br />more accessible.</h2><p className="philosophy-lead">{t.philosophyLead}</p><p className="body-copy">{t.philosophyBody}</p></div>
           <div className="profile-block reveal">
-            <div><p className="sub-label">Artist</p><h2>Kazumasa<br />Aramoto</h2><p className="role">{t.role}</p></div>
-            <div className="profile-copy"><p>{t.bio1}</p><p>{t.bio2}</p></div>
+            <Image className="artist-photo" src="/artist-profile.webp" width={1122} height={1402} unoptimized alt={locale==="ja"?"新本和正":"Kazumasa Aramoto"} />
+            <div className="artist-info"><p className="sub-label">Artist</p><h2>Kazumasa<br />Aramoto</h2><p className="role">{t.role}</p>
+            <div className="profile-copy"><p>{t.bio1}</p><p>{t.bio2}</p></div></div>
           </div>
           <div className="facts reveal"><div><strong>1,000+</strong><span>Original works</span></div><div><strong>170K+</strong><span>YouTube community</span></div><div><strong>20K+</strong><span>Scores delivered</span></div><div><strong>2025</strong><span>Best Creator Award</span></div></div>
           <details className="awards reveal">
@@ -239,7 +228,7 @@ export default function BrandSite({ locale }: { locale: Locale }) {
       </section>
 
       <section className="section contact" id="contact">
-        <div className="section-index">04</div>
+        <div className="section-index">03</div>
         <div className="section-content">
           <div className="section-heading compact reveal"><p className="eyebrow">Contact</p><h2>Contact</h2><p>{t.contactIntro}</p></div>
           <form action="https://formspree.io/f/xykqkgbq" method="POST" className="contact-form reveal" onSubmit={submitContact}>

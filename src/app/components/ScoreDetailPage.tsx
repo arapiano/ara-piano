@@ -21,7 +21,7 @@ export default function ScoreDetailPage({ locale, song }: { locale: Locale; song
       <header className="score-detail-hero"><Link className="detail-back" href={basePath}>{copy.back}</Link><p className="library-eyebrow">ARA PIANO Sheet Music Library</p><h1>{song.title[locale] || song.title.ja}</h1><p className="score-artist">{song.artist[locale] || song.artist.ja}</p></header>
       <div className="score-detail-body">
         <p className="detail-label">{arrangements.length} {copy.versions}</p>
-        <div className="arrangement-list">{arrangements.map((item, index) => <section className="arrangement-card" key={item.id}>
+        <div className="arrangement-list">{arrangements.map((item, index) => <section className="arrangement-card" id={arrangements.length > 1 ? item.id : undefined} key={item.id}>
           {arrangements.length > 1 && <h2>{String(index + 1).padStart(2, "0")}</h2>}
           <dl className="score-specs"><div><dt>{copy.difficulty}</dt><dd>{difficulty(item)}</dd></div><div><dt>{copy.keyboard}</dt><dd>{item.keys ? `${item.keys}${locale === "ja" ? "鍵" : " keys"}` : copy.unknown}</dd></div><div><dt>{copy.arrangement}</dt><dd>{arrangement(item)}</dd></div><div><dt>{copy.version}</dt><dd>{length(item)}</dd></div></dl>
           {(item.features[locale] || item.features.ja) && <section className="score-description"><p className="detail-label">{copy.feature}</p><p>{item.features[locale] || item.features.ja}</p></section>}
