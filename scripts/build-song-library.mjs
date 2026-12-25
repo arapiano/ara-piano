@@ -14,6 +14,13 @@ const arrangementOverridePath = new URL("../data/arrangement-overrides.csv", imp
 const youtubeArrangementOverridePath = new URL("../data/youtube-arrangement-overrides.csv", import.meta.url);
 const youtubeArrangementOverrides = new Map((fs.existsSync(youtubeArrangementOverridePath) ? parseCsv(fs.readFileSync(youtubeArrangementOverridePath, "utf8")) : []).map((row) => [row.record_id, row]));
 const curatedArrangementOverrides = new Map((fs.existsSync(arrangementOverridePath) ? parseCsv(fs.readFileSync(arrangementOverridePath, "utf8")) : []).map((row) => [row.record_id, row]));
+const releases=JSON.parse(fs.readFileSync(new URL("../data/release-evidence.json", import.meta.url)));
+for(const [id,{record}] of Object.entries(releases)){
+  const source=scores.find(s=>s.id===record);
+  if(source?.youtubeId!==id)throw Error("Check release "+id);
+  if(!curatedArrangementOverrides.has(record))youtubeArrangementOverrides.set(record,{record_id:record,arrangement_id:"arr-youtube-"+id,youtube_url:"https://www.youtube.com/watch?v="+id});
+  if(!parseCsv(fs.readFileSync(overridePath,"utf8")).some(r=>r.record_id===record))overrides.set(record,"song-youtube-"+id);
+}
 const arrangementOverrides = new Map([
   ...youtubeArrangementOverrides.values(),
   ...curatedArrangementOverrides.values(),
@@ -123,7 +130,7 @@ const songs = [...groups.entries()].map(([id, arrangements]) => {
     id,
     slug: representative.slug,
     legacySlugs: [...new Set(arrangements.map((item) => item.slug))],
-    title: { ja: metadata?.title_ja || displayTitle(representative.title.ja || representative.title.en), en: metadata?.title_en || displayTitle(representative.title.en || representative.title.ja) },
+    title: { ja: metadata?.title_ja || (releases[representative.youtubeId] && representative.title.ja) || displayTitle(representative.title.ja || representative.title.en), en: metadata?.title_en || (releases[representative.youtubeId] && representative.title.en) || displayTitle(representative.title.en || representative.title.ja) },
     artist: { ja: metadata?.artist_ja || representative.artist.ja || representative.artist.en, en: metadata?.artist_en || representative.artist.en || representative.artist.ja },
     composer: { ja: metadata?.composer_ja || representative.composer?.ja || "", en: metadata?.composer_en || representative.composer?.en || "" },
     titleAliases: [...new Set([...titleAliasesList, ...(metadata?.title_aliases || "").split("|").filter(Boolean)])],
@@ -169,7 +176,7 @@ const songs = [...groups.entries()].map(([id, arrangements]) => {
         occasions: [...new Set([...records.flatMap(record=>record.occasions),...(correction?.occasions.split("|").filter(Boolean)||[])])],
         features: item.features,
         youtubeId: youtubeId(override?.youtube_url) || records.find((record) => record.youtubeId)?.youtubeId,
-        stars: Number(correction?.stars) || youtubeStars.get(video) || null,
+        stars: Number(correction?.stars) || releases[video]?.stars || youtubeStars.get(video) || null,
         verification: keyboard && item.verification?.fields
           ? { ...item.verification, fields: item.verification.fields.filter(field => field !== "keys") }
           : item.verification,

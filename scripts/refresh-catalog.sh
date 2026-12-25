@@ -11,7 +11,7 @@ root=$(pwd)
 mkdir -p .catalog-runs
 run=$(mktemp -d "$root/.catalog-runs/$(date +%Y%m%d-%H%M%S)-XXXXXX")
 echo "Backup and logs: $run"
-git archive -o "$run/before.tar" HEAD data scripts src/data reports package.json
+git archive -o "$run/before.tar" HEAD data scripts src/lib/difficulty.mjs src/data reports package.json
 mkdir "$run/work"
 tar -xf "$run/before.tar" -C "$run/work"
 log="$run/refresh.log"

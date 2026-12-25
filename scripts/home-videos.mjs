@@ -6,10 +6,14 @@ import assert from 'node:assert/strict'
 const root=fileURLToPath(new URL('../',import.meta.url))
 const output=root+'src/data/home-videos.json'
 const read=f=>JSON.parse(fs.readFileSync(f))
-const arrangements=read(root+'src/data/song-library.json').flatMap(song=>song.arrangements)
+import {stage} from './discover-releases.mjs'
+let staged
+const library=read(root+'src/data/song-library.json')
+const visible=songs=>songs.flatMap(song=>song.arrangements)
   .filter(a=>a.publicationStatus==='published'&&a.youtubeId&&a.listings.length)
+let arrangements=visible(library)
 const ids=[...new Set(arrangements.map(a=>a.youtubeId))].sort()
-const fingerprint=createHash('sha256').update(ids.join(',')).digest('hex')
+let fingerprint=createHash('sha256').update(ids.join(',')).digest('hex')
 const cache=fs.existsSync(output)?read(output):null
 const channel='UCxionkudsjPw-vf93qfMRCw'
 const scheduled=process.argv.includes('--scheduled')
@@ -47,9 +51,19 @@ async function update(){
   pageToken=page.nextPageToken
  }while(pageToken)
  assert(shorts.size>0)
- const videos=[]
- for(let i=0;i<ids.length;i+=50){
-  const batch=ids.slice(i,i+50)
+ const videos=[],uploads=[]
+ const batchIds=[...ids]
+ if(force||scheduled){
+  const {items}=await get('channels',{id:channel,part:'contentDetails'})
+  const playlistId=items[0].contentDetails.relatedPlaylists.uploads
+  const recent=await get('playlistItems',{playlistId,part:'contentDetails',maxResults:50})
+  const known=new Set(library.flatMap(s=>s.arrangements.map(a=>a.youtubeId)))
+  for(const {contentDetails:c} of recent.items){
+   if(!known.has(c.videoId)&&Date.parse(c.videoPublishedAt)>=Date.parse('2026-12-25T00:00:00+09:00'))batchIds.push(c.videoId)
+  }
+ }
+ for(let i=0;i<batchIds.length;i+=50){
+  const batch=batchIds.slice(i,i+50)
   const {items}=await get('videos',{part:'snippet,statistics,status,contentDetails,player',maxWidth:'640',id:batch.join(','),fields:'items(player(embedWidth,embedHeight),id,snippet(channelId,publishedAt,title,description,liveBroadcastContent),status(privacyStatus,uploadStatus),statistics/viewCount,contentDetails/duration)'})
   assert(items.length===batch.length&&new Set(items.map(x=>x.id)).size===batch.length)
   for(const x of items){
@@ -66,9 +80,17 @@ async function update(){
    }
    const views=Number(x.statistics?.viewCount)
    assert(Number.isSafeInteger(views)&&views>=0&&Number.isFinite(Date.parse(s.publishedAt)))
+   if(!ids.includes(id))uploads.push(x)
    videos.push({id,publishedAt:s.publishedAt,views})
   }
  }
+ if(uploads.length)staged=stage(root,uploads)
+ if(staged){
+  arrangements=visible(staged.songs)
+  fingerprint=createHash('sha256').update([...new Set(arrangements.map(a=>a.youtubeId))].sort().join(',')).digest('hex')
+ }
+ const eligible=new Set(arrangements.map(a=>a.youtubeId))
+ for(let i=videos.length-1;i>=0;i--)if(!eligible.has(videos[i].id))videos.splice(i,1)
  assert(videos.length>=10&&(!cache||videos.length>=cache.videos.length*.9))
  const next=rankings(videos)
  assert(next.flat().every(list=>list.length===10))
@@ -80,9 +102,10 @@ async function update(){
   return
  }
  fs.writeFileSync(output+'.tmp',JSON.stringify({fingerprint,fetchedAt:new Date(),videos},null,2)+'\n')
+ staged?.commit()
  fs.renameSync(output+'.tmp',output)
 }
 try{await update()}catch(e){
  console.warn('Refresh stopped',/^HTTP \d+$/.test(e.message)?e.message:e.code||e.name,'Previous snapshot retained')
  if(!cache||force||scheduled)process.exitCode=1
-}
+}finally{staged?.cleanup()}

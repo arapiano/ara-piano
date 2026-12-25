@@ -1,6 +1,6 @@
 {
-  "fingerprint": "5ed858faab3c0dec23f3c830ebda8b06ba3be90c5d324d217ea9f4205b418a1b",
-  "fetchedAt": "2026-12-25T12:20:27.669Z",
+  "fingerprint": "99c89be1f27b9d7b45db3986c3386f7cf2100d3fb95a122de092010e63e064aa",
+  "fetchedAt": "2026-12-25T12:31:18.719Z",
   "videos": [
     {
       "id": "-6S45wpXsfg",
@@ -25,7 +25,7 @@
     {
       "id": "-fMGPVfFY9s",
       "publishedAt": "2025-08-29T10:00:01Z",
-      "views": 44968
+      "views": 44978
     },
     {
       "id": "-p7qG4uvQqU",
@@ -70,7 +70,7 @@
     {
       "id": "0nxENJeYies",
       "publishedAt": "2022-03-18T10:00:12Z",
-      "views": 378820
+      "views": 378841
     },
     {
       "id": "0rkcyipK-9Y",
@@ -195,7 +195,7 @@
     {
       "id": "3HIj15kQJ_0",
       "publishedAt": "2024-08-16T10:00:06Z",
-      "views": 1872886
+      "views": 1872920
     },
     {
       "id": "3WO_AC-60Dk",
@@ -210,7 +210,7 @@
     {
       "id": "3azYjR0Moa4",
       "publishedAt": "2021-04-28T10:00:17Z",
-      "views": 46478
+      "views": 46479
     },
     {
       "id": "3dL6wFiD47w",
@@ -220,7 +220,7 @@
     {
       "id": "3ogBO1_YThw",
       "publishedAt": "2021-05-10T10:00:17Z",
-      "views": 46783
+      "views": 46784
     },
     {
       "id": "3zUPTSImhdc",
@@ -240,7 +240,7 @@
     {
       "id": "4D6EXmOdPmM",
       "publishedAt": "2021-07-06T10:00:14Z",
-      "views": 201766
+      "views": 201775
     },
     {
       "id": "4O0LfG34qMA",
@@ -310,7 +310,7 @@
     {
       "id": "72fHosHsQik",
       "publishedAt": "2024-10-11T10:00:16Z",
-      "views": 125056
+      "views": 125064
     },
     {
       "id": "7D5EmcMSM-Q",
@@ -335,17 +335,17 @@
     {
       "id": "7deF2Cmi3iw",
       "publishedAt": "2022-04-01T10:00:12Z",
-      "views": 212127
+      "views": 212128
     },
     {
       "id": "7hepEDXP0sg",
       "publishedAt": "2021-05-04T10:00:16Z",
-      "views": 97227
+      "views": 97230
     },
     {
       "id": "7olRbCy0dcQ",
       "publishedAt": "2026-08-14T10:00:40Z",
-      "views": 46801
+      "views": 46804
     },
     {
       "id": "84mX7GyKFE8",
@@ -540,7 +540,7 @@
     {
       "id": "EltQM1w6bPw",
       "publishedAt": "2023-11-29T10:00:11Z",
-      "views": 89465
+      "views": 89473
     },
     {
       "id": "EmlNhcmJifo",
@@ -680,7 +680,7 @@
     {
       "id": "KH9iC_gqrHM",
       "publishedAt": "2026-07-03T10:00:35Z",
-      "views": 16165
+      "views": 16166
     },
     {
       "id": "KLIjyc0VnXQ",
@@ -835,7 +835,7 @@
     {
       "id": "PZHjszU5W-k",
       "publishedAt": "2026-10-02T10:00:10Z",
-      "views": 19938
+      "views": 19958
     },
     {
       "id": "PiWLBHLRA-k",
@@ -895,12 +895,12 @@
     {
       "id": "RyplfDMWnqc",
       "publishedAt": "2025-04-04T10:00:43Z",
-      "views": 7680
+      "views": 7684
     },
     {
       "id": "S1Ykt7N706s",
       "publishedAt": "2026-07-17T10:05:47Z",
-      "views": 39171
+      "views": 39173
     },
     {
       "id": "S9CVm2Rotls",
@@ -1085,7 +1085,7 @@
     {
       "id": "Won24tVlqLI",
       "publishedAt": "2020-07-29T10:10:41Z",
-      "views": 40020
+      "views": 40021
     },
     {
       "id": "WqvAI30EeuQ",
@@ -1380,7 +1380,7 @@
     {
       "id": "f1B5o_R61qs",
       "publishedAt": "2025-11-28T10:01:10Z",
-      "views": 17380
+      "views": 17385
     },
     {
       "id": "f99ysWm6Ln8",
@@ -1695,7 +1695,7 @@
     {
       "id": "ree21pWFrIY",
       "publishedAt": "2022-04-22T10:00:25Z",
-      "views": 144712
+      "views": 144724
     },
     {
       "id": "rjxtZYHZTm0",
@@ -1815,12 +1815,12 @@
     {
       "id": "xUkqj1FErjY",
       "publishedAt": "2021-11-12T10:00:11Z",
-      "views": 442138
+      "views": 442155
     },
     {
       "id": "xjjVk0orlkc",
       "publishedAt": "2022-06-10T10:00:39Z",
-      "views": 103914
+      "views": 103925
     },
     {
       "id": "y9AUQpX-x5A",
@@ -1876,6 +1876,11 @@
       "id": "ztx1tAruNl8",
       "publishedAt": "2020-06-25T10:00:24Z",
       "views": 3564
+    },
+    {
+      "id": "iTibpEI3Tg8",
+      "publishedAt": "2026-12-25T10:00:11Z",
+      "views": 164
     }
   ]
 }

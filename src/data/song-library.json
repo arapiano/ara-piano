@@ -17366,6 +17366,86 @@
     ]
   },
   {
+    "id": "song-youtube-iTibpEI3Tg8",
+    "slug": "sleigh-ride",
+    "legacySlugs": [
+      "sleigh-ride"
+    ],
+    "title": {
+      "ja": "そりすべり",
+      "en": "Sleigh Ride"
+    },
+    "artist": {
+      "ja": "ルロイ・アンダーソン",
+      "en": "Leroy Anderson"
+    },
+    "composer": {
+      "ja": "ルロイ・アンダーソン",
+      "en": "Leroy Anderson"
+    },
+    "titleAliases": [
+      "そりすべり",
+      "Sleigh Ride"
+    ],
+    "artistAliases": [
+      "ルロイ・アンダーソン",
+      "Leroy Anderson"
+    ],
+    "arrangements": [
+      {
+        "id": "arr-youtube-iTibpEI3Tg8",
+        "sourceRecordIds": [
+          "yt-iTibpEI3Tg8"
+        ],
+        "legacySlug": "sleigh-ride",
+        "legacySlugs": [
+          "sleigh-ride"
+        ],
+        "label": {
+          "ja": "",
+          "en": ""
+        },
+        "difficulty": "intermediate",
+        "transposition": null,
+        "keys": 61,
+        "arrangement": null,
+        "length": null,
+        "genre": null,
+        "occasions": [
+          "winter",
+          "christmas"
+        ],
+        "features": {
+          "ja": "",
+          "en": ""
+        },
+        "youtubeId": "iTibpEI3Tg8",
+        "stars": 7,
+        "verification": {
+          "status": "needs-review",
+          "fields": [],
+          "source": "https://www.youtube.com/watch?v=iTibpEI3Tg8"
+        },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
+        "listings": [
+          {
+            "service": "mymusic5",
+            "url": "https://www.mymusic5.com/arapiano/587943"
+          },
+          {
+            "service": "kokomu",
+            "url": "https://www.kokomu.jp/sheet-music/sleigh-ride-leroy-anderson-278567"
+          },
+          {
+            "service": "Mapianist",
+            "url": "https://www.mapianist.com/sheet/304301"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "song-youtube-554960e4d7f8",
     "slug": "score-113850",
     "legacySlugs": [
