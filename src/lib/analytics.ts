@@ -89,7 +89,7 @@ function currentPage() {
   const section = en ? path.slice(3) || "/" : path;
   const category = categories.find(id=>section==="/categories/"+id);
   const page = category ? "category" : section==="/categories" ? "categories" : section === "/" ? "home" : section === "/sheet-music" ? "library" :
-    section === "/repertoire-finder" ? "finder" : section === "/privacy" ? "privacy" :
+    section === "/repertoire-finder" ? "finder" : section === "/guide" ? "guide" : section === "/privacy" ? "privacy" :
     section.startsWith("/sheet-music/") && document.querySelector(".score-detail-page") ? "score" : null;
   if (!page) return null;
   const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
@@ -131,6 +131,19 @@ const stores: Record<string,string> = {
 export function linkClick(event: MouseEvent) {
   const link = event.target instanceof Element && event.target.closest("a");
   if (!link || (event.type === "auxclick" && event.button !== 1)) return;
+  if(link.dataset.guideEntry && currentPage()?.site_section !== "guide")
+    measure("guide_entry_click",{guide_section:link.dataset.guideEntry});
+  if(currentPage()?.site_section === "guide" && link.origin === site){
+    const path=link.pathname.replace(/^\/en(?=\/|$)/,"") || "/";
+    const target=path==="/guide" ? "language" : path==="/" ? "home" :
+      path==="/sheet-music" ? "library" : path==="/repertoire-finder" ? "finder" :
+      path.startsWith("/sheet-music/") ? "score" : path.startsWith("/categories/") ? "category" : "";
+    if(target && link.pathname !== location.pathname) measure("guide_link_click",{
+      guide_section:link.closest<HTMLElement>("[data-chapter]")?.dataset.chapter || "navigation",
+      guide_destination:target,
+      guide_target:link.dataset.guideTarget || target,
+    });
+  }
   if(link.dataset.category) measure("category_card_click",{category_id:link.dataset.category,category_source:link.dataset.source || "categories"});
   const host = link.hostname.replace(/^www\./,"");
   if (host === "youtube.com") measure("youtube_click");

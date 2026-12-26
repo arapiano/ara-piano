@@ -1,5 +1,6 @@
 "use client";
 
+import SiteFooter from "./SiteFooter";
 import VideoRow from "./VideoRows";
 import type { homeVideos } from "@/lib/home-videos";
 import Collections from "./Collections";
@@ -175,6 +176,12 @@ export default function BrandSite({ locale, videos }: { locale: Locale; videos:R
               {locale === "ja" ? "次の一曲を見つける" : "Find Your Next Piece."} <span aria-hidden="true">→</span>
             </Link>
           </div>
+          <div className="finder-entry guide-entry" lang={locale}>
+            <span>{locale === "ja" ? "初めてご利用の方へ" : "New to ARA PIANO?"}</span>
+            <Link prefetch={false} data-guide-entry="hero" href={locale === "ja" ? "/guide" : "/en/guide"}>
+              {locale === "ja" ? "使い方・練習ガイド" : "Practice Guide"} <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -241,7 +248,7 @@ export default function BrandSite({ locale, videos }: { locale: Locale; videos:R
         </div>
       </section>
 
-      <footer className="footer"><a className="brand" href="#top">ARA PIANO</a><p>Life with Piano.</p><nav aria-label="Social links"><a href="https://www.youtube.com/@arapiano" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://x.com/aramotokazumasa" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://www.instagram.com/arapiano_arachang/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://note.com/ara_piano" target="_blank" rel="noopener noreferrer">note ↗</a></nav><small>© {new Date().getFullYear()} ARA PIANO</small></footer>
+      <SiteFooter locale={locale} home />
     </main>
   );
 }

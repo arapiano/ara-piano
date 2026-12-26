@@ -91,3 +91,8 @@
   .collection-group{margin-top:40px}
   .collection-group h2{font-size:18px;margin-bottom:20px}
 }
+
+.finder-entry.guide-entry{margin-top:0}
+.footer nav{flex-wrap:wrap}
+.footer nav a{white-space:nowrap}
+@media(max-width:720px){.footer nav{grid-column:1/-1;grid-row:2}.footer small{grid-row:1;grid-column:2}}
