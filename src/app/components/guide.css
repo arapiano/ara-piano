@@ -7,7 +7,7 @@
 .pg-go{display:inline-flex;gap:14px;align-items:center;min-height:42px;margin:10px 22px 0 0;box-shadow:inset 0 -1px var(--line);font-size:13px}
 .pg a:hover,.pg summary:hover{color:var(--blue)}
 .pg-intro{display:grid;grid-template-columns:43% 36% 21%;align-items:center;padding:8px 0 28px}
-.pg-intro img{mix-blend-mode:multiply;width:100%;height:auto}
+.pg-intro img{justify-self:center;width:78%;height:auto;max-width:208px}
 .pg-welcome{padding:6px 6% 6px 12%;border-left:1px solid var(--line)}
 .pg-pair,.pg-wide,.pg-example{border-top:1px solid var(--line);display:grid;padding:clamp(32px,3.6vw,58px) 0}
 .pg-pair{grid-template-columns:1.15fr 1fr}
@@ -56,7 +56,7 @@
 @media(max-width:720px){
  .pg{width:calc(100% - 44px);padding:101px 0 36px}
  .pg-intro{grid-template-columns:1fr 30%;row-gap:22px}
- .pg-intro img{grid-area:1/2;width:125%;max-width:none;margin-left:-10%}
+ .pg-intro img{grid-area:1/2;width:100%;max-width:108px}
  .pg h1{font-size:clamp(26px,7.65vw,47px);margin:14px 0 6px}
  .pg .pg-sub{font-size:13px;letter-spacing:.06em}
  .pg-welcome{grid-column:1/-1;padding:0;border:0}

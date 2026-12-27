@@ -5,6 +5,7 @@ import VideoRow from "./VideoRows";
 import type { homeVideos } from "@/lib/home-videos";
 import Collections from "./Collections";
 import Image from "next/image";
+import arachan from "../assets/arachan.png";
 import Link from "next/link";
 import { type FormEvent, useEffect, useState } from "react";
 
@@ -230,7 +231,7 @@ export default function BrandSite({ locale, videos }: { locale: Locale; videos:R
               })}
             </div>
           </details>
-          <div className="character-block reveal"><div><p className="sub-label">Official character</p><h3>{t.araTitle}</h3><Image className="character-image" src="/ara-chan.png" alt={t.araTitle} width={240} height={240} /></div><div><p>{t.araBody}</p><a href="https://store.line.me/stickershop/author/6345996/ja" target="_blank" rel="noopener noreferrer">{t.araLink}<ExternalArrow /></a></div></div>
+          <div className="character-block reveal"><div><p className="sub-label">Official character</p><h3>{t.araTitle}</h3><Image className="character-image" src={arachan} alt={t.araTitle} sizes="(max-width: 720px) 132px, 168px" /></div><div><p>{t.araBody}</p><a href="https://store.line.me/stickershop/author/6345996/ja" target="_blank" rel="noopener noreferrer">{t.araLink}<ExternalArrow /></a></div></div>
         </div>
       </section>
 

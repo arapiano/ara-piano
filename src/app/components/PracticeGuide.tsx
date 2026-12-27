@@ -1,5 +1,6 @@
 import KeyboardRange from "./KeyboardRange";
 import Image from "next/image";
+import arachan from "../assets/arachan.png";
 import Link from "next/link";
 import type {Locale} from "@/lib/sheet-music";
 import LibraryHeader from "./LibraryHeader";
@@ -70,7 +71,7 @@ export default function PracticeGuide({locale}:{locale:Locale}){
           <p>{t("こんにちは、アラちゃんです。まずは好きな曲の最初のひとフレーズを、一緒に弾いてみましょう。","Hi, I’m Ara-chan. Let’s take a song you love and play the first phrase together.")}</p>
           {go("/categories/first",t("初心者におすすめの曲","Explore first pieces"),"first")}
         </div>
-        <Image src="/guide/arachan.png" width={260} height={260} sizes="(max-width: 720px) 120px, 240px" alt={t("アラちゃん","Ara-chan")} priority/>
+        <Image src={arachan} sizes="(max-width: 720px) 108px, 208px" alt={t("アラちゃん","Ara-chan")} priority/>
       </section>
       <div className="pg-pair">
         <section data-chapter="video">
