@@ -22,8 +22,13 @@
 .video-shelves a:is(:hover,:focus-visible),.video-actions button:enabled:hover{color:var(--blue)}
 .site-shell .collections{padding-block:clamp(60px,6vw,90px)}
 .site-shell .section{padding-block:clamp(78px,8vw,128px)}
-.site-shell .profile-block{margin-top:clamp(74px,8vw,126px);display:grid;grid-template-columns: minmax(0, .85fr) minmax(0,1fr);align-items:center;gap:clamp(44px,7vw,108px)}
-.artist-photo{width:100%;height:auto;display:block}
+.site-shell .profile-block{margin-top:clamp(64px,7vw,112px);padding-top:clamp(32px,3vw,46px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:center;gap:clamp(44px,7vw,108px)}
+.artist-photo{width:72%;height:auto;display:block}
+@media(min-width:761px){
+ /* Center the pair while preserving the original text column and line breaks. */
+ .profile-block .artist-photo{justify-self:end;position:relative;right:14%}
+ .profile-block .artist-info{position:relative;right:11.9%}
+}
 .profile-block .artist-info h2{margin:0;font-weight:300;font-size:clamp(48px,5.6vw,90px);letter-spacing:-.075em;line-height:.99}
 .artist-info .role{margin-top:20px;font-size:11px}
 .artist-info .profile-copy{margin-top:32px}
@@ -44,8 +49,8 @@
  .video-actions{display:none}
  .video-track{--gap:13px;grid-auto-columns:min(74%,314px);margin-right:-20px;padding-right:20px}
  .video-track a{font-size:14px;row-gap:9px}
- .site-shell .profile-block{grid-template-columns:1fr;gap:30px}
- .artist-photo{max-width:410px;justify-self:center}
+ .site-shell .profile-block{grid-template-columns:1fr;gap:26px}
+ .artist-photo{width:min(62%,260px);justify-self:start}
  .profile-block .artist-info h2{font-size:clamp(48px,13vw,70px)}
  .artist-info .profile-copy{margin-top:24px}
 }
