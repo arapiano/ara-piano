@@ -33,12 +33,22 @@ const steps = {
 const questions = {
   ja:[
     ["楽譜が読めなくても弾けますか？","はい。ARA PIANOでは、楽譜が読めなくても弾けるように動画を作成しています。初級の曲では、ノーツに表示されるドレミを確認しながら、手の動きを真似するように練習するのがポイントです。"],
+    ["大人になってからピアノを始めても弾けるようになりますか？",
+      "もちろんです。ピアノを始めるのに遅すぎるということはありません。",
+      "実際にARA PIANOのYouTubeチャンネルには、定年退職後に初めてピアノを始め、弾けるようになったという嬉しいコメントも多数いただいております。",
+      "まずはご自身の好きな曲や、難易度の低い曲から、ご自身のペースで練習を始めてみましょう。",
+      "年齢に関係なく、ピアノのある暮らしを楽しんでいただければ嬉しいです。"],
     ["両手で弾くと途中で止まってしまいます。","プロのピアニストでも、両手の動き一つひとつに同時に意識を向けて弾いているわけではありません。片方の手を意識せずに弾ける状態にしてから、もう片方の手を合わせていくイメージで練習してみてください。"],
     ["どのくらいで弾けるようになりますか？","個人差はありますが、毎日1〜2時間の練習を続け、1ヶ月ほどで弾けるようになったというコメントも多数いただいています。まったくの初心者でも、3ヶ月を目安に初級〜中級の曲を1曲マスターすることを目指してみましょう。"],
     ["購入した楽譜はどこでダウンロードできますか？","購入先のサービスの購入履歴や確認メールをご覧ください。ダウンロードや印刷については、購入先のヘルプをご確認ください。"],
   ],
   en:[
     ["Can I play without reading sheet music?","Yes. ARA PIANO videos are designed so you can learn by watching. In beginner videos, follow the note names (do, re, mi) on the falling bars and try to copy the pianist’s hand movements."],
+    ["Is it possible to learn to play the piano as an adult?",
+      "Absolutely! It's never too late to start learning the piano.",
+      "We've received many wonderful comments on the ARA PIANO YouTube channel from people who started learning the piano after retirement and have since learned to play.",
+      "Start with your favorite songs or easier arrangements, and enjoy practicing at your own pace.",
+      "We hope you enjoy a life with piano, no matter your age."],
     ["What can I do if I keep stopping when I play with both hands?","Even professional pianists don’t consciously track every movement of both hands at once. Practice one hand until you can play its part without thinking about each note, then gradually add the other hand."],
     ["How long does it take to learn a piece?","Everyone learns at a different pace. Many viewers have told us they learned a piece in about a month by practicing for one to two hours a day. If you’re completely new to piano, consider setting a goal of learning one beginner or intermediate piece in about three months."],
     ["Where can I download a score I bought?","Check your purchase history or confirmation email from the store. For help with downloads and printing, contact that store."],
@@ -127,9 +137,11 @@ export default function PracticeGuide({locale}:{locale:Locale}){
       })}
       <section className="pg-wide" data-chapter="faq">
         <div>{heading(7)}</div>
-        <div>{questions[locale].map(([q,a],i)=><details key={q}><summary>{q}</summary><p>{a}</p>
+        <div>{questions[locale].map(([q,...answer],i)=><details key={q}><summary>{q}</summary>
+          {answer.map(text=><p key={text}>{text}</p>)}
           {i===0&&go("/categories/first",t("最初の一曲を選ぶ","Choose a first piece"),"first")}
-          {i===2&&go(library,t("楽譜を探す","Find sheet music"),"library")}
+          {i===1&&go(library+"?level=beginner",t("初級の楽譜を探す","Browse beginner sheet music"),"beginner")}
+          {i===3&&go(library,t("楽譜を探す","Find sheet music"),"library")}
         </details>)}</div>
       </section>
     </main>
