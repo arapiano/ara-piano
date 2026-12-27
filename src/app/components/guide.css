@@ -70,3 +70,9 @@
  .pg-shot{padding:23px}
  .pg summary{font-size:15px}
 }
+.pg-range{margin:26px 0 30px}
+.pg-range>svg{display:block;height:clamp(226px,20vw,288px);font-size:13px;letter-spacing:.03em;overflow:visible}
+.pg-range figcaption{margin-top:12px;color:#565c65;font-size:12px}
+.pg-keys p+p{margin-top:12px}
+.pg [data-chapter=practice] h3 span{flex-shrink:0}
+@media(max-width:720px){.pg-range>svg{font-size:12px}}

@@ -1,3 +1,4 @@
+import KeyboardRange from "./KeyboardRange";
 import Image from "next/image";
 import Link from "next/link";
 import type {Locale} from "@/lib/sheet-music";
@@ -18,27 +19,27 @@ const chapters = [
 
 const steps = {
   ja:[
-    ["片手ずつ弾く","まずはメロディーだけ。次に、左手の音が変わるところで動画を止めて、指の位置を確かめます。"],
-    ["両手を合わせる","両手で同時に音を出すところを目印に、短い区間をゆっくりつなげます。"],
-    ["少しずつ速くする","止まらずに弾けたら、少しだけテンポを上げます。難しいところは元の速さに戻って大丈夫です。"],
+    ["片手ずつ弾く","まずは右手のメロディーから真似してみよう！ 最初から曲全体を弾こうとせず、短いセクションごとに覚えると効率よく練習できるよ。左手も同じように練習してみよう。動画が速いと感じたら、再生速度を調整してみてね。"],
+    ["両手を合わせる","片手ずつある程度弾けるようになったら、短いセクションごとにゆっくり両手を合わせてみよう。両手に同時に意識を向けるのではなく、片方の手が自然に動く状態に、もう片方の手を合わせていくイメージで練習すると、うまくいくよ。"],
+    ["全体をつなげて仕上げる","セクションごとに弾けるようになったら、それぞれをつなげて、一曲通して弾けるようにしよう！ 毎回最初から最後まで弾くのではなく、苦手な部分を中心に練習することを心がけてね。"],
   ],
   en:[
-    ["One hand at a time","Start with the melody. Then pause each time the left hand changes notes and check where your fingers land."],
-    ["Put both hands together","Notice where both hands play at the same time. Use those moments as landmarks and join up a short phrase slowly."],
-    ["Build up speed","Once you can play the phrase without stopping, raise the tempo a little. Slow down again whenever you need to."],
+    ["Start with one hand","Try copying the melody with your right hand first! You’ll learn faster if you take it one short phrase at a time. Then do the same with your left hand. If the video feels too fast, slow it down to a pace that works for you."],
+    ["Put both hands together","Once each hand feels comfortable on its own, try playing a short phrase slowly with both hands. Here’s a trick that helps. Let one hand settle into its part until it feels natural, then listen for where the other hand fits in."],
+    ["Play the whole piece","Now join the phrases together until you can play the whole piece! Spend most of your practice time on the tricky spots. You don’t have to start from the beginning every time."],
   ],
 };
 const questions = {
   ja:[
-    ["楽譜が読めなくても練習できますか？","はい。まずは動画を止めながら、最初の数音をまねしてみましょう。黒鍵が2つ並ぶところと3つ並ぶところを目印にすると、同じ音を探しやすくなります。"],
-    ["両手で弾くと途中で止まってしまいます。","止まるところの少し前から、左右の手が同時に動くところまでを取り出してみましょう。片手で弾きながら、もう片方は膝でリズムを取る方法もあります。"],
-    ["動画と同じバージョンの楽譜はどれですか？","楽譜一覧でバージョンを選び、同じ欄のYouTubeリンクから演奏を確認してください。そのまま同じ欄の販売サービスを選ぶと、対応する楽譜を開けます。"],
+    ["楽譜が読めなくても弾けますか？","はい。ARA PIANOでは、楽譜が読めなくても弾けるように動画を作成しています。初級の曲では、ノーツに表示されるドレミを確認しながら、手の動きを真似するように練習するのがポイントです。"],
+    ["両手で弾くと途中で止まってしまいます。","プロのピアニストでも、両手の動き一つひとつに同時に意識を向けて弾いているわけではありません。片方の手を意識せずに弾ける状態にしてから、もう片方の手を合わせていくイメージで練習してみてください。"],
+    ["どのくらいで弾けるようになりますか？","個人差はありますが、毎日1〜2時間の練習を続け、1ヶ月ほどで弾けるようになったというコメントも多数いただいています。まったくの初心者でも、3ヶ月を目安に初級〜中級の曲を1曲マスターすることを目指してみましょう。"],
     ["購入した楽譜はどこでダウンロードできますか？","購入先のサービスの購入履歴や確認メールをご覧ください。ダウンロードや印刷については、購入先のヘルプをご確認ください。"],
   ],
   en:[
-    ["Can I start without reading music?","Yes. Pause the video and copy just the first few notes. Look for groups of two and three black keys to find the same notes on your keyboard."],
-    ["What if I get stuck playing with both hands?","Start just before the tricky spot and stop where the hands next play together. Try playing one part while tapping the other rhythm on your knee."],
-    ["How do I match a score to the video?","Select a version in the library and check its YouTube link. Use a store link in the same row to open the matching score."],
+    ["Can I play without reading sheet music?","Yes. ARA PIANO videos are designed so you can learn by watching. In beginner videos, follow the note names (do, re, mi) on the falling bars and try to copy the pianist’s hand movements."],
+    ["What can I do if I keep stopping when I play with both hands?","Even professional pianists don’t consciously track every movement of both hands at once. Practice one hand until you can play its part without thinking about each note, then gradually add the other hand."],
+    ["How long does it take to learn a piece?","Everyone learns at a different pace. Many viewers have told us they learned a piece in about a month by practicing for one to two hours a day. If you’re completely new to piano, consider setting a goal of learning one beginner or intermediate piece in about three months."],
     ["Where can I download a score I bought?","Check your purchase history or confirmation email from the store. For help with downloads and printing, contact that store."],
   ],
 };
@@ -104,7 +105,11 @@ export default function PracticeGuide({locale}:{locale:Locale}){
       </section>
       <section className="pg-wide" data-chapter="keys">
         <div>{heading(4)}</div>
-        <div><p>{t("61鍵は88鍵に比べて、低い音と高い音の一部がありません。61鍵のキーボードなら、まず「61鍵対応」から選んでみましょう。鍵盤数の記載がない曲は、購入前に楽譜の音域を確認してください。","A 61-key keyboard leaves out some of the lowest and highest notes on an 88-key piano. Start with the 61-key collection if you have a smaller keyboard. If the key count is missing, check the score’s range before buying.")}</p>
+        <div className="pg-keys">
+          <p>{t("一般的な61鍵盤は5オクターブ、88鍵盤は約7¼オクターブの音域があります。","A standard 61-key keyboard spans five octaves. An 88-key piano spans about 7¼ octaves.")}</p>
+          <KeyboardRange locale={locale}/>
+          <p>{t("61鍵盤でも演奏できるようにアレンジした楽曲を多数ご用意しています。お持ちのキーボードが61鍵盤の場合は、楽譜ライブラリの「61鍵対応」から曲を探してみてください。","Many of our arrangements fit on a 61-key keyboard. If that’s what you have, explore the 61-key collection in the sheet music library.")}</p>
+          <p>{t("鍵盤数の記載がない楽曲については、購入前に楽譜の音域をご確認ください。","If the number of keys isn’t listed, check that the lowest and highest notes in the score fit your keyboard before you buy.")}</p>
         {go("/categories/keys61",t("61鍵対応の曲","Browse 61-key pieces"),"keys61")}{go("/categories/keys88",t("88鍵対応の曲","Browse 88-key pieces"),"keys88")}</div>
       </section>
       {(["scores","finder"] as const).map((id,i)=>{
