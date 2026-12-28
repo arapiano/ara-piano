@@ -1,5 +1,6 @@
 "use client";
 
+import BusinessContents from "./BusinessContents";
 import SiteFooter from "./SiteFooter";
 import VideoRow from "./VideoRows";
 import type { homeVideos } from "@/lib/home-videos";
@@ -79,16 +80,18 @@ function ExternalArrow() {
   return <span className="external-arrow" aria-hidden="true">↗</span>;
 }
 
+const audioProfile = (locale: Locale) => locale === "en" ? "https://audiostock.net/artists/933" : stores.bgm[0][1];
+
 function StoreGroup({ title, items, locale }: { title: string; items: string[][]; locale: Locale }) {
   return (
-    <div className="store-group">
+    <div className="store-group" id={items === stores.sheetMusic ? "sheet-stores" : undefined}>
       <h3>{title}</h3>
       <div className="store-links">
         {items.map(([name, href, note]) => {
           const localizedHref = locale === "en" && name === "mymusic5"
             ? "https://www.mymusic5.com/ARAPIANO"
             : locale === "en" && name === "Audiostock"
-              ? "https://audiostock.net/artists/933"
+              ? audioProfile(locale)
               : href;
           return (
             <a href={localizedHref} target="_blank" rel="noopener noreferrer" key={name}>
@@ -191,6 +194,7 @@ export default function BrandSite({ locale, videos }: { locale: Locale; videos:R
         <VideoRow locale={locale} cards={videos.popular} />
       </div>
       <Collections locale={locale} />
+      <BusinessContents locale={locale} audioUrl={audioProfile(locale)} />
       <section className="section store" id="store">
         <div className="section-index">01</div>
         <div className="section-content">

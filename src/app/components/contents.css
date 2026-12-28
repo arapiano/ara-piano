@@ -1,0 +1,27 @@
+.business {
+  width:min(1160px,82%);
+  margin:auto;
+  border-top:1px solid var(--line);
+  padding-block:clamp(56px,6vw,90px);
+  scroll-margin-top:72px;
+}
+.business .eyebrow {margin-bottom:20px}
+.business h2 {font-size:clamp(32px,4vw,60px);font-weight:300;line-height:1.25;letter-spacing:-.04em}
+.business:lang(ja) h2 {letter-spacing:.02em;font-weight:400}
+.business-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,36px);margin-top:clamp(30px,3.6vw,52px)}
+.business-grid a {display:flex;flex-direction:column;align-items:flex-start}
+.business-grid img {width:100%;height:auto;border-radius:8px}
+.business-grid h3 {font-size:clamp(20px,1.8vw,27px);font-weight:400;line-height:1.4;letter-spacing:-.025em;margin:24px 0 12px}
+.business-grid:lang(ja) h3 {letter-spacing:.04em}
+.business-grid p {font-size:14px;line-height:1.9;letter-spacing:.02em;color:#56595e;margin:0 0 22px}
+.business-grid a>span {margin-top:auto;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.035em}
+.business-grid span span {font-size:17px}
+.business-grid a:is(:hover,:focus-visible)>span {color:var(--blue);border-color:currentColor}
+#sheet-stores {scroll-margin-top:92px}
+@media(max-width:1100px){.business{width:90%}}
+@media(max-width:760px){
+  .business {width:calc(100% - 40px);scroll-margin-top:64px}
+  .business-grid {grid-template-columns:1fr;grid-auto-rows:1fr;gap:42px}
+  .business-grid h3 {margin:18px 0 8px;font-size:22px}
+  .business-grid p {margin-bottom:10px}
+}
