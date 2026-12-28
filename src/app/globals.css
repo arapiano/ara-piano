@@ -96,3 +96,9 @@
 .footer nav{flex-wrap:wrap}
 .footer nav a{white-space:nowrap}
 @media(max-width:720px){.footer nav{grid-column:1/-1;grid-row:2}.footer small{grid-row:1;grid-column:2}}
+
+.publisher-links {margin-top:12px;font-size:13px;color:var(--muted)}
+.publisher-links summary {width:fit-content;cursor:pointer;padding-block:12px}
+.publisher-links div {display:flex;flex-wrap:wrap;gap:0 22px}
+.publisher-links a {display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
+.publisher-links :is(summary,a):hover {color:var(--blue)}

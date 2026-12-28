@@ -1,7 +1,7 @@
 "use client";
 
 import BusinessContents from "./BusinessContents";
-import SiteFooter from "./SiteFooter";
+import SiteFooter, {lineStickers} from "./SiteFooter";
 import VideoRow from "./VideoRows";
 import type { homeVideos } from "@/lib/home-videos";
 import Collections from "./Collections";
@@ -11,23 +11,6 @@ import Link from "next/link";
 import { type FormEvent, useEffect, useState } from "react";
 
 type Locale = "ja" | "en";
-
-const stores = {
-  sheetMusic: [
-    ["Piascore", "https://store.piascore.com/publishers/7845", "Japan"],
-    ["kokomu", "https://www.kokomu.jp/artist/ARAPIANO", "Japan"],
-    ["mucome", "https://mucome.net/profile?id=1931", "Japan"],
-    ["mymusic5", "https://www.mymusic5.com/ja/ARAPIANO", "Worldwide"],
-    ["Mapianist", "https://www.mapianist.com/profile/1058756/main", "Worldwide"],
-    ["ミュージック・ベルズ", "https://music-bells.com/?mode=srh&sort=n&cid=&keyword=%BF%B7%CB%DC%CF%C2%C0%B5", "Original compositions"],
-  ],
-  character: [["LINE Stickers", "https://store.line.me/stickershop/author/6345996/ja", "Ara-chan"]],
-  music: [
-    ["Apple Music", "https://music.apple.com/jp/artist/arachang/1171190566", "Streaming"],
-    ["Spotify", "https://open.spotify.com/artist/3QZmndnYJYWHYqJgUiNqkO", "Streaming"],
-  ],
-  bgm: [["Audiostock", "https://audiostock.jp/artists/11994", "BGM / Sound effects"]],
-};
 
 const awards = [
   { year: "2016", title: "The International Indie Gathering", ja: "Film Scoring Competition — Winner", en: "Film Scoring Competition — Winner", href: null },
@@ -41,9 +24,7 @@ const text = {
   ja: {
     language: "EN", languageHref: "/en",
     searchMessage: "弾きたい曲を探す", searchPlaceholder: "曲名・アーティスト名", beginner: "初級", intermediate: "中級", advanced: "上級", allScores: "すべての楽譜",
-    sheetLibraryHref: "/sheet-music", sheetLibraryTitle: "Sheet Music Library", sheetLibraryDescription: "曲名や難易度から楽譜・演奏動画を探す",
-    storeIntro: "楽譜や音楽配信など、ARA PIANOの作品をご覧いただけます。",
-    sheetMusic: "楽譜", character: "LINEスタンプ", music: "音楽配信", bgm: "BGM・音楽素材",
+    sheetLibraryHref: "/sheet-music",
     philosophyLead: <>音楽を、限られた人だけのものにしない。<br />学びたい人が、自分のペースで音楽を楽しめる場所をつくる。</>,
     philosophyBody: "難しさを理由に諦めるのではなく、弾ける喜びから始める。作曲、演奏、映像、教育を通して、音楽と人との距離を近づける。それが、ARA PIANOの目指す「音楽の民主化」である。",
     role: "作曲家・ピアノYouTuber・株式会社ARA PIANO代表",
@@ -59,9 +40,7 @@ const text = {
   en: {
     language: "JP", languageHref: "/",
     searchMessage: "Find a song to play", searchPlaceholder: "Song title or artist", beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced", allScores: "All sheet music",
-    sheetLibraryHref: "/en/sheet-music", sheetLibraryTitle: "Sheet Music Library", sheetLibraryDescription: "Find sheet music and performance videos by title or difficulty",
-    storeIntro: "Find ARA PIANO sheet music, music, and sound resources.",
-    sheetMusic: "Sheet Music", character: "LINE Stickers", music: "Music Streaming", bgm: "BGM & Sound Resources",
+    sheetLibraryHref: "/en/sheet-music",
     philosophyLead: <>Music should not belong only to a gifted few.<br />We create a place where anyone can learn and enjoy music at their own pace.</>,
     philosophyBody: "Rather than giving up because music feels difficult, begin with the joy of being able to play. Through composition, performance, film, and education, ARA PIANO brings music closer to more people.",
     role: "Composer / Piano YouTuber / CEO of ARA PIANO Inc.",
@@ -80,31 +59,6 @@ function ExternalArrow() {
   return <span className="external-arrow" aria-hidden="true">↗</span>;
 }
 
-const audioProfile = (locale: Locale) => locale === "en" ? "https://audiostock.net/artists/933" : stores.bgm[0][1];
-
-function StoreGroup({ title, items, locale }: { title: string; items: string[][]; locale: Locale }) {
-  return (
-    <div className="store-group" id={items === stores.sheetMusic ? "sheet-stores" : undefined}>
-      <h3>{title}</h3>
-      <div className="store-links">
-        {items.map(([name, href, note]) => {
-          const localizedHref = locale === "en" && name === "mymusic5"
-            ? "https://www.mymusic5.com/ARAPIANO"
-            : locale === "en" && name === "Audiostock"
-              ? audioProfile(locale)
-              : href;
-          return (
-            <a href={localizedHref} target="_blank" rel="noopener noreferrer" key={name}>
-              <span><strong>{locale === "en" && name === "ミュージック・ベルズ" ? "Music Bells" : name}</strong><small>{note}</small></span>
-              <span className="external-label">External <ExternalArrow /></span>
-            </a>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
 export default function BrandSite({ locale, videos }: { locale: Locale; videos:ReturnType<typeof homeVideos> }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [formStatus, setFormStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -116,7 +70,7 @@ export default function BrandSite({ locale, videos }: { locale: Locale; videos:R
   const nav = [
     { label: "About", href: "#about" },
     { label: "Sheet Music", href: t.sheetLibraryHref },
-    { label: "Store", href: "#store" },
+    { label: "What We Do", href: "#contents" },
     { label: "YouTube", href: "#youtube" },
     { label: "Contact", href: "#contact" },
   ];
@@ -194,27 +148,10 @@ export default function BrandSite({ locale, videos }: { locale: Locale; videos:R
         <VideoRow locale={locale} cards={videos.popular} />
       </div>
       <Collections locale={locale} />
-      <BusinessContents locale={locale} audioUrl={audioProfile(locale)} />
-      <section className="section store" id="store">
-        <div className="section-index">01</div>
-        <div className="section-content">
-          <div className="section-heading reveal"><p className="eyebrow">Store</p><h2>Store</h2><p>{t.storeIntro}</p></div>
-          <Link className="sheet-library-cta reveal" href={t.sheetLibraryHref}>
-            <span className="sheet-library-search" aria-hidden="true" />
-            <span className="sheet-library-copy"><strong>{t.sheetLibraryTitle}</strong><small>{t.sheetLibraryDescription}</small></span>
-            <span className="sheet-library-arrow" aria-hidden="true" />
-          </Link>
-          <div className="store-grid">
-            <StoreGroup title={t.sheetMusic} items={stores.sheetMusic} locale={locale} />
-            <StoreGroup title={t.character} items={stores.character} locale={locale} />
-            <StoreGroup title={t.music} items={stores.music} locale={locale} />
-            <StoreGroup title={t.bgm} items={stores.bgm} locale={locale} />
-          </div>
-        </div>
-      </section>
+      <BusinessContents locale={locale} />
 
       <section className="section about" id="about">
-        <div className="section-index">02</div>
+        <div className="section-index">01</div>
         <div className="section-content">
           <p className="eyebrow reveal">About</p>
           <div className="philosophy-block reveal"><p className="sub-label">ARA PIANO</p><h2>Music, made<br />more accessible.</h2><p className="philosophy-lead">{t.philosophyLead}</p><p className="body-copy">{t.philosophyBody}</p></div>
@@ -235,12 +172,12 @@ export default function BrandSite({ locale, videos }: { locale: Locale; videos:R
               })}
             </div>
           </details>
-          <div className="character-block reveal"><div><p className="sub-label">Official character</p><h3>{t.araTitle}</h3><Image className="character-image" src={arachan} alt={t.araTitle} sizes="(max-width: 720px) 132px, 168px" /></div><div><p>{t.araBody}</p><a href="https://store.line.me/stickershop/author/6345996/ja" target="_blank" rel="noopener noreferrer">{t.araLink}<ExternalArrow /></a></div></div>
+          <div className="character-block reveal"><div><p className="sub-label">Official character</p><h3>{t.araTitle}</h3><Image className="character-image" src={arachan} alt={t.araTitle} sizes="(max-width: 720px) 132px, 168px" /></div><div><p>{t.araBody}</p><a href={lineStickers} target="_blank" rel="noopener noreferrer">{t.araLink}<ExternalArrow /></a></div></div>
         </div>
       </section>
 
       <section className="section contact" id="contact">
-        <div className="section-index">03</div>
+        <div className="section-index">02</div>
         <div className="section-content">
           <div className="section-heading compact reveal"><p className="eyebrow">Contact</p><h2>Contact</h2><p>{t.contactIntro}</p></div>
           <form action="https://formspree.io/f/xykqkgbq" method="POST" className="contact-form reveal" onSubmit={submitContact}>
