@@ -142,7 +142,15 @@ export default function PracticeGuide({locale}:{locale:Locale}){
           {i===0&&go("/categories/first",t("最初の一曲を選ぶ","Choose a first piece"),"first")}
           {i===1&&go(library+"?level=beginner",t("初級の楽譜を探す","Browse beginner sheet music"),"beginner")}
           {i===3&&go(library,t("楽譜を探す","Find sheet music"),"library")}
-        </details>)}</div>
+        </details>)}
+          <details>
+            <summary>{t("楽曲のリクエストは受け付けていますか？","Do you take song requests?")}</summary>
+            <p>{t("はい。","Yes. You can leave a request in the comments on any of our ")}<a className="pg-channel" href="https://www.youtube.com/@arapiano" target="_blank" rel="noopener noreferrer">YouTube</a>{t(
+              "の動画のコメント欄にて、楽曲のリクエストを受け付けています。多くのリクエストをいただいているため、すべてのご希望にお応えすることはできませんが、今後の選曲の参考にさせていただきます。",
+              " videos. We receive many requests, so we can’t fulfill them all, but we keep your suggestions in mind when choosing future pieces."
+            )}</p>
+          </details>
+        </div>
       </section>
     </main>
     <SiteFooter locale={locale}/>

@@ -76,3 +76,4 @@
 .pg-keys p+p{margin-top:12px}
 .pg [data-chapter=practice] h3 span{flex-shrink:0}
 @media(max-width:720px){.pg-range>svg{font-size:12px}}
+.pg .pg-channel {text-decoration:underline;text-underline-offset:3px}

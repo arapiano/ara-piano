@@ -30,3 +30,15 @@
   .business-grid h3 {margin:18px 0 8px;font-size:22px}
   .business-grid p {margin-bottom:10px}
 }
+.business-links {position:relative}
+.business-links:has(.streaming[open]) {padding-bottom:48px}
+.business-grid:has(.streaming[open]) {grid-auto-rows:auto}
+.streaming summary {display:flex;align-items:center;gap:8px;min-height:48px;font-size:13px;letter-spacing:.01em;cursor:pointer;white-space:nowrap}
+.streaming summary::-webkit-details-marker {display:none}
+.streaming summary::after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
+.streaming[open] summary::after {transform:translateY(2px) rotate(225deg)}
+.streaming summary:hover {color:var(--blue)}
+.streaming div {position:absolute;bottom:0;left:0;right:0;display:flex;gap:20px;border-top:1px solid var(--line)}
+@media(min-width:761px) and (max-width:1099px){
+  .streaming summary {min-height:44px}
+}
