@@ -31,8 +31,8 @@ export default function BusinessContents({locale}:{locale:Locale}) {
   ];
   return <section id="contents" lang={locale} className="business" aria-labelledby="business-title">
     <span id="store" aria-hidden="true" />
-    <p className="eyebrow">{ja?"What We Do":"ARA PIANO"}</p>
-    <h2 id="business-title">{ja?"事業紹介":"What We Do"}</h2>
+    <p className="eyebrow">{ja?"Works":"ARA PIANO"}</p>
+    <h2 id="business-title">{ja?"事業紹介":"Works"}</h2>
     <div className="business-grid">
       {areas.map(({image,title,text,links}) => (
         <article key={image}>

@@ -1,11 +1,11 @@
 "use client";
 
+import MobileMenu from "./MobileMenu";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import type { Locale } from "@/lib/sheet-music";
 
 export default function LibraryHeader({ locale, alternatePath }: { locale: Locale; alternatePath?: string }) {
-  const [open, setOpen] = useState(false);
   useEffect(() => { document.documentElement.lang = locale; }, [locale]);
   const home = locale === "ja" ? "/" : "/en";
   const alternate = alternatePath ?? (locale === "ja" ? "/en/sheet-music" : "/sheet-music");
@@ -20,11 +20,10 @@ export default function LibraryHeader({ locale, alternatePath }: { locale: Local
         {navigation.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
         <Link className="language" href={alternate}>{locale === "ja" ? "EN" : "JP"}</Link>
       </nav>
-      <button className={`library-menu${open ? " open" : ""}`} type="button" aria-expanded={open} aria-controls="library-mobile-nav" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}><span /><span /></button>
-      <nav id="library-mobile-nav" className={`library-mobile-nav${open ? " open" : ""}`}>
-        {navigation.map(([label, href]) => <Link href={href} key={href} onClick={() => setOpen(false)}>{label}</Link>)}
-        <Link href={alternate} onClick={() => setOpen(false)}>{locale === "ja" ? "English" : "日本語"}</Link>
-      </nav>
+      <MobileMenu library ja={locale === "ja"} items={[
+        ...navigation.map(([label, href]) => ({ label, href })),
+        { label: locale === "ja" ? "English" : "日本語", href: alternate },
+      ]} />
     </header>
   );
 }

@@ -7,6 +7,7 @@ import type { homeVideos } from "@/lib/home-videos";
 import Collections from "./Collections";
 import Image from "next/image";
 import arachan from "../assets/arachan.png";
+import MobileMenu from "./MobileMenu";
 import Link from "next/link";
 import { type FormEvent, useEffect, useState } from "react";
 
@@ -60,7 +61,6 @@ function ExternalArrow() {
 }
 
 export default function BrandSite({ locale, videos }: { locale: Locale; videos:ReturnType<typeof homeVideos> }) {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [formStatus, setFormStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const t = text[locale];
 
@@ -70,11 +70,10 @@ export default function BrandSite({ locale, videos }: { locale: Locale; videos:R
   const nav = [
     { label: "About", href: "#about" },
     { label: "Sheet Music", href: t.sheetLibraryHref },
-    { label: "What We Do", href: "#contents" },
+    { label: "Works", href: "#contents" },
     { label: "YouTube", href: "#youtube" },
     { label: "Contact", href: "#contact" },
   ];
-  const closeMenu = () => setMenuOpen(false);
   const submitContact = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -99,13 +98,7 @@ export default function BrandSite({ locale, videos }: { locale: Locale; videos:R
             : <Link href={item.href} key={item.label}>{item.label}</Link>)}
           <Link className="language" href={t.languageHref}>{t.language}</Link>
         </nav>
-        <button className={`menu-button${menuOpen ? " open" : ""}`} type="button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}><span /><span /></button>
-        <nav id="mobile-navigation" className={`mobile-nav${menuOpen ? " open" : ""}`} aria-label="Mobile navigation">
-          {nav.map((item, index) => item.href.startsWith("#")
-            ? <a href={item.href} key={item.label} onClick={closeMenu}><span>0{index + 1}</span>{item.label}</a>
-            : <Link href={item.href} key={item.label} onClick={closeMenu}><span>0{index + 1}</span>{item.label}</Link>)}
-          <Link href={t.languageHref} onClick={closeMenu}><span>—</span>{t.language}</Link>
-        </nav>
+        <MobileMenu ja={locale === "ja"} items={[...nav, { label: t.language, href: t.languageHref }]} />
       </header>
 
       <section className="hero" id="top" aria-labelledby="hero-title">
