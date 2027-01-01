@@ -70,24 +70,32 @@ export default function BrandSite({ locale, videos }: { locale: Locale; videos:R
             <Link href={`${t.sheetLibraryHref}?level=advanced`}>{t.advanced}</Link>
             <Link href={t.sheetLibraryHref}>{t.allScores}</Link>
           </nav>
-          <div className="finder-entry" lang={locale}>
-            <span>{locale === "ja" ? "一曲ずつ、ステップに沿って練習" : "Practice one piece at a time"}</span>
+          <div className="practice-links" lang={locale}>
             <Link prefetch={false} data-path-entry="hero" href={locale === "ja" ? "/learning-path" : "/en/learning-path"}>
-              Learning Path {locale === "ja" ? "（無料ベータ版）" : "· Free beta"} <span aria-hidden="true">→</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 19V9a6 6 0 0 1 11.5-2.4C16 10 21 7 21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 13h18M7 13v4m4-4v4m5-4v4"/>
+              </svg>
+              <strong>{locale === "ja" ? "ピアノを始める" : "Start playing piano"}</strong>
+              <span>Learning Path</span>
+              <span aria-hidden="true">→</span>
             </Link>
-          </div>
-          <div className="finder-entry guide-entry" lang={locale}>
-            {locale === "ja" && <span>次に何を弾こうか迷っていますか？</span>}
             <Link prefetch={false} href={locale === "ja" ? "/repertoire-finder" : "/en/repertoire-finder"}>
-              {locale === "ja" ? "次の一曲を見つける" : "Find Your Next Piece."} <span aria-hidden="true">→</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 17.5V6l11-3v11.5"/>
+                <ellipse cx="6" cy="17.5" rx="3" ry="2.5"/>
+                <ellipse cx="17" cy="14.5" rx="3" ry="2.5"/>
+              </svg>
+              <strong>{locale === "ja" ? "次の曲を見つける" : "Find your next piece"}</strong>
+              <span>Repertoire Finder</span>
+              <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <div className="finder-entry guide-entry" lang={locale}>
-            <span>{locale === "ja" ? "初めてご利用の方へ" : "New to ARA PIANO?"}</span>
-            <Link prefetch={false} data-guide-entry="hero" href={locale === "ja" ? "/guide" : "/en/guide"}>
-              {locale === "ja" ? "使い方・練習ガイド" : "Practice Guide"} <span aria-hidden="true">→</span>
-            </Link>
-          </div>
+          <Link prefetch={false} className="practice-guide-link" data-guide-entry="hero" href={locale === "ja" ? "/guide" : "/en/guide"}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/>
+            </svg>
+            {locale === "ja" ? "使い方・練習ガイド" : "Practice Guide"} <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
 
