@@ -18,6 +18,7 @@ export default function Page() {
       <p>Use Cookie settings below to accept or withdraw at any time. Your choice and analytics cookies are set for up to 180 days. Rejecting stops future collection and clears our GA cookies. It does not erase data already processed. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses data</a>.</p>
       <h2>Site functions and external services</h2>
       <p>Finder stores previously shown song IDs for this tab session. Hosting provider Vercel processes requests to deliver and secure the site. YouTube thumbnails and embedded players connect to Google even without analytics. External stores apply their own policies. Contact details and messages go through Formspree to respond to inquiries. These providers may process information outside your country, including the US.</p>
+      <p>Learning Path saves your level, genre and practice progress in this browser until you clear site data. With your consent, we measure selections, practice starts, resumes and step completions. We do not send your saved history to Google Analytics.</p>
       <h2>Your choices</h2>
       <p>For questions or requests to access, correct or delete information, contact us through <Link href="/en#contact">Contact</Link>. You may also contact your local data protection authority.</p>
     </article>

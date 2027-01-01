@@ -11,14 +11,6 @@ import { type FormEvent, useState } from "react";
 
 type Locale = "ja" | "en";
 
-const awards = [
-  { year: "2016", title: "The International Indie Gathering", ja: "Film Scoring Competition — Winner", en: "Film Scoring Competition — Winner", href: null },
-  { year: "2021", title: "Audiostock CREATORS AWARD 2021", ja: "エリア別部門（関東）受賞", en: "Regional Award (Kanto)", href: "https://audiostock.jp/special/creators_award_2021" },
-  { year: "2022", title: "Audiostock CREATORS AWARD 2022", ja: "年間総合 SILVER CREATOR受賞", en: "Annual SILVER CREATOR Award", href: "https://audiostock.jp/special/creators_award_2022" },
-  { year: "2023", title: "Forbes JAPAN 2023年5月号", ja: "「新しい稼ぎ方を作る 日本で今注目のクリエイター図鑑」掲載", en: "Featured in “Creators to Watch in Japan”", href: "https://forbesjapan.com/magazine/detail/156" },
-  { year: "2025", title: "Audiostock CREATORS AWARD 2025", ja: "年間総合 BEST CREATOR賞受賞", en: "Annual BEST CREATOR Award", href: "https://audiostock.jp/special/creators_award_2025" },
-];
-
 const text = {
   ja: {
     searchMessage: "弾きたい曲を探す", searchPlaceholder: "曲名・アーティスト名", beginner: "初級", intermediate: "中級", advanced: "上級", allScores: "すべての楽譜",
@@ -79,6 +71,12 @@ export default function BrandSite({ locale, videos }: { locale: Locale; videos:R
             <Link href={t.sheetLibraryHref}>{t.allScores}</Link>
           </nav>
           <div className="finder-entry" lang={locale}>
+            <span>{locale === "ja" ? "一曲ずつ、ステップに沿って練習" : "Practice one piece at a time"}</span>
+            <Link prefetch={false} data-path-entry="hero" href={locale === "ja" ? "/learning-path" : "/en/learning-path"}>
+              Learning Path {locale === "ja" ? "（無料ベータ版）" : "· Free beta"} <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <div className="finder-entry guide-entry" lang={locale}>
             {locale === "ja" && <span>次に何を弾こうか迷っていますか？</span>}
             <Link prefetch={false} href={locale === "ja" ? "/repertoire-finder" : "/en/repertoire-finder"}>
               {locale === "ja" ? "次の一曲を見つける" : "Find Your Next Piece."} <span aria-hidden="true">→</span>

@@ -1,5 +1,6 @@
 "use client";
 
+import {measure} from "@/lib/analytics";
 import Image from "next/image";
 import {useEffect,useState} from "react";
 import type {Locale,Listing} from "@/lib/sheet-music";
@@ -89,6 +90,8 @@ export default function LearningPath({pieces,locale}:{pieces:Piece[];locale:Loca
     save({...progress,steps:{...history,[p.id]:n}});
   };
   function start(p:Piece){
+    const n=progress.steps[p.id];
+    measure(n==null?"learning_path_start":n===steps.length?"learning_path_review":"learning_path_resume",{difficulty:"★"+p.stars});
     update(p,progress.steps[p.id]??0);
     go("piece/"+p.id);
   }
@@ -104,7 +107,7 @@ export default function LearningPath({pieces,locale}:{pieces:Piece[];locale:Loca
       <div className="lp-links"><a href="#genre">{t("ジャンルを変更","Change genre")}</a><a href="#start">{t("経験を選び直す","Change level")}</a><a href={base+"/repertoire-finder"}>Repertoire Finder ↗</a></div>
     </>;
   }
-  const header=(title:string)=><><p className="library-eyebrow">Learning Path</p><h1 id="path-title" tabIndex={-1}>{title}</h1></>;
+  const header=(title:string)=><><p className="library-eyebrow">Learning Path · {t("無料ベータ版","Free beta")}</p><h1 id="path-title" tabIndex={-1}>{title}</h1></>;
   if(!route)return <div className="lp" aria-busy="true"/>;
   return <div className="lp">
     {blocked&&<p role="alert">{t("このブラウザでは進捗を保存できません。","Progress cannot be saved in this browser.")}</p>}
@@ -127,7 +130,11 @@ export default function LearningPath({pieces,locale}:{pieces:Piece[];locale:Loca
             <h2>{done?t("一曲、弾けましたね！","You’ve played the whole piece!"):steps[index][ja?0:1]}</h2>
             <p>{done?t("ときどき弾き直して、自分のレパートリーにしましょう。","Play it again from time to time to keep it in your repertoire."):steps[index][ja?2:3]}</p>
           </div>
-          {!done&&<button className="lp-primary" onClick={()=>update(active,index+1)}>{index===steps.length-1?t("この曲を修了する","Finish this piece"):t("できたら次へ","Complete step")} →</button>}
+          {!done&&<button className="lp-primary" onClick={()=>{
+            measure("learning_path_step",{step_number:index+1,difficulty:"★"+active.stars});
+            if(index+1===steps.length) measure("learning_path_complete",{difficulty:"★"+active.stars});
+            update(active,index+1);
+          }}>{index===steps.length-1?t("この曲を修了する","Finish this piece"):t("できたら次へ","Complete step")} →</button>}
           <div className="lp-links">
             {index>0&&<button onClick={()=>update(active,index-1)}>{done?t("最後の練習に戻る","Review last step"):t("前のステップ","Previous step")}</button>}
             <a href="#start">{done?t("練習履歴","Practice history"):t("中断する","Pause practice")}</a>
@@ -140,11 +147,12 @@ export default function LearningPath({pieces,locale}:{pieces:Piece[];locale:Loca
       <a href="#genre">← {t("戻る","Back")}</a>
       {header(t("練習する曲を選びましょう","Choose a piece to practice"))}
       <p>{levels[level]}　/　{label(genre,locale)}</p>
+      {level===0&&picks.length>0&&<p>{t("★1〜2の曲から、まずは最初のひとフレーズを目標にしましょう。","Start with just the opening phrase of a ★1 or ★2 piece.")}</p>}
       {cards()}
     </section>:route==="genre"?<section>
       <a href="#start">← {t("戻る","Back")}</a>
       {header(t("好きな音楽は？","What do you enjoy listening to?"))}
-      <div className="lp-genres">{genres.map(g=><button key={g} onClick={()=>{save({...progress,genre:g});go("choices")}}>
+      <div className="lp-genres">{genres.map(g=><button key={g} onClick={()=>{measure("learning_path_genre",{category_id:g});save({...progress,genre:g});go("choices")}}>
         <Image width={640} height={360} src={"/categories/"+g+".webp"} alt="" unoptimized/>
         {label(g,locale)} <span>→</span>
       </button>)}</div>
@@ -153,7 +161,7 @@ export default function LearningPath({pieces,locale}:{pieces:Piece[];locale:Loca
         <Image src="/categories/first.webp" width={800} height={450} alt="" unoptimized priority/>
         <div>{header(t("ピアノのご経験は？","How much have you played?"))}
           <p>{t("あなたに合った一曲を、5つのステップで練習しましょう。","Find a piece that fits your level and practice it in five steps.")}</p>
-          {levels.map((l,i)=><button key={l} onClick={()=>{save({...progress,level:i});go("genre")}}>{l}<span>→</span></button>)}
+          {levels.map((l,i)=><button key={l} onClick={()=>{measure("learning_path_level",{difficulty:["new","one_hand","both_hands"][i]});save({...progress,level:i});go("genre")}}>{l}<span>→</span></button>)}
         </div>
       </section>
       {saved.length>0&&<section className="lp-history"><h2>{t("練習履歴","Practice history")}</h2>{saved.map(p=><button key={p.id} onClick={()=>start(p)}>{p.title}　★{p.stars}<span>{progress.steps[p.id]===steps.length?t("修了","Complete"):t("再開","Resume")+" · "+progress.steps[p.id]+"/5"} →</span></button>)}</section>}

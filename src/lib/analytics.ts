@@ -89,7 +89,7 @@ function currentPage() {
   const section = en ? path.slice(3) || "/" : path;
   const category = categories.find(id=>section==="/categories/"+id);
   const page = category ? "category" : section==="/categories" ? "categories" : section === "/about" ? "about" : section === "/" ? "home" : section === "/sheet-music" ? "library" :
-    section === "/repertoire-finder" ? "finder" : section === "/guide" ? "guide" : section === "/privacy" ? "privacy" :
+    section === "/learning-path" ? "learning_path" : section === "/repertoire-finder" ? "finder" : section === "/guide" ? "guide" : section === "/privacy" ? "privacy" :
     section.startsWith("/sheet-music/") && document.querySelector(".score-detail-page") ? "score" : null;
   if (!page) return null;
   const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
@@ -112,6 +112,7 @@ export function pageView() {
     const source=new URLSearchParams(location.search).get("from");
     command("event","category_view",{...page,category_id:id,category_source:source==="home"||source==="categories"?source:"direct_or_other"});
   }
+  if (page.site_section === "learning_path") command("event","learning_path_visit",page);
   if (page.site_section === "finder") command("event","finder_visit",page);
 }
 
@@ -131,6 +132,7 @@ const stores: Record<string,string> = {
 export function linkClick(event: MouseEvent) {
   const link = event.target instanceof Element && event.target.closest("a");
   if (!link || (event.type === "auxclick" && event.button !== 1)) return;
+  if(link.dataset.pathEntry) measure("learning_path_entry");
   if(link.dataset.guideEntry && currentPage()?.site_section !== "guide")
     measure("guide_entry_click",{guide_section:link.dataset.guideEntry});
   if(currentPage()?.site_section === "guide" && link.origin === site){
