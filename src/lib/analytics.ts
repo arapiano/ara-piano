@@ -88,7 +88,7 @@ function currentPage() {
   const en = /^\/en(\/|$)/.test(path);
   const section = en ? path.slice(3) || "/" : path;
   const category = categories.find(id=>section==="/categories/"+id);
-  const page = category ? "category" : section==="/categories" ? "categories" : section === "/" ? "home" : section === "/sheet-music" ? "library" :
+  const page = category ? "category" : section==="/categories" ? "categories" : section === "/about" ? "about" : section === "/" ? "home" : section === "/sheet-music" ? "library" :
     section === "/repertoire-finder" ? "finder" : section === "/guide" ? "guide" : section === "/privacy" ? "privacy" :
     section.startsWith("/sheet-music/") && document.querySelector(".score-detail-page") ? "score" : null;
   if (!page) return null;

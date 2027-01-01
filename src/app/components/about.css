@@ -1,0 +1,46 @@
+.about-page section {scroll-margin-top:76px}
+.about-wrap {width:min(1160px,82%);margin:auto;padding-block:clamp(72px,8vw,124px)}
+#philosophy {padding-top:clamp(136px,12vw,196px)}
+.about-page h1 {font-size:clamp(48px,7.5vw,112px);line-height:1;letter-spacing:-.057em;font-weight:300}
+.about-values {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin-top:clamp(64px,7vw,112px)}
+.about-values>div {padding-top:26px;border-top:1px solid var(--line)}
+.about-values .eyebrow {margin-bottom:22px}
+.about-values h2 {font-size:clamp(21px,1.75vw,28px);line-height:1.55;text-wrap:balance;letter-spacing:.01em;line-break:strict}
+.about-values p[lang] {margin-top:8px;font-size:14px;letter-spacing:.025em}
+.about-values p:last-child,.about-letter,.about-split dl {font-size:15px;line-height:2;letter-spacing:.035em;color:#505359}
+.about-values p:last-child {margin-top:22px;font-size:14px}
+.about-page:lang(en) :is(.about-letter,dl,.about-values p:last-child) {letter-spacing:.005em;line-height:1.8;font-size:16px}
+.about-split {display:grid;grid-template-columns:32% minmax(0,1fr);gap:7%}
+#message {border-top:1px solid var(--line)}
+.about-wrap>h2 {font-size:clamp(42px,4vw,60px);line-height:1.1;font-weight:300;letter-spacing:-.045em}
+.about-wrap>h2 small {display:block;margin-top:14px;font-size:13px;line-height:1.6;letter-spacing:.1em}
+.about-letter p+p {margin-top:1.5em}
+.about-letter p:first-child {font-size:clamp(18px,1.55vw,23px);color:var(--ink)}
+.about-letter strong {display:block;font-weight:400;letter-spacing:.12em;color:var(--ink);margin:24px 0 10px;font-size:21px}
+.about-letter .about-sign {text-align:right;color:var(--ink);margin-top:40px}
+.about-split dl>div {display:grid;grid-template-columns:26% 1fr;gap:3%;padding:22px 0;border-top:1px solid var(--line)}
+.about-split dl>div:last-child {border-bottom:1px solid var(--line)}
+.about-split dt {color:var(--ink)}
+.about-split a {text-decoration:underline;text-underline-offset:6px}
+.about-split a:hover {color:var(--blue)}
+.about-page .profile-block {margin-top:40px}
+@media(max-width:1100px){.about-wrap{width:90%}}
+@media(max-width:850px){
+  .about-split,.about-values {grid-template-columns:1fr;gap:40px}
+  .about-values .eyebrow {margin-bottom:14px}
+  .about-values h2 {text-wrap:pretty}
+}
+@media(max-width:720px){
+  .about-wrap {width:calc(100% - 40px)}
+  .about-page h1 {font-size:11.8vw}
+  .about-page section {scroll-margin-top:68px}
+  .about-split dl>div {grid-template-columns:1fr;gap:5px;padding-block:18px}
+  .about-split dt {font-size:13px}
+  .about-letter {line-height:1.95}
+}
+.about-values h2 span {display:inline-block}
+@media(min-width:851px){
+  .about-values>div {display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+  .about-values {column-gap:4%;row-gap:0}
+  .about-values:lang(en)>div {grid-row:span 3}
+}

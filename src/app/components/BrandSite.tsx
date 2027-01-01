@@ -1,15 +1,13 @@
 "use client";
 
 import BusinessContents from "./BusinessContents";
-import SiteFooter, {lineStickers} from "./SiteFooter";
+import SiteFooter from "./SiteFooter";
 import VideoRow from "./VideoRows";
 import type { homeVideos } from "@/lib/home-videos";
 import Collections from "./Collections";
-import Image from "next/image";
-import arachan from "../assets/arachan.png";
-import MobileMenu from "./MobileMenu";
+import SiteHeader from "./SiteHeader";
 import Link from "next/link";
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useState } from "react";
 
 type Locale = "ja" | "en";
 
@@ -23,57 +21,25 @@ const awards = [
 
 const text = {
   ja: {
-    language: "EN", languageHref: "/en",
     searchMessage: "弾きたい曲を探す", searchPlaceholder: "曲名・アーティスト名", beginner: "初級", intermediate: "中級", advanced: "上級", allScores: "すべての楽譜",
     sheetLibraryHref: "/sheet-music",
     philosophyLead: <>音楽を、限られた人だけのものにしない。<br />学びたい人が、自分のペースで音楽を楽しめる場所をつくる。</>,
-    philosophyBody: "難しさを理由に諦めるのではなく、弾ける喜びから始める。作曲、演奏、映像、教育を通して、音楽と人との距離を近づける。それが、ARA PIANOの目指す「音楽の民主化」である。",
-    role: "作曲家・ピアノYouTuber・株式会社ARA PIANO代表",
-    bio1: "「ピアノ演奏を日常に」をコンセプトに活動する作曲家。Audiostock提携クリエイターとして1,000曲以上をリリースし、その楽曲はテレビ番組や映像作品、YouTube動画などで幅広く使用されている。",
-    bio2: "YouTubeチャンネル登録者数は17万人を超え、ピアノアレンジ楽譜の累計販売数は2万点以上。2025年には、Audiostock CREATORS AWARD「BEST CREATOR賞」を受賞。",
-    awardsLabel: "受賞歴・掲載実績",
-    araTitle: "アラちゃん",
-    araBody: "ARA PIANOの公式キャラクター。音楽のある日常を、やわらかく、親しみやすく伝えるクリエイティブパートナーとして、LINEスタンプやオリジナルグッズに登場している。",
-    araLink: "アラちゃんのLINEスタンプを見る",
     contactIntro: "お仕事に関するお問い合わせはこちら。",
     name: "お名前", email: "メールアドレス", message: "お問い合わせ内容", send: "送信する", sending: "送信中…", sent: "お問い合わせを送信しました。", sendError: "送信できませんでした。時間をおいてもう一度お試しください。",
   },
   en: {
-    language: "JP", languageHref: "/",
     searchMessage: "Find a song to play", searchPlaceholder: "Song title or artist", beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced", allScores: "All sheet music",
     sheetLibraryHref: "/en/sheet-music",
     philosophyLead: <>Music should not belong only to a gifted few.<br />We create a place where anyone can learn and enjoy music at their own pace.</>,
-    philosophyBody: "Rather than giving up because music feels difficult, begin with the joy of being able to play. Through composition, performance, film, and education, ARA PIANO brings music closer to more people.",
-    role: "Composer / Piano YouTuber / CEO of ARA PIANO Inc.",
-    bio1: "Working under the idea of making piano part of daily life, Kazumasa Aramoto has released over 1,000 tracks as an Audiostock partner creator, with music featured in television and film.",
-    bio2: "The ARA PIANO YouTube channel has more than 170,000 subscribers and over 20,000 sheet music sales. In 2025, he received Audiostock's BEST CREATOR Award.",
-    awardsLabel: "Awards & Press",
-    araTitle: "Ara-chan",
-    araBody: "ARA PIANO's official character and creative companion, bringing a softer, more approachable expression to a life with music through LINE stickers and original goods.",
-    araLink: "View Ara-chan LINE stickers",
     contactIntro: "For work inquiries, please contact us here.",
     name: "Name", email: "Email", message: "Message", send: "Send message", sending: "Sending…", sent: "Thank you. Your message has been sent.", sendError: "Your message could not be sent. Please try again later.",
   },
 };
 
-function ExternalArrow() {
-  return <span className="external-arrow" aria-hidden="true">↗</span>;
-}
-
 export default function BrandSite({ locale, videos }: { locale: Locale; videos:ReturnType<typeof homeVideos> }) {
   const [formStatus, setFormStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const t = text[locale];
 
-  useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
-  const nav = [
-    { label: "About", href: "#about" },
-    { label: "Sheet Music", href: t.sheetLibraryHref },
-    { label: "Works", href: "#contents" },
-    { label: "YouTube", href: "#youtube" },
-    { label: "Contact", href: "#contact" },
-  ];
   const submitContact = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -90,16 +56,7 @@ export default function BrandSite({ locale, videos }: { locale: Locale; videos:R
 
   return (
     <main className="site-shell" lang={locale}>
-      <header className="site-header">
-        <a className="brand" href="#top" aria-label="ARA PIANO home">ARA PIANO</a>
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          {nav.map((item) => item.href.startsWith("#")
-            ? <a href={item.href} key={item.label}>{item.label}</a>
-            : <Link href={item.href} key={item.label}>{item.label}</Link>)}
-          <Link className="language" href={t.languageHref}>{t.language}</Link>
-        </nav>
-        <MobileMenu ja={locale === "ja"} items={[...nav, { label: t.language, href: t.languageHref }]} />
-      </header>
+      <SiteHeader locale={locale} />
 
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="hero-light" aria-hidden="true" />
@@ -147,25 +104,7 @@ export default function BrandSite({ locale, videos }: { locale: Locale; videos:R
         <div className="section-index">01</div>
         <div className="section-content">
           <p className="eyebrow reveal">About</p>
-          <div className="philosophy-block reveal"><p className="sub-label">ARA PIANO</p><h2>Music, made<br />more accessible.</h2><p className="philosophy-lead">{t.philosophyLead}</p><p className="body-copy">{t.philosophyBody}</p></div>
-          <div className="profile-block reveal">
-            <Image className="artist-photo" src="/artist-profile.webp" width={1122} height={1402} unoptimized alt={locale==="ja"?"新本和正":"Kazumasa Aramoto"} />
-            <div className="artist-info"><p className="sub-label">Artist</p><h2>Kazumasa<br />Aramoto</h2><p className="role">{t.role}</p>
-            <div className="profile-copy"><p>{t.bio1}</p><p>{t.bio2}</p></div></div>
-          </div>
-          <div className="facts reveal"><div><strong>1,000+</strong><span>Original works</span></div><div><strong>170K+</strong><span>YouTube community</span></div><div><strong>20K+</strong><span>Scores delivered</span></div><div><strong>2025</strong><span>Best Creator Award</span></div></div>
-          <details className="awards reveal">
-            <summary><span><small>Awards &amp; Press</small>{t.awardsLabel}</span><i aria-hidden="true">＋</i></summary>
-            <div className="awards-list">
-              {awards.map((award) => {
-                const content = <><time>{award.year}</time><span><strong>{award.title}</strong><small>{locale === "ja" ? award.ja : award.en}</small></span></>;
-                return award.href
-                  ? <a className="award-row" href={award.href} target="_blank" rel="noopener noreferrer" key={award.year}>{content}<ExternalArrow /></a>
-                  : <div className="award-row no-link" key={award.year}>{content}<span aria-hidden="true" /></div>;
-              })}
-            </div>
-          </details>
-          <div className="character-block reveal"><div><p className="sub-label">Official character</p><h3>{t.araTitle}</h3><Image className="character-image" src={arachan} alt={t.araTitle} sizes="(max-width: 720px) 132px, 168px" /></div><div><p>{t.araBody}</p><a href={lineStickers} target="_blank" rel="noopener noreferrer">{t.araLink}<ExternalArrow /></a></div></div>
+          <div className="philosophy-block reveal"><p className="sub-label">ARA PIANO</p><h2>Music, made<br />more accessible.</h2><p className="philosophy-lead">{t.philosophyLead}</p><Link className="more-about" href={locale==="ja"?"/about":"/en/about"}>{locale==="ja"?"ARA PIANOについて":"About ARA PIANO"} →</Link></div>
         </div>
       </section>
 

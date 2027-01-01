@@ -5,8 +5,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 
 type Item = { label: string; href: string };
 
-export default function MobileMenu({ items, ja, library = false }: {
-  items: Item[]; ja: boolean; library?: boolean;
+export default function MobileMenu({ items, ja, aboutLinks, library = false }: {
+  aboutLinks?: React.ReactNode; items: Item[]; ja: boolean; library?: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
@@ -50,6 +50,11 @@ export default function MobileMenu({ items, ja, library = false }: {
           onClick={() => setOpen(false)}><span /><span /></button>
       </div>
       <nav>
+        {aboutLinks && open && <details className="about-dropdown" onClick={event => {
+          if ((event.target as Element).closest("a")) setOpen(false);
+        }}>
+          <summary>About</summary>{aboutLinks}
+        </details>}
         {items.map(({ href, label }) => href.startsWith("#")
           ? <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
           : <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
