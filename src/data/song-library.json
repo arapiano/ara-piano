@@ -33756,6 +33756,89 @@
     ]
   },
   {
+    "id": "song-youtube-AKYIcSyYYNU",
+    "slug": "yt-AKYIcSyYYNU",
+    "legacySlugs": [
+      "yt-AKYIcSyYYNU"
+    ],
+    "title": {
+      "ja": "美しき青きドナウ",
+      "en": "美しき青きドナウ"
+    },
+    "artist": {
+      "ja": "ヨハン・シュトラウス2世",
+      "en": "ヨハン・シュトラウス2世"
+    },
+    "composer": {
+      "ja": "",
+      "en": ""
+    },
+    "titleAliases": [
+      "美しき青きドナウ"
+    ],
+    "artistAliases": [
+      "ヨハン・シュトラウス2世"
+    ],
+    "arrangements": [
+      {
+        "id": "arr-youtube-AKYIcSyYYNU",
+        "sourceRecordIds": [
+          "yt-AKYIcSyYYNU"
+        ],
+        "legacySlug": "yt-AKYIcSyYYNU",
+        "legacySlugs": [
+          "yt-AKYIcSyYYNU"
+        ],
+        "label": {
+          "ja": "",
+          "en": ""
+        },
+        "difficulty": "beginner",
+        "transposition": null,
+        "keys": null,
+        "arrangement": null,
+        "length": null,
+        "genre": null,
+        "occasions": [],
+        "features": {
+          "ja": "",
+          "en": ""
+        },
+        "youtubeId": "AKYIcSyYYNU",
+        "stars": 2,
+        "verification": {
+          "status": "needs-review",
+          "fields": [],
+          "source": "https://www.youtube.com/watch?v=AKYIcSyYYNU"
+        },
+        "publicationStatus": "published",
+        "publicationEvidence": "youtube-description-exact-url",
+        "listings": [
+          {
+            "service": "Piascore",
+            "url": "https://store.piascore.com/scores/484243"
+          },
+          {
+            "service": "mymusic5",
+            "url": "https://www.mymusic5.com/arapiano/594398"
+          },
+          {
+            "service": "kokomu",
+            "url": "https://www.kokomu.jp/sheet-music/the-blue-danube-johann-strauss-ii-284970"
+          },
+          {
+            "service": "Mapianist",
+            "url": "https://www.mapianist.com/sheet/310537"
+          },
+          {
+            "service": "mucome",
+            "url": "https://mucome.net/work?id=175317"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "song-youtube-2158fa3daea1",
     "slug": "mymusic5-65144",
     "legacySlugs": [

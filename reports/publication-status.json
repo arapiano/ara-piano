@@ -1,37 +1,37 @@
 {
   "overall": {
-    "songs": 339,
-    "arrangements": 376,
-    "youtubeLinks": 376,
-    "purchaseLinks": 1209,
+    "songs": 340,
+    "arrangements": 377,
+    "youtubeLinks": 377,
+    "purchaseLinks": 1214,
     "services": {
-      "Piascore": 301,
-      "kokomu": 366,
-      "Mapianist": 176,
-      "mymusic5": 192,
-      "mucome": 174
+      "Piascore": 302,
+      "kokomu": 367,
+      "Mapianist": 177,
+      "mymusic5": 193,
+      "mucome": 175
     }
   },
   "ja": {
-    "songs": 339,
-    "arrangements": 376,
-    "youtubeLinks": 376,
-    "purchaseLinks": 1033,
+    "songs": 340,
+    "arrangements": 377,
+    "youtubeLinks": 377,
+    "purchaseLinks": 1037,
     "services": {
-      "Piascore": 301,
-      "mymusic5": 192,
-      "kokomu": 366,
-      "mucome": 174
+      "Piascore": 302,
+      "mymusic5": 193,
+      "kokomu": 367,
+      "mucome": 175
     }
   },
   "en": {
-    "songs": 177,
-    "arrangements": 192,
-    "youtubeLinks": 192,
-    "purchaseLinks": 368,
+    "songs": 178,
+    "arrangements": 193,
+    "youtubeLinks": 193,
+    "purchaseLinks": 370,
     "services": {
-      "mymusic5": 192,
-      "Mapianist": 176
+      "mymusic5": 193,
+      "Mapianist": 177
     }
   },
   "review": {
